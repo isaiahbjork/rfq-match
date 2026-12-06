@@ -138,7 +138,7 @@ table.items td.s { text-align: right; white-space: nowrap; padding-right: 14px; 
 .st { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
 .st-auto, .st-accepted { color: var(--good); background: var(--good-soft); }
 .st-review { color: var(--warn); background: var(--warn-soft); }
-.st-changed { color: var(--info); background: var(--info-soft); }
+.st-changed, .st-added { color: var(--info); background: var(--info-soft); }
 .st-nomatch { color: var(--text-3); background: rgba(255, 255, 255, 0.06); }
 .lab { font: 11px var(--mono); margin-left: 5px; }
 .lab.ok { color: var(--good); }
@@ -255,3 +255,7 @@ footer.foot { color: var(--text-4); font-size: 12px; padding: 22px 28px; text-al
   .case .src { border-right: 0; border-bottom: 1px solid var(--line); }
   .report { padding: 24px 16px 60px; }
 }
+.missed.unread { color: var(--warn); }
+.missed.unread b { display: block; font-weight: 500; margin-bottom: 4px; }
+.addbar { padding: 10px 16px; }
+.addform h4 { margin: 0 0 10px; }

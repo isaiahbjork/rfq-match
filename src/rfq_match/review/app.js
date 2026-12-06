@@ -337,7 +337,7 @@ function renderCard(docId, it) {
   const pick = `<div class="pick">
     ${head}
     <div class="why"><small>${esc(by)}</small>${esc(it.pick.why)}</div>
-    ${r ? `<div class="why"><small>review</small>${esc(r.action.replace("_", " "))} by ${esc(r.reviewer)}</div>` : ""}
+    ${r ? `<div class="why"><small>review</small>${({ accept: "accepted", change: "changed", no_match: "no match", add: "added" })[r.action] || esc(r.action)} by ${esc(r.reviewer)}</div>` : ""}
     ${it.order && sku === it.pick.sku && it.order.note ? `<div class="why"><small>order</small>${esc(it.order.note)}</div>` : ""}
   </div>`;
   const cal = B().run.calibration;

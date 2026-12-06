@@ -2,7 +2,7 @@
 
 Documents in, matched line items out: RFQ extraction and catalog matching with accuracy you can measure. Python, Claude, local OCR.
 
-<p align="center"><img src="docs/flow.gif" width="900" alt="The review screen. A scanned RFQ with each extracted field boxed on the page; the line items beside it, most auto-accepted. A reviewer steps through the lines flagged for review: a part number OCR misread, a size the catalog doesn't stock. Then the accuracy report and the bad-reads page."></p>
+<p align="center"><img src="docs/flow.gif" width="900" alt="The review screen. A faxed RFQ with each extracted field boxed on the page; the line items beside it, most auto-accepted. A reviewer steps to a part number OCR misread and accepts the pick by keyboard. A scanned quantity OCR read as 40 is flagged because a second read of the cell says 10. Then an email, the accuracy report on the fresh batch, and the bad-reads page with a fax's misreads beside their page crops."></p>
 
 **[Open the review screen](https://isaiahbjork.github.io/rfq-match/)** (a run recorded with Claude, on sample data; no sign-in) · [Accuracy](https://isaiahbjork.github.io/rfq-match/#/accuracy) · [Bad reads](https://isaiahbjork.github.io/rfq-match/#/bad-reads)
 
