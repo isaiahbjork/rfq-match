@@ -1,7 +1,8 @@
 """Claude calls with structured output, recorded to tapes and replayed without a key.
 
 `mode="live"` calls the API. `mode="record"` calls it and writes each request and its parsed output
-to `<tapes>/<key>.json`. `mode="replay"` reads the tape instead of calling, and refuses to continue if
+to `<tapes>/<key>.json`, keeping any existing tape whose request is unchanged (so after a retrieval
+change only the affected calls are paid for again). `mode="replay"` reads the tape instead of calling, and refuses to continue if
 the request it would send differs from the recorded one, naming what changed (model, prompt, schema
 or document text). Tapes hold the request body and the model's output, never headers or keys.
 """
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -86,9 +88,11 @@ class LLM:
         self.mode, self.tapes, self.max_usd = mode, tapes, max_usd
         self.usage: dict[str, Usage] = {}
         self._client: Any = None
+        self._lock = threading.Lock()  # documents run in parallel threads
 
     def _track(self, model: str, u: dict[str, Any]) -> None:
-        self.usage.setdefault(model, Usage()).add(u)
+        with self._lock:
+            self.usage.setdefault(model, Usage()).add(u)
 
     @property
     def spent(self) -> float:
@@ -103,6 +107,12 @@ class LLM:
         }
         h = request_hash(request)
         path = self.tapes / f"{key}.json"
+        if self.mode == "record" and path.exists():
+            tape = json.loads(path.read_text(encoding="utf-8"))
+            if tape["request_hash"] == h:  # unchanged request: keep the recording, spend nothing
+                self._track(model, tape["usage"])
+                kept: dict[str, Any] = tape["output"]
+                return kept
         if self.mode == "replay":
             if not path.exists():
                 raise MissingTape(f"no recording for {key} in {self.tapes}; run `rfq-match record` with a key, or use --picker rules")

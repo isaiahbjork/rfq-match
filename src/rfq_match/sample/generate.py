@@ -94,7 +94,7 @@ class Builder:
         if kind in ("pdf", "scan") and rng.random() < 0.25:
             desc = desc.upper()
         qty, uom = phrasing.quantity(it, rng)
-        if phrasing.brand_specific(it, style):
+        if phrasing.names_one_maker(it, style):
             expected = [it.sku] if in_stock else []
         else:
             expected = sorted(self.equiv.get(equivalence_key(it), []))

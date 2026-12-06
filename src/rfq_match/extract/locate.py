@@ -52,14 +52,11 @@ def locate_text(doc: Document, value: str | None, line_ids: list[int], min_score
 
 
 def _as_int(text: str) -> int | None:
-    t = text.strip("()[],.:;xX*").replace(",", "")
+    t = text.strip("()[],.:;*").replace(",", "")
     if t.lower() in NUMBER_WORDS:
         return NUMBER_WORDS[t.lower()]
-    try:
-        f = float(t)
-    except ValueError:
-        return None
-    return int(f) if f.is_integer() else None
+    m = re.fullmatch(r"[xX]?(\d+)(?:\.0+)?[xX]?", t)  # 12, x12, 12x, 12.0
+    return int(m.group(1)) if m else None
 
 
 def locate_qty(doc: Document, value: int | None, line_ids: list[int]) -> FieldValue:
@@ -77,8 +74,9 @@ def locate_uom(doc: Document, value: str | None, line_ids: list[int]) -> FieldVa
     for lid, i, text in _flat(doc, line_ids):
         if normalize_uom(text) == value:
             return FieldValue(value=value, refs=[Ref(line=lid, word=i)])
-    # a unit is often implied ("(4) bearings" means each); only an implied EA counts as found
-    return FieldValue(value=value, found=value == "EA")
+    # a unit is often implied ("(4) bearings" means each), but not when the line names another unit
+    named = any(normalize_uom(text) for _, _, text in _flat(doc, line_ids))
+    return FieldValue(value=value, found=value == "EA" and not named)
 
 
 def date_renderings(d: date) -> list[str]:
@@ -97,10 +95,13 @@ def locate_date(doc: Document, value: str | None, line_ids: list[int]) -> FieldV
     except ValueError:
         return FieldValue(value=value, found=False)
     forms = [_norm(s) for s in date_renderings(d)]
+    long_forms = [f for f in forms if len(f) >= 8]  # safe to find inside a longer cell ("required by 12/19/2026")
     for scope in (sorted(set(line_ids)), [ln.id for ln in doc.lines]):
         for lid in scope:
             words = doc.lines[lid].words
             for i in range(len(words)):
+                if any(f in _norm(words[i].text) for f in long_forms):
+                    return FieldValue(value=value, refs=[Ref(line=lid, word=i)])
                 for j in range(i + 1, min(i + 4, len(words) + 1)):
                     if _norm("".join(w.text for w in words[i:j])) in forms:
                         return FieldValue(value=value, refs=[Ref(line=lid, word=k) for k in range(i, j)])

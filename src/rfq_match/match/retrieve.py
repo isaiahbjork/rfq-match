@@ -8,12 +8,12 @@ how much of the item's own description the line confirms, and which of the line'
 from __future__ import annotations
 
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 from rapidfuzz import fuzz, process
 
 from .catalog import Catalog, Item
-from .normalize import canon_tokens, pn_keys
+from .normalize import SPEC_WORDS, canon_tokens, full_keys, pn_keys
 
 TOP_K = 5
 MAX_ITEMS_PER_KEY = 3
@@ -28,7 +28,8 @@ class Candidate:
     pn_fuzzy: float  # 0-1, best similarity of the line's part number to any of the item's keys
     coverage: float  # share of the line's description weight this item matches
     precision: float  # share of the item's description weight the line confirms
-    missing_numbers: list[str]  # sizes and specs in the line that this item does not have
+    missing_numbers: list[str]  # sizes and specs in the line's description that this item does not have
+    missing_specs: list[str] = field(default_factory=list)  # material, finish, grade or seal words it lacks
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -46,34 +47,44 @@ def candidates(cat: Catalog, part_number: str | None, description: str | None, k
         hits = cat.by_key.get(key, set())
         if len(hits) <= MAX_ITEMS_PER_KEY:  # "0604" names a dozen fittings; that is not a part-number match
             exact |= hits
+    full: set[str] = set()
+    for key in full_keys(part_number):
+        full |= cat.by_full.get(key, set())
     fuzzy: dict[str, float] = {}
     for key in keys:
         for match, score, _ in process.extract(key, cat.keys, scorer=fuzz.ratio, limit=8, score_cutoff=80):
             for sku in cat.by_key[match]:
                 fuzzy[sku] = max(fuzzy.get(sku, 0.0), score / 100)
-    line_tokens = canon_tokens(f"{description or ''} {part_number or ''}")
-    line_set = set(line_tokens)
-    weight = sum(cat.idf_of(t) for t in line_set) or 1.0
+    desc_set = set(canon_tokens(description or ""))
+    line_set = desc_set | set(canon_tokens(part_number or ""))
+    weight = sum(cat.idf_of(t) for t in sorted(line_set)) or 1.0
+    # every iteration below is in sorted order: set order changes with PYTHONHASHSEED, and a recorded
+    # run must see the same candidates on every machine
     pool: dict[str, float] = {}
-    for t in line_set:
-        for sku in cat.by_token.get(t, ()):
+    for t in sorted(line_set):
+        for sku in sorted(cat.by_token.get(t, ())):
             pool[sku] = pool.get(sku, 0.0) + cat.idf_of(t)
-    shortlist = sorted(pool, key=pool.__getitem__, reverse=True)[:60]
+    shortlist = sorted(pool, key=lambda k: (-round(pool[k], 6), k))[:60]
+    exact |= full
     found = set(shortlist) | exact | set(fuzzy)
     out = []
-    for sku in found:
+    for sku in sorted(found):
         it = cat.by_sku[sku]
         item_set = set(it.tokens)
-        shared = line_set & item_set
+        shared = sorted(line_set & item_set)
         coverage = sum(cat.idf_of(t) for t in shared) / weight
-        item_weight = sum(cat.idf_of(t) for t in item_set) or 1.0
+        item_weight = sum(cat.idf_of(t) for t in sorted(item_set)) or 1.0
         precision = sum(cat.idf_of(t) for t in shared) / item_weight
-        missing = sorted(t for t in line_set - item_set if NUMERIC.search(t) and not _in_pn(t, it))
+        missing = sorted(t for t in desc_set - item_set if NUMERIC.search(t) and not _in_pn(t, it))
         pn_exact = sku in exact
         pn_fuzzy = 1.0 if pn_exact else fuzzy.get(sku, 0.0)
-        score = 0.65 * coverage + 0.35 * precision + (0.6 if pn_exact else 0.3 * max(0.0, pn_fuzzy - 0.8) / 0.2)
+        # the whole part number (maker prefix included) beats a shared stem: TB6205-2RS names Tamsen's
+        pn_bonus = 0.7 if sku in full else 0.55 if pn_exact else 0.3 * max(0.0, pn_fuzzy - 0.8) / 0.2
+        score = 0.65 * coverage + 0.35 * precision + pn_bonus
         score -= 0.08 * len(missing)
-        out.append(Candidate(sku, round(score, 4), pn_exact, round(pn_fuzzy, 3), round(coverage, 3), round(precision, 3), missing))
+        specs = sorted(t for t in desc_set & SPEC_WORDS if t not in item_set)
+        out.append(Candidate(sku, round(score, 4), pn_exact, round(pn_fuzzy, 3), round(coverage, 3), round(precision, 3), missing,
+                             specs))
     out.sort(key=lambda c: (-c.score, c.sku))
     return out[:k]
 

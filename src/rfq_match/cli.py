@@ -87,7 +87,7 @@ def run(
     cfg = config_name(ex.name, pk.name)
     name = name or ("rules" if cfg == "rules-rules" else "claude" if picker == "claude" else cfg)
     try:
-        r = run_pipeline(name, files, cat, ex, pk, _calibration(s, cfg), ocr)
+        r = run_pipeline(name, files, cat, ex, pk, _calibration(s, cfg), ocr, workers=1 if mode == "replay" else 6)
     except LLMError as e:
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e

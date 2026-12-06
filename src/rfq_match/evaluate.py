@@ -77,6 +77,17 @@ class Tally:
             self.fields_right[k] += other.fields_right[k]
 
 
+def part_number_read(pred_pn: object, pred_desc: object, gold_pn: object, gold_desc: object) -> bool:
+    """Right, or the same part number kept in (or pulled out of) a combined description column."""
+    if compact(pred_pn) == compact(gold_pn):
+        return True
+    if not gold_pn and pred_pn:
+        return compact(pred_pn) in compact(gold_desc)
+    if gold_pn and not pred_pn:
+        return compact(gold_pn) in compact(pred_desc)
+    return False
+
+
 def score_extraction(pred: list[ExtractedLine], gold: list[dict[str, object]]) -> tuple[Tally, list[tuple[int | None, int | None]]]:
     t = Tally(gold_lines=len(gold))
     pairs = align(pred, gold)
@@ -89,6 +100,9 @@ def score_extraction(pred: list[ExtractedLine], gold: list[dict[str, object]]) -
         t.found_lines += 1
         p, g = pred[i], gold[j]
         for name, fv in p.fields().items():
-            if field_correct(name, fv.value, g[name]):
-                t.fields_right[name] += 1
+            if name == "part_number":
+                ok = part_number_read(fv.value, p.description.value, g["part_number"], g["description"])
+            else:
+                ok = field_correct(name, fv.value, g[name])
+            t.fields_right[name] += ok
     return t, pairs

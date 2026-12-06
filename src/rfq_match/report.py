@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from .evaluate import FIELDS, Tally, field_correct, score_extraction
+from .evaluate import FIELDS, Tally, field_correct, part_number_read, score_extraction
 from .pipeline import LineResult, Run
 
 TYPES = ("pdf", "scan", "sheet", "email")
@@ -77,7 +77,10 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
             elif r is not None and g is None:
                 problems.append("extra line")
             elif r is not None and g is not None:
-                problems += [f"wrong {f.replace('_', ' ')}" for f in FIELDS if not field_correct(f, r.extracted.fields()[f].value, g[f])]
+                fv = r.extracted.fields()
+                if not part_number_read(fv["part_number"].value, fv["description"].value, g["part_number"], g["description"]):
+                    problems.append("wrong part number")
+                problems += [f"wrong {f.replace('_', ' ')}" for f in FIELDS[1:] if not field_correct(f, fv[f].value, g[f])]
                 expected = set(g["expected"])
                 right = (r.pick.sku in expected) if expected else r.pick.sku is None
                 if not right:

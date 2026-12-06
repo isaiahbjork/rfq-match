@@ -17,6 +17,7 @@ INCH_FINISH = {"ZP": ["zinc", "zinc plated", "ZP"], "YZ": ["yellow zinc", "yel z
 SEAL_WORDS = {"open": ["open"], "ZZ": ["ZZ", "2Z", "shielded", "double shielded"], "2RS": ["2RS", "2RS1", "sealed", "rubber sealed"]}
 MAT_WORDS = {"N70": ["buna-n 70", "buna 70", "NBR 70", "nitrile 70"], "V75": ["viton 75", "FKM 75", "viton"],
              "E70": ["EPDM 70", "EPDM"], "S70": ["silicone 70", "silicone"]}
+COARSE_TPI = {"1/4": "20", "5/16": "18", "3/8": "16", "7/16": "14", "1/2": "13", "5/8": "11", "3/4": "10"}
 FRACTION_DEC = {"1/4": ".25", "1/2": ".5", "3/4": ".75", "1-1/2": "1.5", "1-1/4": "1.25", "2-1/2": "2.5", "1/8": ".125"}
 
 
@@ -151,8 +152,9 @@ def _screw(it: Item, rng: random.Random) -> str:
         kind = "hex cap screw" if c == "hex cap screw" else "socket head cap screw"
         grade = "" if c != "hex cap screw" else {"8.8": " class 8.8", "10.9": " class 10.9", "A2": " A2 stainless"}[a["grade"]]
         return f"{kind.capitalize()} {size}{grade} {fin if a['finish'] != 'SS' or not grade else ''}".strip()
-    coarse = a["tpi"] in ("20", "18", "16", "14", "13", "11", "10") and a["dia"] in ("1/4", "5/16", "3/8", "7/16", "1/2", "5/8", "3/4")
-    thread = f"{a['dia']}-{a['tpi']}" if not coarse or rng.random() < 0.75 else a["dia"]
+    coarse = COARSE_TPI.get(a["dia"]) == a["tpi"]
+    keep_pitch = rng.random() < 0.75
+    thread = f"{a['dia']}-{a['tpi']}" if not coarse or keep_pitch else a["dia"]  # only a coarse thread goes unstated
     length = _len(a["length"], rng)
     if c == "hex cap screw":
         grade = {"2": "grade 2", "5": _pick(rng, ["grade 5", "gr 5", "gr5"]), "8": _pick(rng, ["grade 8", "gr 8", "gr8"]),
@@ -252,6 +254,14 @@ def choose_style(it: Item, rng: random.Random) -> str | None:
         if r <= 0:
             return s
     return styles[-1][0]
+
+
+def names_one_maker(it: Item, style: str | None) -> bool:
+    """For the label: does the part number as written point at one maker? A maker whose numbers carry
+    no prefix (Ostrava's 6202-2Z) writes the generic designation, so any maker's version is right."""
+    if it.category in ("bearing", "tapered bearing") and MAKER_PREFIX.match(it.mfr_pn) is None and not re.match(r"^[A-Z]{2,}", it.mfr_pn):
+        return style == "sku"
+    return brand_specific(it, style)
 
 
 def brand_specific(it: Item, style: str | None) -> bool:

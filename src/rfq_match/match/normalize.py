@@ -30,6 +30,19 @@ def _drop_zeros(pn: str) -> str:
     return re.sub(r"(?<![0-9])0+(?=[0-9])", "", pn)
 
 
+def full_keys(pn: str | None) -> set[str]:
+    """The whole part number, maker prefix included: what names one maker's item."""
+    if not pn:
+        return set()
+    out = set()
+    for variant in (pn.upper(), _drop_zeros(pn.upper())):
+        c = compact(variant)
+        for rx, rep in SUFFIX_SYNONYMS:
+            c = rx.sub(rep, c)
+        out.add(c)
+    return {k for k in out if len(k) >= 4}
+
+
 def pn_keys(pn: str | None) -> set[str]:
     """Every key this part number is known by. Keys shorter than 4 characters are too common to use."""
     if not pn:
@@ -78,9 +91,10 @@ PHRASES = [  # longest first; customer words -> catalog words
     (r"\byellow zinc\b|\byel zinc\b|\byz\b", "yel zn"), (r"\bzinc plated\b|\bzinc\b|\bzp\b", "zn"),
     (r"\bblack oxide\b|\bblk oxide\b|\bblk ox\b", "blk ox"), (r"\balloy\b", "alloy blk ox"),
     (r"\b18-8 stainless\b|\b18-8 ss\b|\b316 stainless\b|\bstainless steel\b|\bstainless\b", "ss"),
-    (r"\bss316\b|\b316 ss\b", "ss 316"), (r"\bcarbon steel\b|\bcarbon stl\b", "carbon"),
+    (r"\bss316\b|\b316 ss\b", "ss 316"), (r"\ba2-70\b", "a2"), (r"\bcarbon steel\b|\bcarbon stl\b", "carbon"),
     (r"\bgrade (\d)\b|\bgr (\d)\b", r"gr\1\2"), (r"\bclass (\d+\.\d)\b|\bcl(\d+\.\d)\b", r"cl\1\2"),
     (r"\b(\d)-?(?:pc|piece)\b", r"\1pc"), (r"\btype (\d+)\b|\bt(\d\d)\b", r"type\1\2"),
+    (r"\b(?:bx|pk|box|pack|pkg|bag)(?: of)? ?/?(\d+)\b", r"pack\1"), (r"\b(\d+) ?psi\b", r"\1psi"),
     (r"\b(\d+) ?grit\b", r"\1grit"), (r"\b(\d+) ?mil\b", r"\1mil"), (r"\b(\d+) ?lb\b", r"\1lb"),
     (r"\b(\d+) ?amps?\b|\b(\d+)a\b", r"\1\2a"), (r"\b(\d+) ?v\b", r"\1v"), (r"\b(\d+) ?ft\b", r"\1ft"),
     (r"\banti-?fog\b", "antifog"), (r"\bfull port\b", ""), (r"\bthreaded\b", "fnpt"),
@@ -88,12 +102,12 @@ PHRASES = [  # longest first; customer words -> catalog words
 ]
 PHRASES_RX = [(re.compile(p), r) for p, r in PHRASES]
 TOKEN_SYNONYMS = {"mjic": "jic", "fjic": "jic", "morb": "orb", "mnpt": "npt", "fnpt": "npt", "swvl": "swivel",
-                  "elb": "elbow", "adpt": "adapter", "str": "straight", "brs": "brass", "galv": "galvanized",
-                  "galvanized": "galv", "black": "blk", "blue": "blu", "white": "wht", "green": "grn", "natural": "nat",
+                  "elb": "elbow", "adpt": "adapter", "str": "straight", "brs": "brass",
+                  "galvanized": "galv", "galvanised": "galv", "black": "blk", "blue": "blu", "white": "wht", "green": "grn", "natural": "nat",
                   "clear": "clr", "amber": "amb", "smoke": "smk", "indoor/outdoor": "io", "pf": "", "stl": "",
                   "male": "", "female": "", "plain": "pl", "dz": "", "sealed": "2rs", "shielded": "zz"}
 STOP = {"for", "of", "the", "with", "and", "a", "an", "x", "in", "box", "bx", "pk", "pkg", "each", "ea", "per", "to", "or",
-        "set", "screw", "od", "id", "tube", "bore", "shaft", "lens", "size", "coated", "point", "split_pt", "135",
+        "screw", "od", "id", "tube", "bore", "shaft", "lens", "size", "coated", "point", "split_pt", "135",
         "finish", "plated", "housing", "coil", "pole", "3p", "vinyl", "stud", "awg", "psi", "hose", "x-"}
 
 
@@ -110,12 +124,24 @@ def _sizes(t: str) -> str:
     return t
 
 
+# words that name a material, finish, grade, seal, color or coating: an item without one the customer wrote
+# is a different item, whatever the rest of the description says
+SPEC_WORDS = {"ss", "brass", "galv", "carbon", "zn", "yel", "blk", "pl", "nbr", "fkm", "epdm", "silicone", "2rs", "zz",
+              "c3", "gr2", "gr5", "gr8", "cl8.8", "cl10.9", "a2", "antifog", "clr", "amb", "smk", "io", "blu", "wht", "red",
+              "grn", "nat", "swivel", "zirc", "ceramic", "alum_ox", "cobalt", "tin", "socket_weld", "2pc", "3pc", "stainless",
+              "iron", "polyurethane"}
+
+SIZE = r"(m\d+(?:-[\d.]+)?|\d+(?:-\d+/\d+|/\d+)?(?:-\d+)?(?:mm)?)"
+PAIR = re.compile(SIZE + r"(?:\s+(?:tube|od|hose))?\s+x\s+" + SIZE + r"(?![\w/])")
+
+
 def canon_tokens(text: str) -> list[str]:
     t = text.lower()
     t = _sizes(t)
     for rx, rep in PHRASES_RX:
         t = rx.sub(rep, t)
-    out: list[str] = []
+    # order matters in "3/8 tube x 1/4 NPT" and "-6 x -8": keep each pair as one token too
+    out: list[str] = [f"{m.group(1).removesuffix('mm')}x{m.group(2).removesuffix('mm')}" for m in PAIR.finditer(t)]
     for raw in re.split(r"[\s,;()]+", t):
         tok = raw.strip(".:#'*")
         if not tok or tok in STOP or tok.startswith("bx/") or tok.startswith("pk/"):

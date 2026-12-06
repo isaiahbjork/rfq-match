@@ -8,7 +8,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .normalize import canon_tokens, pn_keys
+from .normalize import canon_tokens, full_keys, pn_keys
 
 
 @dataclass
@@ -33,12 +33,15 @@ class Catalog:
         self.items = items
         self.by_sku = {it.sku: it for it in items}
         self.by_key: dict[str, set[str]] = defaultdict(set)
+        self.by_full: dict[str, set[str]] = defaultdict(set)
         self.by_token: dict[str, set[str]] = defaultdict(set)
         for it in items:
             it.tokens = canon_tokens(f"{it.description} {it.category}")
             for pn in [it.mfr_pn, it.sku, *it.alt_pns]:
                 for k in pn_keys(pn):
                     self.by_key[k].add(it.sku)
+                for k in full_keys(pn):
+                    self.by_full[k].add(it.sku)
             for t in set(it.tokens):
                 self.by_token[t].add(it.sku)
         n = len(items)
