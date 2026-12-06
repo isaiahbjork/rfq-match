@@ -209,24 +209,26 @@ def write_csv(r: Rfq, path: Path, rng: random.Random) -> None:
 
 # --- email ----------------------------------------------------------------------------------
 
-def email_line(ln: Line, rng: random.Random) -> str:
+def email_line(ln: Line, rng: random.Random, n: int) -> str:
+    """Customers write lists, sentences and everything between; a pack or a length always names its unit."""
     u = ln.uom_written
     body = f"{ln.pn} {ln.description}" if ln.pn else ln.description
     if ln.pn and rng.random() < 0.3:
         body = f"{ln.description} (P/N {ln.pn})"
-    style = rng.randrange(5) if ln.uom == "EA" else rng.choice([0, 2, 4])  # a pack or a length always names its unit
-    if style == 0:
-        return f"- {ln.qty} {u} {body}"
-    if style == 1:
-        return f"({ln.qty}) {body}"
-    if style == 2:
-        return f"qty {ln.qty} {u} - {body}"
-    if style == 3:
-        return f"{ln.qty} x {body}"
     word = NUMBER_WORDS.get(ln.qty)
+    forms = [f"- {ln.qty} {u} {body}", f"qty {ln.qty} {u} - {body}", f"{n}. {body} - {ln.qty} {u}",
+             f"Need {ln.qty} {u} of the {body}", f"Could you also price {ln.qty} {u} {body}?", f"* {body}, {ln.qty} {u}"]
     if word and ln.uom in ("BX", "PK", "RL"):
-        return f"Also need {word} {u} of {body}."
-    return f"* {body}, {ln.qty} {u}"
+        forms.append(f"Also need {word} {u} of {body}.")
+    if ln.uom == "EA":
+        forms += [f"({ln.qty}) {body}", f"{ln.qty} x {body}", f"{body} x{ln.qty}", f"{body} -- qty {ln.qty}"]
+        if word:
+            forms.append(f"We are also out of {body}, could use {word}.")
+    return rng.choice(forms)
+
+
+CHATTER = ["Same brand as last order is fine.", "Let me know if anything is on backorder.",
+           "Partial shipments are OK.", "Please include freight to our dock."]
 
 
 def write_email(r: Rfq, path: Path, rng: random.Random, old: list[Line] | None = None) -> None:
@@ -241,13 +243,15 @@ def write_email(r: Rfq, path: Path, rng: random.Random, old: list[Line] | None =
     greet = rng.choice(["Hi team,", "Good morning,", "Hello Harbor Line,", "Hi,"])
     ask = rng.choice(["Please quote the following:", "Can you price these out for me?", "Need a quote on:",
                       "Looking for pricing and availability on the below."])
-    lines = [email_line(ln, rng) for ln in r.lines]
+    lines = [email_line(ln, rng, i + 1) for i, ln in enumerate(r.lines)]
+    if len(lines) > 2 and rng.random() < 0.4:
+        lines.insert(rng.randrange(1, len(lines)), rng.choice(CHATTER))
     need = f"\nWe need these by {r.need_text}." if r.need_text else "\nASAP if you have them on the shelf."
     sig = f"\nThanks,\n{c.buyer}\nMaintenance Purchasing, {c.name}\n{c.phone} ext {rng.randrange(100, 400)}\n{c.city}"
     body = f"{greet}\n\n{ask}\n\n" + "\n".join(lines) + "\n" + need + "\n" + sig + "\n"
     if old:
         sent = r.sent.replace(day=max(1, r.sent.day - 9))
         body += (f"\n\nOn {sent.strftime('%a, %b %d, %Y')} at 7:12 AM, {c.buyer} <{first.lower()}@{c.domain}> wrote:\n"
-                 + "\n".join(f"> {email_line(ln, rng)}" for ln in old) + "\n> \n> Thanks,\n> " + first + "\n")
+                 + "\n".join(f"> {email_line(ln, rng, i + 1)}" for i, ln in enumerate(old)) + "\n> \n> Thanks,\n> " + first + "\n")
     msg.set_content(body, cte="8bit")
     path.write_bytes(bytes(msg))
