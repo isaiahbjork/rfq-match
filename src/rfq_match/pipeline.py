@@ -25,8 +25,8 @@ from .extract.model import ExtractedLine, Extraction
 from .ingest import ingest
 from .match.catalog import Catalog
 from .match.confidence import Calibration
-from .match.pick import LineQuery, Pick, Picker
 from .match.normalize import pn_keys
+from .match.pick import LineQuery, Pick, Picker
 from .match.retrieve import Candidate, _same_item, candidates, tie_group
 
 Decision = Literal["auto", "review"]
@@ -93,7 +93,12 @@ class Run(BaseModel):
 
 
 def config_name(extractor: str, picker: str) -> str:
-    short = {"rules": "rules", "claude-haiku-5-5": "haiku", "claude-sonnet-5-5": "sonnet", "claude-opus-5-5": "opus"}
+    short = {
+        "rules": "rules",
+        "claude-haiku-5-5": "haiku",
+        "claude-sonnet-5-5": "sonnet",
+        "claude-opus-5-5": "opus",
+    }
     return f"{short.get(extractor, extractor)}-{short.get(picker, picker)}"
 
 
@@ -101,14 +106,28 @@ def features(cat: Catalog, cands: list[Candidate], pick: Pick, line: ExtractedLi
     chosen = next((c for c in cands if c.sku == pick.sku), None)
     base = {"grounded": float(line.grounded), "has_pn": float(bool(line.part_number.value))}
     if chosen is None:
-        return {"pn_exact": 0.0, "pn_fuzzy": 0.0, "coverage": 0.0, "precision": 0.0, "missing_numbers": 3.0,
-                "margin": 0.0, "agrees": 0.0, **base}
+        return {
+            "pn_exact": 0.0,
+            "pn_fuzzy": 0.0,
+            "coverage": 0.0,
+            "precision": 0.0,
+            "missing_numbers": 3.0,
+            "margin": 0.0,
+            "agrees": 0.0,
+            **base,
+        }
     item = cat.by_sku[chosen.sku]
     others = [c for c in cands if c.sku != chosen.sku and not _same_item(cat.by_sku[c.sku], item)]
-    return {"pn_exact": float(chosen.pn_exact), "pn_fuzzy": chosen.pn_fuzzy, "coverage": chosen.coverage,
-            "precision": chosen.precision, "missing_numbers": float(min(len(chosen.missing_numbers), 3)),
-            "margin": round(chosen.score - (others[0].score if others else 0.0), 4),
-            "agrees": float(chosen.sku in tie_group(cat, cands)), **base}
+    return {
+        "pn_exact": float(chosen.pn_exact),
+        "pn_fuzzy": chosen.pn_fuzzy,
+        "coverage": chosen.coverage,
+        "precision": chosen.precision,
+        "missing_numbers": float(min(len(chosen.missing_numbers), 3)),
+        "margin": round(chosen.score - (others[0].score if others else 0.0), 4),
+        "agrees": float(chosen.sku in tie_group(cat, cands)),
+        **base,
+    }
 
 
 def order_for(qty: object, uom: object, cat: Catalog, sku: str | None) -> Order | None:
@@ -159,7 +178,11 @@ def pack_overshoot(order: Order | None, qty: object) -> list[str]:
     if order is None or "rounded up" not in order.note or not isinstance(qty, int) or qty <= 0:
         return []
     pack = int(order.note.split(" of ")[-1].split(",")[0])
-    return [f"the pack is much larger than asked: {order.note}"] if order.qty * pack > 1.25 * qty and order.qty == 1 else []
+    return (
+        [f"the pack is much larger than asked: {order.note}"]
+        if order.qty * pack > 1.25 * qty and order.qty == 1
+        else []
+    )
 
 
 def decide(line: LineResult, cal: Calibration | None) -> None:
@@ -194,16 +217,36 @@ def process(doc: Document, cat: Catalog, extractor: Extractor, picker: Picker, c
     for ln in ex.lines:
         cands = candidates(cat, _s(ln.part_number.value), _s(ln.description.value))
         source = " / ".join(doc.lines[i].text for i in ln.source_lines)
-        queries.append(LineQuery(ln.n, _s(ln.part_number.value), _s(ln.description.value), ln.qty.value, ln.uom.value,
-                                 source, cands))
+        queries.append(
+            LineQuery(
+                ln.n,
+                _s(ln.part_number.value),
+                _s(ln.description.value),
+                ln.qty.value,
+                ln.uom.value,
+                source,
+                cands,
+            )
+        )
     picks = picker.pick(doc.id, queries)
     out = []
     for ln, q in zip(ex.lines, queries, strict=True):
         p = picks[ln.n]
         order = order_for(ln.qty.value, ln.uom.value, cat, p.sku)
-        checks = unsure_fields(doc, ln) + part_number_conflict(cat, _s(ln.part_number.value), p.sku) + pack_overshoot(order, ln.qty.value)
-        r = LineResult(n=ln.n, extracted=ln, candidates=q.candidates, pick=p, features=features(cat, q.candidates, p, ln),
-                       order=order, checks=checks)
+        checks = (
+            unsure_fields(doc, ln)
+            + part_number_conflict(cat, _s(ln.part_number.value), p.sku)
+            + pack_overshoot(order, ln.qty.value)
+        )
+        r = LineResult(
+            n=ln.n,
+            extracted=ln,
+            candidates=q.candidates,
+            pick=p,
+            features=features(cat, q.candidates, p, ln),
+            order=order,
+            checks=checks,
+        )
         decide(r, cal)
         out.append(r)
     return DocResult(doc=doc, extraction=ex, lines=out)
@@ -213,8 +256,16 @@ def _s(v: object) -> str | None:
     return None if v is None else str(v)
 
 
-def run(name: str, files: list[tuple[str, Path]], cat: Catalog, extractor: Extractor, picker: Picker,
-        cal: Calibration | None, ocr_cache: Path | None, workers: int = 1) -> Run:
+def run(
+    name: str,
+    files: list[tuple[str, Path]],
+    cat: Catalog,
+    extractor: Extractor,
+    picker: Picker,
+    cal: Calibration | None,
+    ocr_cache: Path | None,
+    workers: int = 1,
+) -> Run:
     """Documents are independent; with a model in the loop, `workers` > 1 runs them in parallel threads."""
 
     def one(item: tuple[str, Path]) -> DocResult:
@@ -225,8 +276,14 @@ def run(name: str, files: list[tuple[str, Path]], cat: Catalog, extractor: Extra
             docs = list(pool.map(one, files))
     else:
         docs = [one(f) for f in files]
-    return Run(name=name, extractor=extractor.name, picker=picker.name, created=datetime.now(UTC).isoformat(timespec="seconds"),
-               docs=docs, calibration=cal.__dict__ if cal else None)
+    return Run(
+        name=name,
+        extractor=extractor.name,
+        picker=picker.name,
+        created=datetime.now(UTC).isoformat(timespec="seconds"),
+        docs=docs,
+        calibration=cal.__dict__ if cal else None,
+    )
 
 
 def recalibrate(r: Run, cal: Calibration) -> None:

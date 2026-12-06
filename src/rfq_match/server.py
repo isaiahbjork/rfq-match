@@ -90,13 +90,18 @@ def create_app(s: Settings, run_name: str) -> FastAPI:
         w = csv.DictWriter(buf, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-        return Response(buf.getvalue(), media_type="text/csv",
-                        headers={"content-disposition": f'attachment; filename="{run_name}-lines.csv"'})
+        return Response(
+            buf.getvalue(),
+            media_type="text/csv",
+            headers={"content-disposition": f'attachment; filename="{run_name}-lines.csv"'},
+        )
 
     @app.get("/api/export.json")
     def export_json() -> JSONResponse:
-        return JSONResponse(to_erp(run, cat, reviews.for_run(run_name)),
-                            headers={"content-disposition": f'attachment; filename="{run_name}-erp.json"'})
+        return JSONResponse(
+            to_erp(run, cat, reviews.for_run(run_name)),
+            headers={"content-disposition": f'attachment; filename="{run_name}-erp.json"'},
+        )
 
     @app.get("/")
     def index() -> FileResponse:

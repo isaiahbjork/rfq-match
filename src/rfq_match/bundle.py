@@ -40,16 +40,42 @@ def docs_bundle(run: Run, labels: dict[str, Any]) -> list[dict[str, Any]]:
     out = []
     for d in run.docs:
         doc, lab = d.doc, labels.get(d.doc.id, {})
-        out.append({
-            "id": doc.id, "kind": doc.kind, "file": Path(doc.path).name, "type": lab.get("type", doc.kind),
-            "form": lab.get("form", doc.kind), "split": lab.get("split"), "customer": lab.get("customer"),
-            "rfq_no": lab.get("rfq_no"), "subject": doc.subject,
-            "pages": [{"n": p.number, "w": round(p.width, 2), "h": round(p.height, 2), "units": p.units,
-                       "img": f"pages/{doc.id}-p{p.number}.webp" if doc.kind in ("pdf", "scan") else None} for p in doc.pages],
-            "lines": [{"id": ln.id, "p": ln.page, "q": ln.quoted,
-                       "w": [[w.text, round(w.x0, 1), round(w.y0, 1), round(w.x1, 1), round(w.y1, 1)]
-                             + ([round(w.conf)] if w.conf is not None else []) for w in ln.words]} for ln in doc.lines],
-        })
+        out.append(
+            {
+                "id": doc.id,
+                "kind": doc.kind,
+                "file": Path(doc.path).name,
+                "type": lab.get("type", doc.kind),
+                "form": lab.get("form", doc.kind),
+                "split": lab.get("split"),
+                "customer": lab.get("customer"),
+                "rfq_no": lab.get("rfq_no"),
+                "subject": doc.subject,
+                "pages": [
+                    {
+                        "n": p.number,
+                        "w": round(p.width, 2),
+                        "h": round(p.height, 2),
+                        "units": p.units,
+                        "img": f"pages/{doc.id}-p{p.number}.webp" if doc.kind in ("pdf", "scan") else None,
+                    }
+                    for p in doc.pages
+                ],
+                "lines": [
+                    {
+                        "id": ln.id,
+                        "p": ln.page,
+                        "q": ln.quoted,
+                        "w": [
+                            [w.text, round(w.x0, 1), round(w.y0, 1), round(w.x1, 1), round(w.y1, 1)]
+                            + ([round(w.conf)] if w.conf is not None else [])
+                            for w in ln.words
+                        ],
+                    }
+                    for ln in doc.lines
+                ],
+            }
+        )
     return out
 
 
@@ -67,26 +93,58 @@ def run_bundle(run: Run, cat: Catalog, labels: dict[str, Any]) -> dict[str, Any]
             g = gold_of.get(i)
             if g:
                 skus.update(g["expected"])
-            items.append({
-                "n": ln.n, "src": ln.extracted.source_lines,
-                "f": {k: {"v": v.value, "r": [[r.line, r.word] for r in v.refs], "ok": v.found}
-                      for k, v in ln.extracted.fields().items()},
-                "cands": [{"sku": c.sku, "score": c.score, "pn": c.pn_exact, "cov": c.coverage, "prec": c.precision,
-                           "miss": c.missing_numbers} for c in ln.candidates],
-                "pick": {"sku": ln.pick.sku, "why": ln.pick.reason, "by": ln.pick.by},
-                "conf": ln.confidence, "decision": ln.decision, "flags": ln.flags,
-                "order": ln.order.model_dump() if ln.order else None,
-                "gold": g,
-            })
+            items.append(
+                {
+                    "n": ln.n,
+                    "src": ln.extracted.source_lines,
+                    "f": {
+                        k: {"v": v.value, "r": [[r.line, r.word] for r in v.refs], "ok": v.found}
+                        for k, v in ln.extracted.fields().items()
+                    },
+                    "cands": [
+                        {
+                            "sku": c.sku,
+                            "score": c.score,
+                            "pn": c.pn_exact,
+                            "cov": c.coverage,
+                            "prec": c.precision,
+                            "miss": c.missing_numbers,
+                        }
+                        for c in ln.candidates
+                    ],
+                    "pick": {"sku": ln.pick.sku, "why": ln.pick.reason, "by": ln.pick.by},
+                    "conf": ln.confidence,
+                    "decision": ln.decision,
+                    "flags": ln.flags,
+                    "order": ln.order.model_dump() if ln.order else None,
+                    "gold": g,
+                }
+            )
         missed = [g for j, g in enumerate(gold) if all(pj != j for _, pj in pairs if _ is not None)]
         docs.append({"id": d.doc.id, "rfq_no": d.extraction.rfq_no, "items": items, "missed": missed})
     report_test = evaluate(run, labels, "test") if labels else None
     report_all = evaluate(run, labels, None) if labels else None
     return {
-        "run": {"name": run.name, "extractor": run.extractor, "picker": run.picker, "config": run.config,
-                "created": run.created, "usage": run.usage, "calibration": run.calibration},
+        "run": {
+            "name": run.name,
+            "extractor": run.extractor,
+            "picker": run.picker,
+            "config": run.config,
+            "created": run.created,
+            "usage": run.usage,
+            "calibration": run.calibration,
+        },
         "docs": docs,
-        "catalog": {s: [cat.by_sku[s].mfr, cat.by_sku[s].mfr_pn, cat.by_sku[s].description, cat.by_sku[s].uom,
-                        cat.by_sku[s].pack_qty] for s in sorted(skus) if s in cat.by_sku},
+        "catalog": {
+            s: [
+                cat.by_sku[s].mfr,
+                cat.by_sku[s].mfr_pn,
+                cat.by_sku[s].description,
+                cat.by_sku[s].uom,
+                cat.by_sku[s].pack_qty,
+            ]
+            for s in sorted(skus)
+            if s in cat.by_sku
+        },
         "report": {"test": report_test, "all": report_all},
     }

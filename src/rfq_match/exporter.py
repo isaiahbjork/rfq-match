@@ -22,8 +22,16 @@ def source_box(doc: Document, line_ids: list[int]) -> dict[str, Any] | None:
     page = lines[0].page
     boxes = [ln.box for ln in lines if ln.page == page]
     unit = doc.pages[page - 1].units
-    return {"page": page, "units": unit, "box": [round(min(b[0] for b in boxes), 1), round(min(b[1] for b in boxes), 1),
-                                                   round(max(b[2] for b in boxes), 1), round(max(b[3] for b in boxes), 1)]}
+    return {
+        "page": page,
+        "units": unit,
+        "box": [
+            round(min(b[0] for b in boxes), 1),
+            round(min(b[1] for b in boxes), 1),
+            round(max(b[2] for b in boxes), 1),
+            round(max(b[3] for b in boxes), 1),
+        ],
+    }
 
 
 def final(line: LineResult, review: dict[str, Any] | None) -> dict[str, Any]:
@@ -33,10 +41,19 @@ def final(line: LineResult, review: dict[str, Any] | None) -> dict[str, Any]:
         values.update(review["edits"])
         if review["action"] == "no_match":
             return {**values, "sku": None, "state": "no match", "decided_by": review["reviewer"]}
-        return {**values, "sku": review["sku"], "state": "accepted" if review["action"] == "accept" else "changed",
-                "decided_by": review["reviewer"]}
+        return {
+            **values,
+            "sku": review["sku"],
+            "state": "accepted" if review["action"] == "accept" else "changed",
+            "decided_by": review["reviewer"],
+        }
     if line.decision == "auto":
-        return {**values, "sku": line.pick.sku, "state": "auto", "decided_by": f"auto (confidence {line.confidence:.2f})"}
+        return {
+            **values,
+            "sku": line.pick.sku,
+            "state": "auto",
+            "decided_by": f"auto (confidence {line.confidence:.2f})",
+        }
     return {**values, "sku": line.pick.sku, "state": "pending review", "decided_by": ""}
 
 
@@ -47,16 +64,29 @@ def to_csv_rows(run: Run, cat: Catalog, reviews: dict[tuple[str, int], dict[str,
             f = final(line, reviews.get((d.doc.id, line.n)))
             it = cat.by_sku.get(f["sku"]) if f["sku"] else None
             order = order_for(f["qty"], f["uom"], cat, f["sku"]) if it else None
-            rows.append({
-                "rfq": d.doc.id, "rfq_no": d.extraction.rfq_no or "", "line": line.n,
-                "customer_part_number": f["part_number"] or "", "description": f["description"] or "",
-                "qty": f["qty"], "uom": f["uom"], "need_date": f["need_date"] or "",
-                "sku": f["sku"] or "", "mfr": it.mfr if it else "", "mfr_pn": it.mfr_pn if it else "",
-                "catalog_description": it.description if it else "",
-                "order_qty": order.qty if order else "", "order_uom": order.uom if order else "", "order_note": order.note if order else "",
-                "confidence": line.confidence if line.confidence is not None else "", "state": f["state"],
-                "decided_by": f["decided_by"], "flags": "; ".join(line.flags),
-            })
+            rows.append(
+                {
+                    "rfq": d.doc.id,
+                    "rfq_no": d.extraction.rfq_no or "",
+                    "line": line.n,
+                    "customer_part_number": f["part_number"] or "",
+                    "description": f["description"] or "",
+                    "qty": f["qty"],
+                    "uom": f["uom"],
+                    "need_date": f["need_date"] or "",
+                    "sku": f["sku"] or "",
+                    "mfr": it.mfr if it else "",
+                    "mfr_pn": it.mfr_pn if it else "",
+                    "catalog_description": it.description if it else "",
+                    "order_qty": order.qty if order else "",
+                    "order_uom": order.uom if order else "",
+                    "order_note": order.note if order else "",
+                    "confidence": line.confidence if line.confidence is not None else "",
+                    "state": f["state"],
+                    "decided_by": f["decided_by"],
+                    "flags": "; ".join(line.flags),
+                }
+            )
     return rows
 
 
@@ -69,15 +99,46 @@ def to_erp(run: Run, cat: Catalog, reviews: dict[tuple[str, int], dict[str, Any]
             if f["state"] == "pending review":
                 pending.append(line.n)
             elif f["state"] == "no match":
-                unmatched.append({"line": line.n, "customer_part_number": f["part_number"], "description": f["description"],
-                                  "qty": f["qty"], "uom": f["uom"], "reason": line.pick.reason})
+                unmatched.append(
+                    {
+                        "line": line.n,
+                        "customer_part_number": f["part_number"],
+                        "description": f["description"],
+                        "qty": f["qty"],
+                        "uom": f["uom"],
+                        "reason": line.pick.reason,
+                    }
+                )
             else:
                 order = order_for(f["qty"], f["uom"], cat, f["sku"])
-                lines.append({"line": line.n, "sku": f["sku"], "qty": order.qty if order else f["qty"],
-                              "uom": order.uom if order else f["uom"], "need_date": f["need_date"],
-                              "customer_part_number": f["part_number"], "customer_description": f["description"],
-                              "customer_qty": f["qty"], "customer_uom": f["uom"], "conversion": order.note if order else "",
-                              "decided_by": f["decided_by"], "source": source_box(d.doc, line.extracted.source_lines)})
-        quotes.append({"rfq": d.doc.id, "rfq_no": d.extraction.rfq_no, "source_file": d.doc.path.rsplit("/", 1)[-1],
-                       "lines": lines, "unmatched": unmatched, "pending_review": pending})
-    return {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"), "run": run.name, "quotes": quotes}
+                lines.append(
+                    {
+                        "line": line.n,
+                        "sku": f["sku"],
+                        "qty": order.qty if order else f["qty"],
+                        "uom": order.uom if order else f["uom"],
+                        "need_date": f["need_date"],
+                        "customer_part_number": f["part_number"],
+                        "customer_description": f["description"],
+                        "customer_qty": f["qty"],
+                        "customer_uom": f["uom"],
+                        "conversion": order.note if order else "",
+                        "decided_by": f["decided_by"],
+                        "source": source_box(d.doc, line.extracted.source_lines),
+                    }
+                )
+        quotes.append(
+            {
+                "rfq": d.doc.id,
+                "rfq_no": d.extraction.rfq_no,
+                "source_file": d.doc.path.rsplit("/", 1)[-1],
+                "lines": lines,
+                "unmatched": unmatched,
+                "pending_review": pending,
+            }
+        )
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "run": run.name,
+        "quotes": quotes,
+    }

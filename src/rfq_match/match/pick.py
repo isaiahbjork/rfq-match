@@ -53,16 +53,28 @@ class RulesPicker:
         out = {}
         for q in lines:
             if not q.candidates:
-                out[q.n] = Pick(None, "no catalog item shares a part number or a description word with this line", self.name)
+                out[q.n] = Pick(
+                    None,
+                    "no catalog item shares a part number or a description word with this line",
+                    self.name,
+                )
                 continue
             top = q.candidates[0]
             it = self.cat.by_sku[top.sku]
             if top.pn_exact and not top.missing_numbers:
                 out[q.n] = Pick(top.sku, f"part number matches {it.mfr} {it.mfr_pn}", self.name)
             elif top.coverage >= 0.75 and not top.missing_numbers:
-                out[q.n] = Pick(top.sku, f"description matches {it.description} ({top.coverage:.0%} of the line)", self.name)
+                out[q.n] = Pick(
+                    top.sku,
+                    f"description matches {it.description} ({top.coverage:.0%} of the line)",
+                    self.name,
+                )
             else:
-                gap = f"the closest item lacks {', '.join(top.missing_numbers)}" if top.missing_numbers else "no candidate accounts for the line"
+                gap = (
+                    f"the closest item lacks {', '.join(top.missing_numbers)}"
+                    if top.missing_numbers
+                    else "no candidate accounts for the line"
+                )
                 out[q.n] = Pick(None, gap, self.name)
         return out
 
@@ -93,7 +105,11 @@ PICK_SCHEMA = {
             "items": {
                 "type": "object",
                 # reason before sku: the model decides after it has written down the deciding detail
-                "properties": {"line": {"type": "integer"}, "reason": {"type": "string"}, "sku": {"type": ["string", "null"]}},
+                "properties": {
+                    "line": {"type": "integer"},
+                    "reason": {"type": "string"},
+                    "sku": {"type": ["string", "null"]},
+                },
                 "required": ["line", "reason", "sku"],
                 "additionalProperties": False,
             },
@@ -117,9 +133,13 @@ class ClaudePicker:
     def prompt(self, lines: list[LineQuery]) -> str:
         blocks = []
         for q in lines:
-            head = [f"Line {q.n}", f"  source text: {q.source_text}",
-                    f"  part number: {q.part_number or '(none)'}", f"  description: {q.description or '(none)'}",
-                    f"  quantity: {q.qty} {q.uom or ''}".rstrip()]
+            head = [
+                f"Line {q.n}",
+                f"  source text: {q.source_text}",
+                f"  part number: {q.part_number or '(none)'}",
+                f"  description: {q.description or '(none)'}",
+                f"  quantity: {q.qty} {q.uom or ''}".rstrip(),
+            ]
             cands = [self.candidate_line(c.sku) for c in q.candidates]
             blocks.append("\n".join(head + ["  candidates:"] + (cands or ["  (none)"])))
         return "Match each line.\n\n" + "\n\n".join(blocks)
@@ -127,8 +147,14 @@ class ClaudePicker:
     def pick(self, doc_id: str, lines: list[LineQuery]) -> dict[int, Pick]:
         if not lines:
             return {}
-        data = self.llm.json(f"{doc_id}.pick", model=self.model, system=PICK_SYSTEM, user=self.prompt(lines),
-                             schema=PICK_SCHEMA, effort="medium")
+        data = self.llm.json(
+            f"{doc_id}.pick",
+            model=self.model,
+            system=PICK_SYSTEM,
+            user=self.prompt(lines),
+            schema=PICK_SCHEMA,
+            effort="medium",
+        )
         allowed = {q.n: {c.sku for c in q.candidates} for q in lines}
         out = {}
         for p in data.get("picks", []):

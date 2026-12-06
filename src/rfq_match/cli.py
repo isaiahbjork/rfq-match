@@ -20,8 +20,11 @@ from .pipeline import Extractor, RulesExtractor, Run, config_name, recalibrate
 from .pipeline import run as run_pipeline
 from .report import evaluate, markdown
 
-app = typer.Typer(add_completion=False, no_args_is_help=True,
-                  help="Documents in, matched line items out: RFQ extraction and catalog matching you can measure.")
+app = typer.Typer(
+    add_completion=False,
+    no_args_is_help=True,
+    help="Documents in, matched line items out: RFQ extraction and catalog matching you can measure.",
+)
 
 
 def _settings() -> Settings:
@@ -97,7 +100,9 @@ def run(
     auto = sum(ln.decision == "auto" for d in r.docs for ln in d.lines)
     typer.echo(f"{name}: {len(r.docs)} documents, {lines} lines, {auto} auto-accepted, {lines - auto} to review")
     for model, u in llm.usage.items():
-        typer.echo(f"  {model}: {u.calls} calls, {u.input_tokens:,} in / {u.output_tokens:,} out tokens, ${u.cost_usd:.4f}")
+        typer.echo(
+            f"  {model}: {u.calls} calls, {u.input_tokens:,} in / {u.output_tokens:,} out tokens, ${u.cost_usd:.4f}"
+        )
     if not r.calibration:
         typer.echo(f"  no calibration for {cfg} yet: run `rfq-match tune --run {name}`")
 
@@ -133,8 +138,10 @@ def tune(run_name: Annotated[str, typer.Option("--run")] = "rules") -> None:
     cal.save(s.calibration / f"{r.config}.json")
     recalibrate(r, cal)
     r.save(s.run_path(run_name))
-    typer.echo(f"{r.config}: fit on {cal.tune_lines} picked tune lines; auto-accept at confidence >= {cal.threshold:.3f} "
-               f"keeps {cal.tune_accepted:.0%} of picks at {cal.tune_precision:.1%} precision on tune")
+    typer.echo(
+        f"{r.config}: fit on {cal.tune_lines} picked tune lines; auto-accept at confidence >= {cal.threshold:.3f} "
+        f"keeps {cal.tune_accepted:.0%} of picks at {cal.tune_precision:.1%} precision on tune"
+    )
 
 
 @app.command("eval")
@@ -170,7 +177,9 @@ def eval_(
 @app.command()
 def export(
     run_name: Annotated[str, typer.Option("--run")] = "rules",
-    fmt: Annotated[str, typer.Option("--format", help="csv (every line) or erp (accepted lines, ERP-ready JSON)")] = "csv",
+    fmt: Annotated[
+        str, typer.Option("--format", help="csv (every line) or erp (accepted lines, ERP-ready JSON)")
+    ] = "csv",
     out: Annotated[Path | None, typer.Option(help="file to write; stdout when omitted")] = None,
 ) -> None:
     """Export a run with any review decisions applied."""

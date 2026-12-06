@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pdfplumber
 
-from ..doc import Document, Page, Word
+from ..doc import Document, Page, TextLine, Word
 from .lines import group_lines
 from .ocr import ocr_page
 
@@ -15,7 +15,7 @@ MIN_TEXT_CHARS = 20  # fewer characters than this on a page means it is a scan
 
 def read_pdf(path: Path, doc_id: str, ocr_cache: Path | None) -> Document:
     pages: list[Page] = []
-    lines = []
+    lines: list[TextLine] = []
     scanned = False
     with pdfplumber.open(path) as pdf:
         for n, p in enumerate(pdf.pages, start=1):

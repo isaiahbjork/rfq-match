@@ -15,7 +15,17 @@ from pathlib import Path
 
 import numpy as np
 
-FEATURES = ("pn_exact", "pn_fuzzy", "coverage", "precision", "missing_numbers", "margin", "agrees", "grounded", "has_pn")
+FEATURES = (
+    "pn_exact",
+    "pn_fuzzy",
+    "coverage",
+    "precision",
+    "missing_numbers",
+    "margin",
+    "agrees",
+    "grounded",
+    "has_pn",
+)
 TARGET_PRECISION = 0.99
 
 
@@ -59,11 +69,22 @@ def fit(config: str, xs: list[dict[str, float]], ys: list[bool], l2: float = 0.5
         b -= 0.1 * float(np.mean(p - y))
     probs = 1 / (1 + np.exp(-(Z @ w + b)))
     threshold, precision, accepted = pick_threshold(probs.tolist(), ys)
-    return Calibration(config, [round(float(v), 5) for v in w], round(b, 5), mean.round(5).tolist(), scale.round(5).tolist(),
-                       threshold, len(ys), precision, accepted)
+    return Calibration(
+        config,
+        [round(float(v), 5) for v in w],
+        round(b, 5),
+        mean.round(5).tolist(),
+        scale.round(5).tolist(),
+        threshold,
+        len(ys),
+        precision,
+        accepted,
+    )
 
 
-def pick_threshold(scores: list[float], correct: list[bool], target: float = TARGET_PRECISION) -> tuple[float, float, float]:
+def pick_threshold(
+    scores: list[float], correct: list[bool], target: float = TARGET_PRECISION
+) -> tuple[float, float, float]:
     """The lowest score whose accepted set (score >= it) is at least `target` correct."""
     order = sorted(zip(scores, correct, strict=True), key=lambda t: -t[0])
     best = (1.01, 1.0, 0.0)

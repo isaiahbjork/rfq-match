@@ -25,8 +25,11 @@ def _grid(rows: list[list[object]], doc_id: str, path: Path, kind: str) -> Docum
     lines: list[TextLine] = []
     width = 1
     for r, row in enumerate(rows):
-        words = [Word(text=_cell_text(v), x0=c, y0=r, x1=c + 1, y1=r + 1)
-                 for c, v in enumerate(row) if v is not None and _cell_text(v) != ""]
+        words = [
+            Word(text=_cell_text(v), x0=c, y0=r, x1=c + 1, y1=r + 1)
+            for c, v in enumerate(row)
+            if v is not None and _cell_text(v) != ""
+        ]
         if words:
             lines.append(TextLine(id=len(lines), page=1, words=words))
             width = max(width, len(row))

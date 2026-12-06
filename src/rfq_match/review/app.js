@@ -262,12 +262,12 @@ function renderLines() {
     const { st, sku } = stateOf(d.id, it);
     const v = fieldValues(d.id, it);
     const ok = labelOK(it, sku);
-    const chip = { auto: `auto ${it.conf?.toFixed(2) ?? ""}`, review: "review", accepted: "accepted", changed: "changed", nomatch: "no match" }[st];
+    const chip = { auto: "auto", review: "review", accepted: "accepted", changed: "changed", nomatch: "no match" }[st];
     const mark = ok == null ? "" : `<span class="lab ${ok ? "ok" : "no"}" title="${ok ? "matches the label" : "differs from the label"}">${ok ? "✓" : "✗"}</span>`;
     rows += `<tr class="it ${it.n === S.n ? "sel" : ""}" data-n="${it.n}">
-      <td class="n">${it.n}</td><td class="q">${esc(v.qty)} ${esc(v.uom || "")}</td>
+      <td class="n">${it.n}</td><td class="qt">${esc(v.qty)} ${esc(v.uom || "")}</td>
       <td class="d">${v.part_number ? `<span class="pn">${esc(v.part_number)}</span>` : ""}${esc(v.description)}</td>
-      <td class="s"><span class="st ${st}">${chip}</span>${mark}</td></tr>`;
+      <td class="s"><span class="st st-${st}">${chip}</span>${mark}</td></tr>`;
     if (it.n === S.n) rows += `<tr class="detail"><td colspan="4">${renderCard(d.id, it)}</td></tr>`;
   }
   const missed = bd.missed?.length
@@ -304,7 +304,8 @@ function renderCard(docId, it) {
   const cal = B().run.calibration;
   const meter = it.conf != null && cal ? `<div class="meter">Confidence ${it.conf.toFixed(2)}
     <span class="track"><span class="fill ${it.conf < cal.threshold ? "low" : ""}" style="width:${it.conf * 100}%"></span><span class="tick" style="left:${cal.threshold * 100}%" title="auto-accept line ${cal.threshold}"></span></span>auto at ${cal.threshold.toFixed(2)}</div>` : "";
-  const flags = st === "review" && it.flags.length ? `<ul class="flags">${it.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
+  const shown = it.flags.filter((f) => !f.startsWith("no match"));  // the pick block already says why
+  const flags = st === "review" && shown.length ? `<ul class="flags">${shown.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "";
   const cands = it.cands.map((c, i) => {
     const t = catTitle(c.sku);
     const sig = [c.pn ? '<span class="tag g">part no.</span>' : "", `<span class="tag">covers ${Math.round(c.cov * 100)}%</span>`,
@@ -386,10 +387,10 @@ function cropOf(d, lineIds) {
   if (d.kind === "pdf" || d.kind === "scan") {
     const p = d.pages[lines[0].p - 1];
     const ws = lines.filter((l) => l.p === p.n).flatMap((l) => l.w);
-    const y0 = Math.max(0, Math.min(...ws.map((w) => w[2])) - 10);
-    const y1 = Math.min(p.h, Math.max(...ws.map((w) => w[4])) + 10);
-    const x0 = 36;
-    const bw = p.w - 72;
+    const y0 = Math.max(0, Math.min(...ws.map((w) => w[2])) - 16);
+    const y1 = Math.min(p.h, Math.max(...ws.map((w) => w[4])) + 16);
+    const x0 = Math.max(0, Math.min(...ws.map((w) => w[1])) - 14);
+    const bw = Math.min(p.w, Math.max(...ws.map((w) => w[3])) + 14) - x0;
     const bh = y1 - y0;
     return `<div class="crop" style="aspect-ratio:${bw}/${bh}"><img src="${p.img}" alt="" loading="lazy" style="width:${(p.w / bw) * 100}%;left:${(-x0 / bw) * 100}%;top:${(-y0 / bh) * 100}%"></div>`;
   }

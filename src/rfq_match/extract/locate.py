@@ -15,8 +15,21 @@ from rapidfuzz import fuzz
 from ..doc import Document
 from .model import FieldValue, Ref, normalize_uom
 
-NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
-                "ten": 10, "twelve": 12, "dozen": 12, "twenty": 20}
+NUMBER_WORDS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "twelve": 12,
+    "dozen": 12,
+    "twenty": 20,
+}
 
 
 def _norm(s: str) -> str:
@@ -24,8 +37,12 @@ def _norm(s: str) -> str:
 
 
 def _flat(doc: Document, line_ids: list[int]) -> list[tuple[int, int, str]]:
-    return [(lid, i, w.text) for lid in sorted(set(line_ids)) if 0 <= lid < len(doc.lines)
-            for i, w in enumerate(doc.lines[lid].words)]
+    return [
+        (lid, i, w.text)
+        for lid in sorted(set(line_ids))
+        if 0 <= lid < len(doc.lines)
+        for i, w in enumerate(doc.lines[lid].words)
+    ]
 
 
 def locate_text(doc: Document, value: str | None, line_ids: list[int], min_score: float = 85) -> FieldValue:
@@ -81,9 +98,20 @@ def locate_uom(doc: Document, value: str | None, line_ids: list[int]) -> FieldVa
 
 def date_renderings(d: date) -> list[str]:
     m, dd, y = d.month, d.day, d.year
-    return [f"{m}/{dd}/{y}", f"{m:02d}/{dd:02d}/{y}", f"{m:02d}/{dd:02d}/{y % 100:02d}", f"{m}/{dd}/{y % 100:02d}",
-            f"{dd:02d}/{m:02d}/{y}", d.isoformat(), d.strftime("%Y%m%d"), d.strftime("%b %d, %Y"), f"{m}/{dd}",
-            d.strftime("%B %d").replace(" 0", " "), d.strftime("%b %d"), f"{d.strftime('%b')} {dd}, {y}"]
+    return [
+        f"{m}/{dd}/{y}",
+        f"{m:02d}/{dd:02d}/{y}",
+        f"{m:02d}/{dd:02d}/{y % 100:02d}",
+        f"{m}/{dd}/{y % 100:02d}",
+        f"{dd:02d}/{m:02d}/{y}",
+        d.isoformat(),
+        d.strftime("%Y%m%d"),
+        d.strftime("%b %d, %Y"),
+        f"{m}/{dd}",
+        d.strftime("%B %d").replace(" 0", " "),
+        d.strftime("%b %d"),
+        f"{d.strftime('%b')} {dd}, {y}",
+    ]
 
 
 def locate_date(doc: Document, value: str | None, line_ids: list[int]) -> FieldValue:

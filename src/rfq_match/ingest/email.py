@@ -36,7 +36,12 @@ def read_email(path: Path, doc_id: str) -> Document:
             sent = parsedate_to_datetime(str(msg["Date"])).date().isoformat()
         except (TypeError, ValueError):
             sent = None
-    header = [f"From: {msg['From'] or ''}", f"Subject: {msg['Subject'] or ''}", f"Date: {msg['Date'] or ''}", ""]
+    header = [
+        f"From: {msg['From'] or ''}",
+        f"Subject: {msg['Subject'] or ''}",
+        f"Date: {msg['Date'] or ''}",
+        "",
+    ]
     raw = header + _body(msg).split("\n")
     lines: list[TextLine] = []
     in_quote = False
@@ -50,5 +55,12 @@ def read_email(path: Path, doc_id: str) -> Document:
             lines.append(TextLine(id=len(lines), page=1, words=words, quoted=in_quote or stripped.startswith(">")))
             width = max(width, len(text))
     page = Page(number=1, width=width, height=len(raw), units="char")
-    return Document(id=doc_id, path=str(path), kind="email", pages=[page], lines=lines, sent=sent,
-                    subject=str(msg["Subject"] or ""))
+    return Document(
+        id=doc_id,
+        path=str(path),
+        kind="email",
+        pages=[page],
+        lines=lines,
+        sent=sent,
+        subject=str(msg["Subject"] or ""),
+    )

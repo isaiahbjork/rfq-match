@@ -36,8 +36,12 @@ class TextLine(BaseModel):
 
     @property
     def box(self) -> tuple[float, float, float, float]:
-        return (min(w.x0 for w in self.words), min(w.y0 for w in self.words),
-                max(w.x1 for w in self.words), max(w.y1 for w in self.words))
+        return (
+            min(w.x0 for w in self.words),
+            min(w.y0 for w in self.words),
+            max(w.x1 for w in self.words),
+            max(w.y1 for w in self.words),
+        )
 
 
 class Page(BaseModel):

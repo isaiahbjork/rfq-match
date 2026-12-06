@@ -36,8 +36,16 @@ class Reviews:
         db.row_factory = sqlite3.Row
         return db
 
-    def save(self, run: str, doc_id: str, line: int, action: str, sku: str | None, edits: dict[str, Any],
-             reviewer: str) -> dict[str, Any]:
+    def save(
+        self,
+        run: str,
+        doc_id: str,
+        line: int,
+        action: str,
+        sku: str | None,
+        edits: dict[str, Any],
+        reviewer: str,
+    ) -> dict[str, Any]:
         if action not in ACTIONS:
             raise ReviewError(f"action must be one of {', '.join(ACTIONS)}")
         if not reviewer.strip():
@@ -51,10 +59,20 @@ class Reviews:
             if action == "reset":
                 db.execute("delete from reviews where run=? and doc_id=? and line=?", (run, doc_id, line))
                 return {"doc_id": doc_id, "line": line, "action": "reset"}
-            row = {"run": run, "doc_id": doc_id, "line": line, "action": action, "sku": sku if action != "no_match" else None,
-                   "edits": json.dumps(edits, sort_keys=True), "reviewer": reviewer.strip(),
-                   "at": datetime.now(UTC).isoformat(timespec="seconds")}
-            db.execute("insert or replace into reviews values (:run, :doc_id, :line, :action, :sku, :edits, :reviewer, :at)", row)
+            row = {
+                "run": run,
+                "doc_id": doc_id,
+                "line": line,
+                "action": action,
+                "sku": sku if action != "no_match" else None,
+                "edits": json.dumps(edits, sort_keys=True),
+                "reviewer": reviewer.strip(),
+                "at": datetime.now(UTC).isoformat(timespec="seconds"),
+            }
+            db.execute(
+                "insert or replace into reviews values (:run, :doc_id, :line, :action, :sku, :edits, :reviewer, :at)",
+                row,
+            )
         return {**row, "edits": edits}
 
     def for_run(self, run: str) -> dict[tuple[str, int], dict[str, Any]]:

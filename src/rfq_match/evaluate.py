@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from rapidfuzz import fuzz
+from rapidfuzz import fuzz, utils
 
 from .extract.model import ExtractedLine
 
@@ -52,7 +52,7 @@ def field_correct(name: str, pred: object, gold: object) -> bool:
     if name == "description":
         if not pred or not gold:
             return not pred and not gold
-        return fuzz.token_set_ratio(str(pred).lower(), str(gold).lower()) >= DESC_MIN
+        return fuzz.token_set_ratio(str(pred), str(gold), processor=utils.default_process) >= DESC_MIN
     if name == "part_number":
         return compact(pred) == compact(gold)
     return pred == gold
@@ -88,7 +88,9 @@ def part_number_read(pred_pn: object, pred_desc: object, gold_pn: object, gold_d
     return False
 
 
-def score_extraction(pred: list[ExtractedLine], gold: list[dict[str, object]]) -> tuple[Tally, list[tuple[int | None, int | None]]]:
+def score_extraction(
+    pred: list[ExtractedLine], gold: list[dict[str, object]]
+) -> tuple[Tally, list[tuple[int | None, int | None]]]:
     t = Tally(gold_lines=len(gold))
     pairs = align(pred, gold)
     for i, j in pairs:

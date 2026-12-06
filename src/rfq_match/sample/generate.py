@@ -17,42 +17,212 @@ import random
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Any
 
 from . import phrasing
 from .items import Item, stocked_and_unstocked
-from .render import (UOM_WORDS, Customer, Line, Rfq, fmt_date, write_csv, write_email, write_pdf, write_scan,
-                     write_xlsx)
+from .render import (
+    UOM_WORDS,
+    Customer,
+    Line,
+    Rfq,
+    fmt_date,
+    write_csv,
+    write_email,
+    write_pdf,
+    write_scan,
+    write_xlsx,
+)
 
 SEED = 20261206
 MULTI_MAKER = {"bearing", "push-to-connect fitting", "tubing", "mounted bearing", "tapered bearing"}
 
 CUSTOMERS = [
-    Customer("Tallis Packaging", "Reno, NV 89502", "tallispack.example", "Marisol Vega", "(775) 555-0142", False,
-             ["bearing", "v-belt", "push-to-connect fitting", "tubing", "fuse", "contactor", "hex cap screw", "roller chain"]),
-    Customer("Gullhaven Marine Works", "Bellingham, WA 98225", "gullhaven.example", "Terry Okafor", "(360) 555-0187", False,
-             ["hydraulic fitting", "hydraulic hose", "hose fitting", "hex cap screw", "hose clamp", "o-ring", "ball valve"]),
-    Customer("Kettlefield Foods", "Kelowna, BC V1Y 7R2", "kettlefield.example", "Anouk Belanger", "(250) 555-0119", True,
-             ["o-ring", "ball valve", "glove", "mounted bearing", "push-to-connect fitting", "tubing", "pipe fitting"]),
-    Customer("Ferrous Point Fabrication", "Gary, IN 46402", "ferrouspoint.example", "Dale Kowalczyk", "(219) 555-0163", False,
-             ["cutoff wheel", "flap disc", "drill bit", "glove", "safety glasses", "hex cap screw", "hex nut", "anchor"]),
-    Customer("Larchwick Plastics", "Erie, PA 16501", "larchwick.example", "Priya Raman", "(814) 555-0128", False,
-             ["bearing", "contactor", "terminal", "wire", "cable tie", "fuse", "push-to-connect fitting", "socket head cap screw"]),
-    Customer("Copperbend Bottling", "Macon, GA 31201", "copperbend.example", "Luis Ortega", "(478) 555-0176", False,
-             ["bearing", "v-belt", "roller chain", "o-ring", "glove", "grease fitting", "shaft collar", "retaining ring"]),
-    Customer("Ostrand Mill Services", "Longview, WA 98632", "ostrandmill.example", "Beth Nakamura", "(360) 555-0151", False,
-             ["bearing", "tapered bearing", "mounted bearing", "hex cap screw", "lock nut", "threaded rod", "hydraulic fitting"]),
-    Customer("Quillmore Aggregate", "Tooele, UT 84074", "quillmore.example", "Wade Jessup", "(435) 555-0109", False,
-             ["tapered bearing", "hydraulic hose", "hose fitting", "hydraulic fitting", "hex cap screw", "cutoff wheel"]),
-    Customer("Saltmeadow Water District", "Dover, DE 19901", "saltmeadow.example", "Grace Whitlock", "(302) 555-0133", False,
-             ["ball valve", "pipe fitting", "anchor", "threaded rod", "hose clamp", "glove", "o-ring", "flat washer"]),
-    Customer("Pell River Electric", "Missoula, MT 59802", "pellriver.example", "Sam Hollister", "(406) 555-0190", False,
-             ["fuse", "contactor", "terminal", "wire", "cable tie", "safety glasses", "drill bit"]),
-    Customer("Wrenfield Cabinetry", "Hickory, NC 28601", "wrenfield.example", "Joan Abernathy", "(828) 555-0147", False,
-             ["drill bit", "socket head cap screw", "set screw", "flap disc", "bearing", "v-belt", "lock washer"]),
+    Customer(
+        "Tallis Packaging",
+        "Reno, NV 89502",
+        "tallispack.example",
+        "Marisol Vega",
+        "(775) 555-0142",
+        False,
+        [
+            "bearing",
+            "v-belt",
+            "push-to-connect fitting",
+            "tubing",
+            "fuse",
+            "contactor",
+            "hex cap screw",
+            "roller chain",
+        ],
+    ),
+    Customer(
+        "Gullhaven Marine Works",
+        "Bellingham, WA 98225",
+        "gullhaven.example",
+        "Terry Okafor",
+        "(360) 555-0187",
+        False,
+        [
+            "hydraulic fitting",
+            "hydraulic hose",
+            "hose fitting",
+            "hex cap screw",
+            "hose clamp",
+            "o-ring",
+            "ball valve",
+        ],
+    ),
+    Customer(
+        "Kettlefield Foods",
+        "Kelowna, BC V1Y 7R2",
+        "kettlefield.example",
+        "Anouk Belanger",
+        "(250) 555-0119",
+        True,
+        [
+            "o-ring",
+            "ball valve",
+            "glove",
+            "mounted bearing",
+            "push-to-connect fitting",
+            "tubing",
+            "pipe fitting",
+        ],
+    ),
+    Customer(
+        "Ferrous Point Fabrication",
+        "Gary, IN 46402",
+        "ferrouspoint.example",
+        "Dale Kowalczyk",
+        "(219) 555-0163",
+        False,
+        [
+            "cutoff wheel",
+            "flap disc",
+            "drill bit",
+            "glove",
+            "safety glasses",
+            "hex cap screw",
+            "hex nut",
+            "anchor",
+        ],
+    ),
+    Customer(
+        "Larchwick Plastics",
+        "Erie, PA 16501",
+        "larchwick.example",
+        "Priya Raman",
+        "(814) 555-0128",
+        False,
+        [
+            "bearing",
+            "contactor",
+            "terminal",
+            "wire",
+            "cable tie",
+            "fuse",
+            "push-to-connect fitting",
+            "socket head cap screw",
+        ],
+    ),
+    Customer(
+        "Copperbend Bottling",
+        "Macon, GA 31201",
+        "copperbend.example",
+        "Luis Ortega",
+        "(478) 555-0176",
+        False,
+        [
+            "bearing",
+            "v-belt",
+            "roller chain",
+            "o-ring",
+            "glove",
+            "grease fitting",
+            "shaft collar",
+            "retaining ring",
+        ],
+    ),
+    Customer(
+        "Ostrand Mill Services",
+        "Longview, WA 98632",
+        "ostrandmill.example",
+        "Beth Nakamura",
+        "(360) 555-0151",
+        False,
+        [
+            "bearing",
+            "tapered bearing",
+            "mounted bearing",
+            "hex cap screw",
+            "lock nut",
+            "threaded rod",
+            "hydraulic fitting",
+        ],
+    ),
+    Customer(
+        "Quillmore Aggregate",
+        "Tooele, UT 84074",
+        "quillmore.example",
+        "Wade Jessup",
+        "(435) 555-0109",
+        False,
+        [
+            "tapered bearing",
+            "hydraulic hose",
+            "hose fitting",
+            "hydraulic fitting",
+            "hex cap screw",
+            "cutoff wheel",
+        ],
+    ),
+    Customer(
+        "Saltmeadow Water District",
+        "Dover, DE 19901",
+        "saltmeadow.example",
+        "Grace Whitlock",
+        "(302) 555-0133",
+        False,
+        [
+            "ball valve",
+            "pipe fitting",
+            "anchor",
+            "threaded rod",
+            "hose clamp",
+            "glove",
+            "o-ring",
+            "flat washer",
+        ],
+    ),
+    Customer(
+        "Pell River Electric",
+        "Missoula, MT 59802",
+        "pellriver.example",
+        "Sam Hollister",
+        "(406) 555-0190",
+        False,
+        ["fuse", "contactor", "terminal", "wire", "cable tie", "safety glasses", "drill bit"],
+    ),
+    Customer(
+        "Wrenfield Cabinetry",
+        "Hickory, NC 28601",
+        "wrenfield.example",
+        "Joan Abernathy",
+        "(828) 555-0147",
+        False,
+        ["drill bit", "socket head cap screw", "set screw", "flap disc", "bearing", "v-belt", "lock washer"],
+    ),
 ]
 
-OFF_CATALOG = ["Freight to our dock", "Custom gasket per drawing D-{n} rev B", "Machined shaft per print 44-{n}",
-               "Seal kit for customer pump model PX-{n}", "Shop rags, 25 lb box", "Labor: rebuild gearbox (quote separately)"]
+OFF_CATALOG = [
+    "Freight to our dock",
+    "Custom gasket per drawing D-{n} rev B",
+    "Machined shaft per print 44-{n}",
+    "Seal kit for customer pump model PX-{n}",
+    "Shop rags, 25 lb box",
+    "Labor: rebuild gearbox (quote separately)",
+]
 
 
 def equivalence_key(it: Item) -> tuple[object, ...]:
@@ -103,18 +273,30 @@ class Builder:
         uw = words[0] if upper else rng.choice(words[1:])
         if kind == "email" and uom == "EA" and rng.random() < 0.4:
             uw = rng.choice(["pcs", "ea"])
-        return Line(pn, desc, qty, uom, need.isoformat() if need else None, expected,
-                    "stocked" if expected else "not stocked", uw)
+        return Line(
+            pn,
+            desc,
+            qty,
+            uom,
+            need.isoformat() if need else None,
+            expected,
+            "stocked" if expected else "not stocked",
+            uw,
+        )
 
     def rfq(self, n: int, kind: str, quality: str = "") -> Rfq:
         rng = self.rng
         cust = rng.choice(CUSTOMERS)
         sent = date(2026, 11, 2) + timedelta(days=rng.randrange(0, 33))
         need = sent + timedelta(days=rng.randrange(6, 30)) if rng.random() < 0.8 else None
-        count = {"email": rng.randrange(2, 8), "xlsx": rng.randrange(5, 17), "csv": rng.randrange(4, 15)}.get(kind, rng.randrange(4, 15))
+        count = {"email": rng.randrange(2, 8), "xlsx": rng.randrange(5, 17), "csv": rng.randrange(4, 15)}.get(
+            kind, rng.randrange(4, 15)
+        )
         template = rng.choice("ABC") if kind in ("pdf", "scan") else str(rng.randrange(3))
         lines = [self.line(cust, need, kind) for _ in range(count)]
-        per_line_dates = (kind in ("pdf", "scan") and template == "A") or kind == "csv" or (kind == "xlsx" and template in "01")
+        per_line_dates = (
+            (kind in ("pdf", "scan") and template == "A") or kind == "csv" or (kind == "xlsx" and template in "01")
+        )
         if per_line_dates and need:
             for ln in lines:
                 if rng.random() < 0.2:
@@ -126,8 +308,13 @@ class Builder:
         style = rng.randrange(3)
         need_text = fmt_date(need, cust, style) if need else ""
         if kind == "email" and need:
-            need_text = rng.choice([need.strftime("%a %m/%d").replace(" 0", " "), need.strftime("%B %d").replace(" 0", " "),
-                                    fmt_date(need, cust, style)])
+            need_text = rng.choice(
+                [
+                    need.strftime("%a %m/%d").replace(" 0", " "),
+                    need.strftime("%B %d").replace(" 0", " "),
+                    fmt_date(need, cust, style),
+                ]
+            )
         rfq_no = f"{cust.name.split()[0][:3].upper()}-{rng.randrange(10000, 99999)}"
         return Rfq(f"rfq-{n:03d}", kind, cust, rfq_no, sent, need_text, lines, template, style)
 
@@ -141,11 +328,22 @@ def build(out: Path) -> None:
         w = csv.writer(f)
         w.writerow(["sku", "category", "mfr", "mfr_pn", "description", "uom", "pack_qty", "alt_pns"])
         for it in b.stocked:
-            w.writerow([it.sku, it.category, it.mfr, it.mfr_pn, it.description, it.uom, it.pack_qty, ";".join(it.alt_pns)])
+            w.writerow(
+                [
+                    it.sku,
+                    it.category,
+                    it.mfr,
+                    it.mfr_pn,
+                    it.description,
+                    it.uom,
+                    it.pack_qty,
+                    ";".join(it.alt_pns),
+                ]
+            )
 
-    plan = (["pdf"] * 20 + ["scan:office"] * 14 + ["scan:fax"] * 6 + ["xlsx"] * 12 + ["csv"] * 8 + ["email"] * 20)
+    plan = ["pdf"] * 20 + ["scan:office"] * 14 + ["scan:fax"] * 6 + ["xlsx"] * 12 + ["csv"] * 8 + ["email"] * 20
     b.rng.shuffle(plan)
-    labels: dict[str, object] = {}
+    labels: dict[str, dict[str, Any]] = {}
     seen_kind: dict[str, int] = {}
     for n, spec in enumerate(plan, start=1):
         kind, _, quality = spec.partition(":")
@@ -164,16 +362,35 @@ def build(out: Path) -> None:
         elif kind == "csv":
             write_csv(r, path, b.rng)
         else:
-            old = [b.line(r.customer, None, "email") for _ in range(b.rng.randrange(1, 3))] if b.rng.random() < 0.35 else None
+            old = (
+                [b.line(r.customer, None, "email") for _ in range(b.rng.randrange(1, 3))]
+                if b.rng.random() < 0.35
+                else None
+            )
             write_email(r, path, b.rng, old)
         labels[r.id] = {
-            "file": f"rfqs/{path.name}", "type": group, "form": spec.replace(":", " "), "split": split,
-            "customer": r.customer.name, "rfq_no": r.rfq_no, "sent": r.sent.isoformat(),
-            "lines": [{"part_number": ln.pn, "description": ln.description, "qty": ln.qty, "uom": ln.uom,
-                       "need_date": ln.need_date, "expected": ln.expected, "note": ln.note} for ln in r.lines],
+            "file": f"rfqs/{path.name}",
+            "type": group,
+            "form": spec.replace(":", " "),
+            "split": split,
+            "customer": r.customer.name,
+            "rfq_no": r.rfq_no,
+            "sent": r.sent.isoformat(),
+            "lines": [
+                {
+                    "part_number": ln.pn,
+                    "description": ln.description,
+                    "qty": ln.qty,
+                    "uom": ln.uom,
+                    "need_date": ln.need_date,
+                    "expected": ln.expected,
+                    "note": ln.note,
+                }
+                for ln in r.lines
+            ],
         }
     (out / "labels.json").write_text(json.dumps(labels, indent=1) + "\n", encoding="utf-8")
-    n_lines = sum(len(v["lines"]) for v in labels.values())  # type: ignore[index, arg-type]
+    n_lines = sum(len(v["lines"]) for v in labels.values())
     print(f"catalog: {len(b.stocked)} items; {len(labels)} RFQs, {n_lines} lines -> {out}")
 
 

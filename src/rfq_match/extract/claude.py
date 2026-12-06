@@ -77,15 +77,26 @@ class ClaudeExtractor:
         return f"Document type: {doc.kind}. {sent}\n\n{doc.render_for_model()}"
 
     def extract(self, doc: Document) -> Extraction:
-        data = self.llm.json(f"{doc.id}.extract", model=self.model, system=EXTRACT_SYSTEM, user=self.user_message(doc),
-                             schema=EXTRACT_SCHEMA, effort="medium")
+        data = self.llm.json(
+            f"{doc.id}.extract",
+            model=self.model,
+            system=EXTRACT_SYSTEM,
+            user=self.user_message(doc),
+            schema=EXTRACT_SCHEMA,
+            effort="medium",
+        )
         lines = []
         for n, item in enumerate(data.get("lines", []), start=1):
             ids = [i for i in item.get("source_lines", []) if isinstance(i, int) and 0 <= i < len(doc.lines)]
-            lines.append(ExtractedLine(
-                n=n, source_lines=ids,
-                part_number=locate_text(doc, item.get("part_number"), ids),
-                description=locate_text(doc, item.get("description"), ids),
-                qty=locate_qty(doc, item.get("qty"), ids), uom=locate_uom(doc, item.get("uom"), ids),
-                need_date=locate_date(doc, _iso(item.get("need_date")), ids)))
+            lines.append(
+                ExtractedLine(
+                    n=n,
+                    source_lines=ids,
+                    part_number=locate_text(doc, item.get("part_number"), ids),
+                    description=locate_text(doc, item.get("description"), ids),
+                    qty=locate_qty(doc, item.get("qty"), ids),
+                    uom=locate_uom(doc, item.get("uom"), ids),
+                    need_date=locate_date(doc, _iso(item.get("need_date")), ids),
+                )
+            )
         return Extraction(doc_id=doc.id, extractor=self.model, lines=lines, rfq_no=data.get("rfq_no"))

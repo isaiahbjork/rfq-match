@@ -44,8 +44,13 @@ class ExtractedLine(BaseModel):
     need_date: FieldValue
 
     def fields(self) -> dict[str, FieldValue]:
-        return {"part_number": self.part_number, "description": self.description, "qty": self.qty, "uom": self.uom,
-                "need_date": self.need_date}
+        return {
+            "part_number": self.part_number,
+            "description": self.description,
+            "qty": self.qty,
+            "uom": self.uom,
+            "need_date": self.need_date,
+        }
 
     @property
     def grounded(self) -> bool:

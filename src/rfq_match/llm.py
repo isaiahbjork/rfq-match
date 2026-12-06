@@ -51,8 +51,12 @@ def request_hash(request: dict[str, Any]) -> str:
 
 
 def explain_mismatch(old: dict[str, Any], new: dict[str, Any]) -> str:
-    for field, label in (("model", "the model"), ("system", "the system prompt"), ("output_config", "the output schema or effort"),
-                         ("max_tokens", "max_tokens")):
+    for field, label in (
+        ("model", "the model"),
+        ("system", "the system prompt"),
+        ("output_config", "the output schema or effort"),
+        ("max_tokens", "max_tokens"),
+    ):
         if _canon(old.get(field)) != _canon(new.get(field)):
             return f"{label} changed"
     a, b = old["messages"][0]["content"], new["messages"][0]["content"]
@@ -98,10 +102,21 @@ class LLM:
     def spent(self) -> float:
         return sum(u.cost_usd for u in self.usage.values())
 
-    def json(self, key: str, *, model: str, system: str, user: str, schema: dict[str, Any], effort: str,
-             max_tokens: int = 16000) -> dict[str, Any]:
+    def json(
+        self,
+        key: str,
+        *,
+        model: str,
+        system: str,
+        user: str,
+        schema: dict[str, Any],
+        effort: str,
+        max_tokens: int = 16000,
+    ) -> dict[str, Any]:
         request: dict[str, Any] = {
-            "model": model, "max_tokens": max_tokens, "system": system,
+            "model": model,
+            "max_tokens": max_tokens,
+            "system": system,
             "messages": [{"role": "user", "content": user}],
             "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}},
         }
@@ -115,10 +130,14 @@ class LLM:
                 return kept
         if self.mode == "replay":
             if not path.exists():
-                raise MissingTape(f"no recording for {key} in {self.tapes}; run `rfq-match record` with a key, or use --picker rules")
+                raise MissingTape(
+                    f"no recording for {key} in {self.tapes}; run `rfq-match record` with a key, or use --picker rules"
+                )
             tape = json.loads(path.read_text(encoding="utf-8"))
             if tape["request_hash"] != h:
-                raise ReplayMismatch(f"{key}: {explain_mismatch(tape['request'], request)}. Record again to score the change.")
+                raise ReplayMismatch(
+                    f"{key}: {explain_mismatch(tape['request'], request)}. Record again to score the change."
+                )
             self._track(model, tape["usage"])
             out: dict[str, Any] = tape["output"]
             return out
@@ -128,8 +147,16 @@ class LLM:
         self._track(model, usage)
         if self.mode == "record":
             self.tapes.mkdir(parents=True, exist_ok=True)
-            tape = {"key": key, "model": model, "recorded_at": datetime.now(UTC).isoformat(timespec="seconds"),
-                    "response_id": response_id, "request_hash": h, "request": request, "output": data, "usage": usage}
+            tape = {
+                "key": key,
+                "model": model,
+                "recorded_at": datetime.now(UTC).isoformat(timespec="seconds"),
+                "response_id": response_id,
+                "request_hash": h,
+                "request": request,
+                "output": data,
+                "usage": usage,
+            }
             path.write_text(json.dumps(tape, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         return data
 
@@ -151,6 +178,10 @@ class LLM:
         except json.JSONDecodeError as e:
             raise LLMError(f"{request['model']} returned text that is not JSON: {text[:120]!r}") from e
         u = resp.usage
-        usage = {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
-                 "cost_usd": round(cost_of(request["model"], u.input_tokens, u.output_tokens), 6), "seconds": seconds}
+        usage = {
+            "input_tokens": u.input_tokens,
+            "output_tokens": u.output_tokens,
+            "cost_usd": round(cost_of(request["model"], u.input_tokens, u.output_tokens), 6),
+            "seconds": seconds,
+        }
         return data, usage, resp.id

@@ -83,8 +83,18 @@ def candidates(cat: Catalog, part_number: str | None, description: str | None, k
         score = 0.65 * coverage + 0.35 * precision + pn_bonus
         score -= 0.08 * len(missing)
         specs = sorted(t for t in desc_set & SPEC_WORDS if t not in item_set)
-        out.append(Candidate(sku, round(score, 4), pn_exact, round(pn_fuzzy, 3), round(coverage, 3), round(precision, 3), missing,
-                             specs))
+        out.append(
+            Candidate(
+                sku,
+                round(score, 4),
+                pn_exact,
+                round(pn_fuzzy, 3),
+                round(coverage, 3),
+                round(precision, 3),
+                missing,
+                specs,
+            )
+        )
     out.sort(key=lambda c: (-c.score, c.sku))
     return out[:k]
 

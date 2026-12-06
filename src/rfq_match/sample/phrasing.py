@@ -12,13 +12,34 @@ import re
 
 from .items import Item
 
-INCH_FINISH = {"ZP": ["zinc", "zinc plated", "ZP"], "YZ": ["yellow zinc", "yel zinc", "YZ"], "PL": ["plain", "plain finish"],
-               "SS": ["18-8 stainless", "stainless", "SS"], "BO": ["black oxide", "blk oxide", "alloy"]}
-SEAL_WORDS = {"open": ["open"], "ZZ": ["ZZ", "2Z", "shielded", "double shielded"], "2RS": ["2RS", "2RS1", "sealed", "rubber sealed"]}
-MAT_WORDS = {"N70": ["buna-n 70", "buna 70", "NBR 70", "nitrile 70"], "V75": ["viton 75", "FKM 75", "viton"],
-             "E70": ["EPDM 70", "EPDM"], "S70": ["silicone 70", "silicone"]}
+INCH_FINISH = {
+    "ZP": ["zinc", "zinc plated", "ZP"],
+    "YZ": ["yellow zinc", "yel zinc", "YZ"],
+    "PL": ["plain", "plain finish"],
+    "SS": ["18-8 stainless", "stainless", "SS"],
+    "BO": ["black oxide", "blk oxide", "alloy"],
+}
+SEAL_WORDS = {
+    "open": ["open"],
+    "ZZ": ["ZZ", "2Z", "shielded", "double shielded"],
+    "2RS": ["2RS", "2RS1", "sealed", "rubber sealed"],
+}
+MAT_WORDS = {
+    "N70": ["buna-n 70", "buna 70", "NBR 70", "nitrile 70"],
+    "V75": ["viton 75", "FKM 75", "viton"],
+    "E70": ["EPDM 70", "EPDM"],
+    "S70": ["silicone 70", "silicone"],
+}
 COARSE_TPI = {"1/4": "20", "5/16": "18", "3/8": "16", "7/16": "14", "1/2": "13", "5/8": "11", "3/4": "10"}
-FRACTION_DEC = {"1/4": ".25", "1/2": ".5", "3/4": ".75", "1-1/2": "1.5", "1-1/4": "1.25", "2-1/2": "2.5", "1/8": ".125"}
+FRACTION_DEC = {
+    "1/4": ".25",
+    "1/2": ".5",
+    "3/4": ".75",
+    "1-1/2": "1.5",
+    "1-1/4": "1.25",
+    "2-1/2": "2.5",
+    "1/8": ".125",
+}
 
 
 def _pick(rng: random.Random, options: list[str]) -> str:
@@ -45,65 +66,127 @@ def describe(it: Item, rng: random.Random) -> str:
     if c == "bearing":
         seal = _pick(rng, SEAL_WORDS[a["seal"]]) if a["seal"] != "open" else ""
         c3 = " C3" if a["c3"] else ""
-        return _pick(rng, [
-            f"Ball bearing {a['number']} {seal}{c3}".strip(),
-            f"Bearing, deep groove {a['number']}{('-' + seal) if seal in ('2RS', '2RS1', 'ZZ', '2Z') else (' ' + seal if seal else '')}{c3} {a['bore']}x{a['od']}x{a['width']}mm",
-            f"{a['number']} {seal} bearing{c3}".replace("  ", " "),
-        ])
+        return _pick(
+            rng,
+            [
+                f"Ball bearing {a['number']} {seal}{c3}".strip(),
+                f"Bearing, deep groove {a['number']}{('-' + seal) if seal in ('2RS', '2RS1', 'ZZ', '2Z') else (' ' + seal if seal else '')}{c3} {a['bore']}x{a['od']}x{a['width']}mm",
+                f"{a['number']} {seal} bearing{c3}".replace("  ", " "),
+            ],
+        )
     if c == "mounted bearing":
-        return _pick(rng, [f"Pillow block bearing {a['frame']} frame, {_q(a['bore'])} bore, set screw, {a['housing'].lower()}",
-                           f"{a['bore']} pillow block, {a['frame']} series, {'stainless' if a['housing'] == 'STAINLESS' else 'cast iron'} housing"])
+        return _pick(
+            rng,
+            [
+                f"Pillow block bearing {a['frame']} frame, {_q(a['bore'])} bore, set screw, {a['housing'].lower()}",
+                f"{a['bore']} pillow block, {a['frame']} series, {'stainless' if a['housing'] == 'STAINLESS' else 'cast iron'} housing",
+            ],
+        )
     if c == "tapered bearing":
         return f"Tapered roller bearing {a['kind']} {a['part']}"
     if c == "ball valve":
         mat = {"BR": "brass", "SS": "316 stainless", "CS": "carbon steel"}[a["material"]]
         ends = "threaded" if a["ends"] == "T" else "socket weld"
-        return _pick(rng, [f"{_q(a['size'])} ball valve {a['pieces']}-piece {mat} {ends} full port",
-                           f"Ball valve {a['size']} {mat}, {a['pieces']}pc, {ends}"])
+        return _pick(
+            rng,
+            [
+                f"{_q(a['size'])} ball valve {a['pieces']}-piece {mat} {ends} full port",
+                f"Ball valve {a['size']} {mat}, {a['pieces']}pc, {ends}",
+            ],
+        )
     if c in ("hex cap screw", "socket head cap screw", "set screw"):
         return _screw(it, rng)
     if c in ("hex nut", "lock nut", "flat washer", "lock washer"):
         return _nut(it, rng)
     if c == "o-ring":
-        return _pick(rng, [f"O-ring {a['dash']} {_pick(rng, MAT_WORDS[a['material']])}",
-                           f"O-ring, AS568-{a['dash']}, {_pick(rng, MAT_WORDS[a['material']])}",
-                           f"-{a['dash']} o-rings {_pick(rng, MAT_WORDS[a['material']])}"])
+        return _pick(
+            rng,
+            [
+                f"O-ring {a['dash']} {_pick(rng, MAT_WORDS[a['material']])}",
+                f"O-ring, AS568-{a['dash']}, {_pick(rng, MAT_WORDS[a['material']])}",
+                f"-{a['dash']} o-rings {_pick(rng, MAT_WORDS[a['material']])}",
+            ],
+        )
     if c == "hydraulic fitting":
         return _hyd(it, rng)
     if c == "hydraulic hose":
-        return _pick(rng, [f"Hydraulic hose {a['series']} -{int(a['dash'])}", f"{a['series']} hose -{a['dash']} ({a['psi']} psi)"])
+        return _pick(
+            rng,
+            [
+                f"Hydraulic hose {a['series']} -{int(a['dash'])}",
+                f"{a['series']} hose -{a['dash']} ({a['psi']} psi)",
+            ],
+        )
     if c == "hose fitting":
-        end = {"FJX": "female JIC swivel", "MP": "male pipe", "FJX90": "female JIC swivel 90", "MORB": "male ORB"}[a["end"]]
+        end = {
+            "FJX": "female JIC swivel",
+            "MP": "male pipe",
+            "FJX90": "female JIC swivel 90",
+            "MORB": "male ORB",
+        }[a["end"]]
         return f"Crimp fitting for {a['series']} -{int(a['dash'])} hose x -{int(a['thread'])} {end}"
     if c == "pipe fitting":
         mat = {"BR": "brass", "BI": "black iron", "GV": "galvanized", "S316": "316 SS"}[a["material"]]
-        shape = {"E90": "90 elbow", "E45": "45 elbow", "TEE": "tee", "CPL": "coupling", "NC": "close nipple",
-                 "N3": "nipple x 3 in", "PLG": "hex head plug", "CAP": "cap", "UN": "union"}[a["shape"]]
+        shape = {
+            "E90": "90 elbow",
+            "E45": "45 elbow",
+            "TEE": "tee",
+            "CPL": "coupling",
+            "NC": "close nipple",
+            "N3": "nipple x 3 in",
+            "PLG": "hex head plug",
+            "CAP": "cap",
+            "UN": "union",
+        }[a["shape"]]
         return _pick(rng, [f"{_q(a['size'])} NPT {mat} {shape}", f"{mat.title()} {shape} {a['size']} NPT"])
     if c == "push-to-connect fitting":
-        shape = {"MC": "male connector", "ME": "male elbow", "MBT": "male branch tee", "U": "straight union", "UE": "union elbow",
-                 "UT": "union tee"}[a["shape"]]
+        shape = {
+            "MC": "male connector",
+            "ME": "male elbow",
+            "MBT": "male branch tee",
+            "U": "straight union",
+            "UE": "union elbow",
+            "UT": "union tee",
+        }[a["shape"]]
         tube = a["tube"].lower() if "MM" in a["tube"] else _q(a["tube"])
         thread = f" x {a['thread']} NPT" if a["thread"] else ""
-        return _pick(rng, [f"Push-to-connect {shape} {tube} tube{thread}", f"Push in fitting, {shape}, {tube} OD{thread}"])
+        return _pick(
+            rng,
+            [f"Push-to-connect {shape} {tube} tube{thread}", f"Push in fitting, {shape}, {tube} OD{thread}"],
+        )
     if c == "tubing":
         color = {"BLU": "blue", "BLK": "black", "CLR": "clear"}[a["color"]]
         return f"Polyurethane tubing {a['tube'].lower() if 'MM' in a['tube'] else _q(a['tube'])} OD {color}"
     if c == "v-belt":
-        return _pick(rng, [f"V-belt {a['section']}{a['length']}", f"{a['section']}-{a['length']} v belt", f"Belt {a['section']}{a['length']}"])
+        return _pick(
+            rng,
+            [
+                f"V-belt {a['section']}{a['length']}",
+                f"{a['section']}-{a['length']} v belt",
+                f"Belt {a['section']}{a['length']}",
+            ],
+        )
     if c == "roller chain":
         k = {"10FT": "roller chain 10 ft", "CL": "connecting link", "OL": "offset link"}[a["kind"]]
         return f"#{a['size']} {k}"
     if c == "fuse":
-        return _pick(rng, [f"Fuse class {a['class']} {a['amps']}A {a['volts']}V time delay",
-                           f"{a['amps']} amp class {a['class']} fuse, {a['volts']}V, time delay"])
+        return _pick(
+            rng,
+            [
+                f"Fuse class {a['class']} {a['amps']}A {a['volts']}V time delay",
+                f"{a['amps']} amp class {a['class']} fuse, {a['volts']}V, time delay",
+            ],
+        )
     if c == "contactor":
         return f"IEC contactor {a['amps']}A 3 pole, {a['coil']} coil"
     if c == "terminal":
         if a["kind"] == "ring":
             return f"Ring terminal {a['awg']} AWG, {a['stud']} stud, vinyl"
-        return {"BUT": f"Butt splice {a['awg']} AWG vinyl", "HSB": f"Heat shrink butt splice {a['awg']} AWG",
-                "SPD": f"Spade terminal {a['awg']} AWG #10"}[a["kind"]]
+        return {
+            "BUT": f"Butt splice {a['awg']} AWG vinyl",
+            "HSB": f"Heat shrink butt splice {a['awg']} AWG",
+            "SPD": f"Spade terminal {a['awg']} AWG #10",
+        }[a["kind"]]
     if c == "wire":
         color = {"BLK": "black", "WHT": "white", "RED": "red", "GRN": "green", "BLU": "blue"}[a["color"]]
         roll = " 500 ft roll" if it.uom == "RL" else ""
@@ -112,8 +195,13 @@ def describe(it: Item, rng: random.Random) -> str:
         color = "natural" if a["color"] == "NAT" else "UV black"
         return f"Cable ties {_q(a['length'])} {a['lbs']} lb {color}"
     if c == "cutoff wheel":
-        return _pick(rng, [f"Cut off wheel {a['dia']} x {a['thick']} x {a['arbor']} type {a['type']}",
-                           f"{a['dia']} cutoff wheel {a['thick']} T{a['type']}"])
+        return _pick(
+            rng,
+            [
+                f"Cut off wheel {a['dia']} x {a['thick']} x {a['arbor']} type {a['type']}",
+                f"{a['dia']} cutoff wheel {a['thick']} T{a['type']}",
+            ],
+        )
     if c == "flap disc":
         grain = {"Z": "zirconia", "C": "ceramic", "A": "aluminum oxide"}[a["grain"]]
         return f"Flap disc {a['dia']} {a['grit']} grit {grain} type {a['type']}"
@@ -148,17 +236,32 @@ def _screw(it: Item, rng: random.Random) -> str:
     c = it.category
     fin = _pick(rng, INCH_FINISH[a["finish"]])
     if a.get("system") == "metric":
-        size = _pick(rng, [f"{a['dia']}-{a['pitch']} x {a['length']}", f"{a['dia']}x{a['length']}", f"{a['dia']} x {a['length']}mm"])
+        size = _pick(
+            rng,
+            [
+                f"{a['dia']}-{a['pitch']} x {a['length']}",
+                f"{a['dia']}x{a['length']}",
+                f"{a['dia']} x {a['length']}mm",
+            ],
+        )
         kind = "hex cap screw" if c == "hex cap screw" else "socket head cap screw"
-        grade = "" if c != "hex cap screw" else {"8.8": " class 8.8", "10.9": " class 10.9", "A2": " A2 stainless"}[a["grade"]]
+        grade = (
+            ""
+            if c != "hex cap screw"
+            else {"8.8": " class 8.8", "10.9": " class 10.9", "A2": " A2 stainless"}[a["grade"]]
+        )
         return f"{kind.capitalize()} {size}{grade} {fin if a['finish'] != 'SS' or not grade else ''}".strip()
     coarse = COARSE_TPI.get(a["dia"]) == a["tpi"]
     keep_pitch = rng.random() < 0.75
     thread = f"{a['dia']}-{a['tpi']}" if not coarse or keep_pitch else a["dia"]  # only a coarse thread goes unstated
     length = _len(a["length"], rng)
     if c == "hex cap screw":
-        grade = {"2": "grade 2", "5": _pick(rng, ["grade 5", "gr 5", "gr5"]), "8": _pick(rng, ["grade 8", "gr 8", "gr8"]),
-                 "SS": ""}[a["grade"]]
+        grade = {
+            "2": "grade 2",
+            "5": _pick(rng, ["grade 5", "gr 5", "gr5"]),
+            "8": _pick(rng, ["grade 8", "gr 8", "gr8"]),
+            "SS": "",
+        }[a["grade"]]
         kind = _pick(rng, ["hex cap screw", "hex head cap screw", "HHCS", "hex bolt"])
         return f"{thread} x {length} {kind} {grade} {fin}".replace("  ", " ").strip()
     if c == "socket head cap screw":
@@ -171,8 +274,12 @@ def _nut(it: Item, rng: random.Random) -> str:
     c = it.category
     fin = _pick(rng, INCH_FINISH.get(a["finish"], ["zinc"]))
     if a.get("system") == "metric":
-        return {"hex nut": f"Hex nut {a['dia']}-{a['tpi']} class 8 zinc", "lock nut": f"Nylon insert lock nut {a['dia']}-{a['tpi']}",
-                "flat washer": f"Flat washer {a['dia']} DIN 125 zinc", "lock washer": f"Split lock washer {a['dia']} zinc"}[c]
+        return {
+            "hex nut": f"Hex nut {a['dia']}-{a['tpi']} class 8 zinc",
+            "lock nut": f"Nylon insert lock nut {a['dia']}-{a['tpi']}",
+            "flat washer": f"Flat washer {a['dia']} DIN 125 zinc",
+            "lock washer": f"Split lock washer {a['dia']} zinc",
+        }[c]
     if c == "hex nut":
         gr = " grade 8" if a["finish"] == "YZ" else ""
         return f"Hex nut {a['dia']}-{a['tpi']}{gr} {fin}"
@@ -185,10 +292,22 @@ def _nut(it: Item, rng: random.Random) -> str:
 
 def _hyd(it: Item, rng: random.Random) -> str:
     a = it.attrs
-    words = {"6400": "straight adapter JIC x ORB", "6801": "90 elbow JIC x ORB", "6802": "45 elbow JIC x ORB",
-             "6500": "adapter male JIC x female JIC swivel", "2403": "adapter JIC x NPT", "2501": "90 elbow JIC x NPT",
-             "2404": "JIC union", "2603": "JIC tee", "0306": "JIC cap"}[a["shape"]]
-    size = f"-{int(a['a'])} x -{int(a['b'])}" if a["a"] != a["b"] or a["shape"] in ("6400", "6801", "6802", "6500", "2403", "2501") else f"-{int(a['a'])}"
+    words = {
+        "6400": "straight adapter JIC x ORB",
+        "6801": "90 elbow JIC x ORB",
+        "6802": "45 elbow JIC x ORB",
+        "6500": "adapter male JIC x female JIC swivel",
+        "2403": "adapter JIC x NPT",
+        "2501": "90 elbow JIC x NPT",
+        "2404": "JIC union",
+        "2603": "JIC tee",
+        "0306": "JIC cap",
+    }[a["shape"]]
+    size = (
+        f"-{int(a['a'])} x -{int(a['b'])}"
+        if a["a"] != a["b"] or a["shape"] in ("6400", "6801", "6802", "6500", "2403", "2501")
+        else f"-{int(a['a'])}"
+    )
     mat = " stainless" if a["material"] == "SS" else ""
     return _pick(rng, [f"Hydraulic {words} {size}{mat}", f"{size.strip()} {words}{mat}"])
 
@@ -218,7 +337,11 @@ def part_number(it: Item, style: str, rng: random.Random) -> str | None:
         return it.sku
     if style == "generic":  # bearings: the interchange designation, no maker
         a = it.attrs
-        seal = {"open": "", "ZZ": _pick(rng, ["ZZ", "-ZZ", "-2Z"]), "2RS": _pick(rng, ["2RS", "-2RS", "-2RS1", " 2RS"])}[a["seal"]]
+        seal = {
+            "open": "",
+            "ZZ": _pick(rng, ["ZZ", "-ZZ", "-2Z"]),
+            "2RS": _pick(rng, ["2RS", "-2RS", "-2RS1", " 2RS"]),
+        }[a["seal"]]
         c3 = _pick(rng, ["/C3", " C3", "C3"]) if a["c3"] else ""
         return f"{a['number']}{seal}{c3}"
     return None
@@ -231,8 +354,17 @@ def pn_styles(it: Item) -> list[tuple[str, float]]:
         return [("generic", 6), ("exact", 2), ("loose", 1), (None, 1)]  # type: ignore[list-item]
     if c in ("tapered bearing",):
         return [("noprefix", 6), ("exact", 2)]
-    if c in ("hex cap screw", "socket head cap screw", "set screw", "hex nut", "lock nut", "flat washer", "lock washer",
-             "threaded rod", "anchor"):
+    if c in (
+        "hex cap screw",
+        "socket head cap screw",
+        "set screw",
+        "hex nut",
+        "lock nut",
+        "flat washer",
+        "lock washer",
+        "threaded rod",
+        "anchor",
+    ):
         return [(None, 8), ("exact", 1), ("sku", 1)]  # type: ignore[list-item]
     if c == "o-ring":
         return [("noprefix", 3), ("alt", 2), ("exact", 1), (None, 3)]  # type: ignore[list-item]
@@ -259,18 +391,30 @@ def choose_style(it: Item, rng: random.Random) -> str | None:
 def names_one_maker(it: Item, style: str | None) -> bool:
     """For the label: does the part number as written point at one maker? A maker whose numbers carry
     no prefix (Ostrava's 6202-2Z) writes the generic designation, so any maker's version is right."""
-    if it.category in ("bearing", "tapered bearing") and MAKER_PREFIX.match(it.mfr_pn) is None and not re.match(r"^[A-Z]{2,}", it.mfr_pn):
+    if (
+        it.category in ("bearing", "tapered bearing")
+        and MAKER_PREFIX.match(it.mfr_pn) is None
+        and not re.match(r"^[A-Z]{2,}", it.mfr_pn)
+    ):
         return style == "sku"
     return brand_specific(it, style)
 
 
 def brand_specific(it: Item, style: str | None) -> bool:
     """A part number in the maker's own form names that maker: only that item is a correct match."""
-    generic_stem = it.category in ("o-ring", "tapered bearing", "mounted bearing", "bearing", "push-to-connect fitting", "tubing")
+    generic_stem = it.category in (
+        "o-ring",
+        "tapered bearing",
+        "mounted bearing",
+        "bearing",
+        "push-to-connect fitting",
+        "tubing",
+    )
     return style in ("exact", "loose", "sku") or (style in ("noprefix", "nozero") and not generic_stem)
 
 
 # --- quantities -----------------------------------------------------------------------------
+
 
 def quantity(it: Item, rng: random.Random) -> tuple[int, str]:
     """(qty, uom) as the customer asks: fasteners often in pieces, wire in feet, belts each."""

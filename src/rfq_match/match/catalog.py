@@ -55,9 +55,21 @@ class Catalog:
         missing = {"sku", "mfr", "mfr_pn", "description", "uom"} - set(rows[0] if rows else {})
         if missing:
             raise ValueError(f"{path}: the catalog needs columns {', '.join(sorted(missing))}")
-        return cls([Item(sku=r["sku"], category=r.get("category", ""), mfr=r["mfr"], mfr_pn=r["mfr_pn"],
-                         description=r["description"], uom=r["uom"], pack_qty=int(r.get("pack_qty") or 1),
-                         alt_pns=[a for a in (r.get("alt_pns") or "").split(";") if a]) for r in rows])
+        return cls(
+            [
+                Item(
+                    sku=r["sku"],
+                    category=r.get("category", ""),
+                    mfr=r["mfr"],
+                    mfr_pn=r["mfr_pn"],
+                    description=r["description"],
+                    uom=r["uom"],
+                    pack_qty=int(r.get("pack_qty") or 1),
+                    alt_pns=[a for a in (r.get("alt_pns") or "").split(";") if a],
+                )
+                for r in rows
+            ]
+        )
 
     def idf_of(self, token: str) -> float:
         return self.idf.get(token, math.log(len(self.items) + 1))  # unseen tokens weigh the most

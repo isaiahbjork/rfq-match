@@ -98,12 +98,18 @@ def render_page(path: Path, index: int, dpi: int = DPI) -> Image.Image:
 def tesseract_tsv(img: Image.Image) -> str:
     exe = shutil.which("tesseract")
     if not exe:
-        raise OcrUnavailable("This PDF is a scan and Tesseract is not installed. Install it (brew install tesseract, "
-                             "or apt-get install tesseract-ocr) or pass an --ocr-cache that already holds this file.")
+        raise OcrUnavailable(
+            "This PDF is a scan and Tesseract is not installed. Install it (brew install tesseract, "
+            "or apt-get install tesseract-ocr) or pass an --ocr-cache that already holds this file."
+        )
     buf = io.BytesIO()
     img.save(buf, "PNG")
-    res = subprocess.run([exe, "stdin", "stdout", "--psm", "6", "-l", "eng", "tsv"], input=buf.getvalue(),
-                         capture_output=True, check=True)
+    res = subprocess.run(
+        [exe, "stdin", "stdout", "--psm", "6", "-l", "eng", "tsv"],
+        input=buf.getvalue(),
+        capture_output=True,
+        check=True,
+    )
     return res.stdout.decode("utf-8")
 
 

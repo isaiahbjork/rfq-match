@@ -23,11 +23,32 @@ HEADERS = {
     "line": ["line", "line #", "line no", "item", "ln", "line_no", "line nbr"],
     "qty": ["qty", "quantity", "qty req", "qty_req", "quantity req'd", "qty req'd", "qty ordered"],
     "uom": ["uom", "unit", "u/m", "um", "units"],
-    "part_number": ["part number", "part #", "part no", "mfr part #", "mfr p/n", "p/n", "item_no", "item no", "part"],
+    "part_number": [
+        "part number",
+        "part #",
+        "part no",
+        "mfr part #",
+        "mfr p/n",
+        "p/n",
+        "item_no",
+        "item no",
+        "part",
+    ],
     "description": ["description", "desc", "item_desc", "description / part no."],
-    "need_date": ["need by", "date needed", "req date", "date_req", "required", "due date", "need date", "date req"],
+    "need_date": [
+        "need by",
+        "date needed",
+        "req date",
+        "date_req",
+        "required",
+        "due date",
+        "need date",
+        "date req",
+    ],
 }
-DOC_DATE = re.compile(r"(?:required by|need(?:ed)? (?:these |it |them )?by|items required by|due by)[:\s]+(.+?)\.?$", re.I)
+DOC_DATE = re.compile(
+    r"(?:required by|need(?:ed)? (?:these |it |them )?by|items required by|due by)[:\s]+(.+?)\.?$", re.I
+)
 RFQ_NO = re.compile(r"\bRFQ(?: No)?[:#]?\s*([A-Z]{2,5}-\d{3,})", re.I)
 SIZE = re.compile(r"^(\d+-)?\d+/\d+\"?(-\d+)?$|^\d*\.\d+\"?$|^#\d+$|^M\d+(x[\d.]+)?$|^-\d+$|^\d+(mm|in|ft)$", re.I)
 
@@ -49,7 +70,7 @@ def split_pn(text: str) -> tuple[str | None, str]:
     """'(P/N X)' anywhere, else a part-number-looking first token."""
     m = re.search(r"\(P/N\s+([^)]+)\)", text, re.I)
     if m:
-        return m.group(1).strip(), (text[: m.start()] + text[m.end():]).strip()
+        return m.group(1).strip(), (text[: m.start()] + text[m.end() :]).strip()
     first, _, rest = text.strip().partition(" ")
     if rest and looks_like_pn(first):
         return first.strip(",;:"), rest.strip()
@@ -101,7 +122,7 @@ def _header_cells(ln: TextLine) -> list[tuple[str, float]]:
     i = 0
     while i < len(words):
         for span in (3, 2, 1):
-            chunk = words[i:i + span]
+            chunk = words[i : i + span]
             if len(chunk) < span or any(b.x0 - a.x1 > 18 for a, b in zip(chunk, chunk[1:], strict=False)):
                 continue
             text = " ".join(w.text for w in chunk)
@@ -151,7 +172,7 @@ def extract_table(doc: Document, sent: date | None, doc_date: date | None) -> li
     header_text = doc.lines[header_id].text.lower()
     rows: list[tuple[TextLine, dict[str, list[int]]]] = []
     extra: list[tuple[TextLine, dict[str, list[int]]]] = []
-    for ln in doc.lines[header_id + 1:]:
+    for ln in doc.lines[header_id + 1 :]:
         if ln.text.lower() == header_text:
             continue  # the header repeated on a new page
         cells = _assign(ln, cols, grid)
@@ -161,7 +182,9 @@ def extract_table(doc: Document, sent: date | None, doc_date: date | None) -> li
             rows.append((ln, cells))
         elif grid:
             continue
-        elif len(cells) >= 3 or (rows and ln.page == rows[-1][0].page and ln.words[0].y0 - rows[-1][0].words[0].y1 > 30):
+        elif len(cells) >= 3 or (
+            rows and ln.page == rows[-1][0].page and ln.words[0].y0 - rows[-1][0].words[0].y1 > 30
+        ):
             break  # the footer, or the end of the table
         else:
             extra.append((ln, cells))
@@ -189,11 +212,17 @@ def extract_table(doc: Document, sent: date | None, doc_date: date | None) -> li
         uom_word = text_of("uom")
         uom = normalize_uom(uom_word.split()[0]) if uom_word else None
         need = parse_date(text_of("need_date"), sent) if text_of("need_date") else doc_date
-        out.append(ExtractedLine(
-            n=n, source_lines=ids,
-            part_number=locate_text(doc, pn, ids), description=locate_text(doc, desc, ids),
-            qty=locate_qty(doc, qty, ids), uom=locate_uom(doc, uom or ("EA" if qty else None), ids),
-            need_date=locate_date(doc, need.isoformat() if need else None, ids)))
+        out.append(
+            ExtractedLine(
+                n=n,
+                source_lines=ids,
+                part_number=locate_text(doc, pn, ids),
+                description=locate_text(doc, desc, ids),
+                qty=locate_qty(doc, qty, ids),
+                uom=locate_uom(doc, uom or ("EA" if qty else None), ids),
+                need_date=locate_date(doc, need.isoformat() if need else None, ids),
+            )
+        )
     return out
 
 
@@ -226,10 +255,17 @@ def extract_email(doc: Document, sent: date | None, doc_date: date | None) -> li
             qty = int(gd["qty"].replace(",", ""))
             uom = normalize_uom(gd.get("unit")) or "EA"
             ids = [ln.id]
-            out.append(ExtractedLine(
-                n=len(out) + 1, source_lines=ids, part_number=locate_text(doc, pn, ids),
-                description=locate_text(doc, desc, ids), qty=locate_qty(doc, qty, ids), uom=locate_uom(doc, uom, ids),
-                need_date=locate_date(doc, doc_date.isoformat() if doc_date else None, ids)))
+            out.append(
+                ExtractedLine(
+                    n=len(out) + 1,
+                    source_lines=ids,
+                    part_number=locate_text(doc, pn, ids),
+                    description=locate_text(doc, desc, ids),
+                    qty=locate_qty(doc, qty, ids),
+                    uom=locate_uom(doc, uom, ids),
+                    need_date=locate_date(doc, doc_date.isoformat() if doc_date else None, ids),
+                )
+            )
             break
     return out
 

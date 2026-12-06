@@ -27,18 +27,26 @@ def build(s: Settings, run_names: list[str], out: Path, base_url: str = "") -> N
     cat = Catalog.load(s.sample / "catalog.csv")
     labels = json.loads((s.sample / "labels.json").read_text(encoding="utf-8"))
     runs = [Run.load(s.run_path(n)) for n in run_names]
-    (out / "data" / "docs.json").write_text(json.dumps(docs_bundle(runs[0], labels), separators=(",", ":")), encoding="utf-8")
+    (out / "data" / "docs.json").write_text(
+        json.dumps(docs_bundle(runs[0], labels), separators=(",", ":")), encoding="utf-8"
+    )
     for r in runs:
-        (out / "data" / f"run-{r.name}.json").write_text(json.dumps(run_bundle(r, cat, labels), separators=(",", ":")),
-                                                         encoding="utf-8")
+        (out / "data" / f"run-{r.name}.json").write_text(
+            json.dumps(run_bundle(r, cat, labels), separators=(",", ":")), encoding="utf-8"
+        )
     regressions = Path("tests/regressions.json")
-    config = {"mode": "static", "runs": run_names,
-              "fixed": json.loads(regressions.read_text(encoding="utf-8")) if regressions.exists() else []}
+    config = {
+        "mode": "static",
+        "runs": run_names,
+        "fixed": json.loads(regressions.read_text(encoding="utf-8")) if regressions.exists() else [],
+    }
     (out / "data" / "config.json").write_text(json.dumps(config), encoding="utf-8")
     for d in runs[0].docs:
         if d.doc.kind in ("pdf", "scan"):
             for p in d.doc.pages:
-                (out / "pages" / f"{d.doc.id}-p{p.number}.webp").write_bytes(page_image(Path(d.doc.path), p.number - 1, p.rotation))
+                (out / "pages" / f"{d.doc.id}-p{p.number}.webp").write_bytes(
+                    page_image(Path(d.doc.path), p.number - 1, p.rotation)
+                )
     og = Path("docs/og.png")
     if og.exists():
         shutil.copy(og, out / "og.png")

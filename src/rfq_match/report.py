@@ -17,7 +17,13 @@ from .evaluate import FIELDS, Tally, field_correct, part_number_read, score_extr
 from .pipeline import LineResult, Run
 
 TYPES = ("pdf", "scan", "sheet", "email")
-TYPE_NAMES = {"pdf": "PDF forms", "scan": "Scanned PDFs", "sheet": "Spreadsheets and CSV", "email": "Emails", "all": "All"}
+TYPE_NAMES = {
+    "pdf": "PDF forms",
+    "scan": "Scanned PDFs",
+    "sheet": "Spreadsheets and CSV",
+    "email": "Emails",
+    "all": "All",
+}
 
 
 @dataclass
@@ -47,9 +53,16 @@ class Case:
 
 
 def _pred_view(r: LineResult) -> dict[str, Any]:
-    return {"n": r.n, **{k: v.value for k, v in r.extracted.fields().items()},
-            "not_found": [k for k, v in r.extracted.fields().items() if not v.found],
-            "sku": r.pick.sku, "reason": r.pick.reason, "decision": r.decision, "confidence": r.confidence, "flags": r.flags}
+    return {
+        "n": r.n,
+        **{k: v.value for k, v in r.extracted.fields().items()},
+        "not_found": [k for k, v in r.extracted.fields().items() if not v.found],
+        "sku": r.pick.sku,
+        "reason": r.pick.reason,
+        "decision": r.decision,
+        "confidence": r.confidence,
+        "flags": r.flags,
+    }
 
 
 def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, Any]:
@@ -78,13 +91,23 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
                 problems.append("extra line")
             elif r is not None and g is not None:
                 fv = r.extracted.fields()
-                if not part_number_read(fv["part_number"].value, fv["description"].value, g["part_number"], g["description"]):
+                if not part_number_read(
+                    fv["part_number"].value, fv["description"].value, g["part_number"], g["description"]
+                ):
                     problems.append("wrong part number")
-                problems += [f"wrong {f.replace('_', ' ')}" for f in FIELDS[1:] if not field_correct(f, fv[f].value, g[f])]
+                problems += [
+                    f"wrong {f.replace('_', ' ')}" for f in FIELDS[1:] if not field_correct(f, fv[f].value, g[f])
+                ]
                 expected = set(g["expected"])
                 right = (r.pick.sku in expected) if expected else r.pick.sku is None
                 if not right:
-                    problems.append("wrong match" if expected and r.pick.sku else "missed match" if expected else "matched an item we don't stock")
+                    problems.append(
+                        "wrong match"
+                        if expected and r.pick.sku
+                        else "missed match"
+                        if expected
+                        else "matched an item we don't stock"
+                    )
             if g is not None:
                 m.correct += right
                 if not g["expected"]:
@@ -94,29 +117,58 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
                 m.auto += 1
                 m.auto_correct += right
             if problems:
-                cases.append(Case(d.doc.id, t, lab["form"], problems, bool(r and r.decision == "auto" and not right),
-                                  g, _pred_view(r) if r else None, r.extracted.source_lines if r else []))
+                cases.append(
+                    Case(
+                        d.doc.id,
+                        t,
+                        lab["form"],
+                        problems,
+                        bool(r and r.decision == "auto" and not right),
+                        g,
+                        _pred_view(r) if r else None,
+                        r.extracted.source_lines if r else [],
+                    )
+                )
         mat[t].add(m)
     total_ext, total_mat = Tally(), MatchTally()
     for t in TYPES:
         total_ext.add(ext[t])
         total_mat.add(mat[t])
     rows = []
-    for key, e, mt, n in [*((t, ext[t], mat[t], docs[t]) for t in TYPES), ("all", total_ext, total_mat, sum(docs.values()))]:
-        rows.append({
-            "type": key, "name": TYPE_NAMES[key], "documents": n, "lines": e.gold_lines,
-            "lines_found": e.found_lines, "extra_lines": e.extra_lines,
-            "field_accuracy": round(e.field_accuracy, 4),
-            "fields": {f: round(e.fields_right[f] / e.gold_lines, 4) if e.gold_lines else 0.0 for f in FIELDS},
-            "top1": round(mt.correct / mt.lines, 4) if mt.lines else 0.0,
-            "unstocked": mt.unstocked, "unstocked_correct": mt.unstocked_correct,
-            "auto_share": round(mt.auto / mt.lines, 4) if mt.lines else 0.0,
-            "auto": mt.auto, "auto_correct": mt.auto_correct,
-            "auto_precision": round(mt.auto_correct / mt.auto, 4) if mt.auto else None,
-        })
-    return {"run": run.name, "config": run.config, "extractor": run.extractor, "picker": run.picker, "split": split or "all",
-            "rows": rows, "usage": run.usage, "calibration": run.calibration,
-            "cases": [asdict(c) for c in sorted(cases, key=lambda c: (not c.critical, c.doc_id))]}
+    for key, e, mt, n in [
+        *((t, ext[t], mat[t], docs[t]) for t in TYPES),
+        ("all", total_ext, total_mat, sum(docs.values())),
+    ]:
+        rows.append(
+            {
+                "type": key,
+                "name": TYPE_NAMES[key],
+                "documents": n,
+                "lines": e.gold_lines,
+                "lines_found": e.found_lines,
+                "extra_lines": e.extra_lines,
+                "field_accuracy": round(e.field_accuracy, 4),
+                "fields": {f: round(e.fields_right[f] / e.gold_lines, 4) if e.gold_lines else 0.0 for f in FIELDS},
+                "top1": round(mt.correct / mt.lines, 4) if mt.lines else 0.0,
+                "unstocked": mt.unstocked,
+                "unstocked_correct": mt.unstocked_correct,
+                "auto_share": round(mt.auto / mt.lines, 4) if mt.lines else 0.0,
+                "auto": mt.auto,
+                "auto_correct": mt.auto_correct,
+                "auto_precision": round(mt.auto_correct / mt.auto, 4) if mt.auto else None,
+            }
+        )
+    return {
+        "run": run.name,
+        "config": run.config,
+        "extractor": run.extractor,
+        "picker": run.picker,
+        "split": split or "all",
+        "rows": rows,
+        "usage": run.usage,
+        "calibration": run.calibration,
+        "cases": [asdict(c) for c in sorted(cases, key=lambda c: (not c.critical, c.doc_id))],
+    }
 
 
 def pct(v: float | None) -> str:
@@ -124,12 +176,16 @@ def pct(v: float | None) -> str:
 
 
 def markdown(rep: dict[str, Any]) -> str:
-    head = ("| Documents | RFQs | Lines | Field accuracy | Top-1 match | Auto-accepted | Correct when auto-accepted |\n"
-            "|---|---:|---:|---:|---:|---:|---:|")
+    head = (
+        "| Documents | RFQs | Lines | Field accuracy | Top-1 match | Auto-accepted | Correct when auto-accepted |\n"
+        "|---|---:|---:|---:|---:|---:|---:|"
+    )
     body = []
     for r in rep["rows"]:
         name = f"**{r['name']}**" if r["type"] == "all" else r["name"]
         auto = f"{pct(r['auto_precision'])} ({r['auto_correct']}/{r['auto']})" if r["auto"] else "n/a"
-        body.append(f"| {name} | {r['documents']} | {r['lines']} | {pct(r['field_accuracy'])} | {pct(r['top1'])} | "
-                    f"{pct(r['auto_share'])} | {auto} |")
+        body.append(
+            f"| {name} | {r['documents']} | {r['lines']} | {pct(r['field_accuracy'])} | {pct(r['top1'])} | "
+            f"{pct(r['auto_share'])} | {auto} |"
+        )
     return head + "\n" + "\n".join(body)
