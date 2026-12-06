@@ -198,3 +198,37 @@ def test_kept_tapes_do_not_count_against_the_cap(tmp_path, monkeypatch) -> None:
     llm._track("claude-haiku-5-5", tape["usage"])  # what a kept tape adds to the run's reported cost
     llm.json("new.s", model="claude-haiku-5-5", system="s", user="u", schema={}, effort="low")  # still allowed
     assert llm.new_spend == 0.0001 and llm.spent > 5
+
+
+def test_a_part_number_must_cover_whole_words() -> None:
+    doc = _doc([[("6205-2RS", 0), ("C3", 60), ("bearing", 90)]])
+    fv = locate_text(doc, "6205", [0], exact=True)  # the seal suffix dropped
+    assert fv.found and fv.printed == "6205-2RS"
+    assert locate_text(doc, "6205-2RS C3", [0], exact=True).printed is None
+
+
+def test_an_unreadable_file_is_recorded_and_the_batch_goes_on(tmp_path, catalog, labels) -> None:
+    from rfq_match.match.pick import RulesPicker
+    from rfq_match.pipeline import RulesExtractor, run
+
+    from .conftest import SAMPLE
+
+    bad = tmp_path / "broken.pdf"
+    bad.write_bytes(b"%PDF-1.7 not really")
+    files = [("broken", bad), ("rfq-003", SAMPLE / labels["rfq-003"]["file"])]
+    r = run("t", files, catalog, RulesExtractor(), RulesPicker(catalog), None, SAMPLE / "ocr")
+    assert [d.doc.id for d in r.docs] == ["rfq-003"]
+    assert [f.file for f in r.failures] == ["broken.pdf"]
+
+
+def test_a_billed_call_that_fails_still_counts(tmp_path, monkeypatch) -> None:
+    def cut_off(self, request):
+        err = LLMError("hit max_tokens")
+        err.usage = {"input_tokens": 10, "output_tokens": 16000, "cost_usd": 0.16}
+        raise err
+
+    monkeypatch.setattr(LLM, "_call", cut_off)
+    llm = LLM("live", tmp_path, max_usd=1)
+    with pytest.raises(LLMError):
+        llm.json("d.s", model="claude-sonnet-5-5", system="s", user="u", schema={}, effort="low")
+    assert llm.new_spend == 0.16 and llm.usage["claude-sonnet-5-5"].calls == 1

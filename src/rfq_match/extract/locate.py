@@ -66,6 +66,9 @@ def locate_text(
         joined += t
         owner += [k] * len(t)
     start = joined.find(target)
+    if exact:  # a part number must cover whole words: '6205' inside '6205-2RS' is a near match, not a match
+        while start >= 0 and not _whole_words(owner, start, start + len(target)):
+            start = joined.find(target, start + 1)
     if start >= 0:
         span = range(owner[start], owner[start + len(target) - 1] + 1)
     else:
@@ -79,6 +82,11 @@ def locate_text(
                 value=value, refs=[Ref(line=words[k][0], word=words[k][1]) for k in span], printed=printed
             )
     return FieldValue(value=value, refs=[Ref(line=words[k][0], word=words[k][1]) for k in span])
+
+
+def _whole_words(owner: list[int], start: int, end: int) -> bool:
+    """The characters [start, end) of the joined text begin at a word's first character and end at a word's last."""
+    return (start == 0 or owner[start - 1] != owner[start]) and (end == len(owner) or owner[end] != owner[end - 1])
 
 
 def _as_int(text: str) -> int | None:
