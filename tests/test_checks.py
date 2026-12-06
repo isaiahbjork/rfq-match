@@ -180,3 +180,21 @@ def test_site_build_never_deletes_a_folder_it_did_not_make(tmp_path) -> None:
     with pytest.raises(SiteError, match="not an rfq-match site"):
         build(None, [], tmp_path)  # type: ignore[arg-type]
     assert (tmp_path / "notes.txt").exists()
+
+
+def test_kept_tapes_do_not_count_against_the_cap(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(
+        LLM, "_call", lambda self, r: ({"a": 1}, {"input_tokens": 1, "output_tokens": 1, "cost_usd": 0.0001}, "m")
+    )
+    tape = {
+        "key": "old.s",
+        "request_hash": "x",
+        "request": {},
+        "output": {},
+        "usage": {"input_tokens": 1, "output_tokens": 1, "cost_usd": 5.0},
+    }
+    llm = LLM("record", tmp_path, max_usd=0.5)
+    (tmp_path / "old.s.json").write_text(json.dumps(tape))
+    llm._track("claude-haiku-5-5", tape["usage"])  # what a kept tape adds to the run's reported cost
+    llm.json("new.s", model="claude-haiku-5-5", system="s", user="u", schema={}, effort="low")  # still allowed
+    assert llm.new_spend == 0.0001 and llm.spent > 5

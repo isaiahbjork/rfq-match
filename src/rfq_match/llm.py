@@ -102,6 +102,7 @@ class LLM:
         self._client: Any = None
         self._lock = threading.Lock()  # documents run in parallel threads
         self._reserved = 0.0  # worst-case cost of calls in flight
+        self.new_spend = 0.0  # what this process paid for; kept and replayed tapes cost nothing again
 
     def _track(self, model: str, u: dict[str, Any]) -> None:
         with self._lock:
@@ -152,9 +153,9 @@ class LLM:
             return out
         hold = worst_case_cost(request)
         with self._lock:  # check and reserve together, so parallel threads cannot overshoot the cap
-            if self.spent + self._reserved + hold > self.max_usd:
+            if self.new_spend + self._reserved + hold > self.max_usd:
                 raise BudgetExceeded(
-                    f"spent ${self.spent:.2f} with ${self._reserved:.2f} in flight; one more call could pass "
+                    f"spent ${self.new_spend:.2f} with ${self._reserved:.2f} in flight; one more call could pass "
                     f"the ${self.max_usd:.2f} cap (RFQ_MATCH_MAX_USD)"
                 )
             self._reserved += hold
@@ -163,6 +164,8 @@ class LLM:
         finally:
             with self._lock:
                 self._reserved -= hold
+        with self._lock:
+            self.new_spend += float(usage["cost_usd"])
         self._track(model, usage)
         if self.mode == "record":
             self.tapes.mkdir(parents=True, exist_ok=True)
