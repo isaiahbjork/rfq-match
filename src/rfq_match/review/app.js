@@ -347,7 +347,7 @@ function renderAccuracy() {
   const tiles = [
     [pct(total.top1), "Top-1 match", `right SKU, or "no match" when not stocked; ${total.lines} lines`],
     [pct(total.auto_share), "Auto-accepted", "went straight through, no person"],
-    [pct(total.auto_precision), "Correct when auto-accepted", `${total.auto_correct} of ${total.auto}`],
+    [pct(total.auto_precision), "Correct when auto-accepted", `${total.auto_correct} of ${total.auto}: item, quantity and unit`],
     [pct(total.field_accuracy), "Field accuracy", "part no., description, qty, unit, date"],
   ].map(([v, l, s]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${esc(s)}</div></div>`).join("");
   const other = runs.find((r) => r.n !== S.run);

@@ -4,7 +4,8 @@ Numbers per document type (PDF form, scan, spreadsheet/CSV, email):
 - field accuracy: part number, description, quantity, unit and need-by date, over every labeled line
   (a missed line counts as five wrong fields);
 - top-1 match: the line's pick is a correct SKU, or "no match" when Harbor Line doesn't stock it;
-- auto-accepted: the share of labeled lines that went straight through, and how many of those were right.
+- auto-accepted: the share of labeled lines that went straight through, and how many of those were right
+  (the right item, quantity and unit: what would reach the quote).
 Every labeled line that is wrong anywhere becomes a case on the "bad reads" page.
 """
 
@@ -108,6 +109,14 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
                         if expected
                         else "matched an item we don't stock"
                     )
+            # an auto-accepted line goes straight onto the quote: it is right only if the item, the quantity
+            # and the unit all are (a description or part number read differently doesn't change the order)
+            order_right = (
+                right
+                and g is not None
+                and r is not None
+                and all(field_correct(f, r.extracted.fields()[f].value, g[f]) for f in ("qty", "uom"))
+            )
             if g is not None:
                 m.correct += right
                 if not g["expected"]:
@@ -115,7 +124,7 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
                     m.unstocked_correct += right
             if r is not None and r.decision == "auto":
                 m.auto += 1
-                m.auto_correct += right
+                m.auto_correct += order_right
             if problems:
                 cases.append(
                     Case(
@@ -123,7 +132,7 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
                         t,
                         lab["form"],
                         problems,
-                        bool(r and r.decision == "auto" and not right),
+                        bool(r and r.decision == "auto" and not order_right),
                         g,
                         _pred_view(r) if r else None,
                         r.extracted.source_lines if r else [],
