@@ -106,11 +106,12 @@ def _in_pn(token: str, it: Item) -> bool:
 
 
 def tie_group(cat: Catalog, cands: list[Candidate]) -> list[str]:
-    """The top candidate and any other maker's identical part right behind it."""
+    """The top candidate and any other maker's identical part among the candidates (a whole part number can
+    lift one maker's version a little higher; it is still the same part)."""
     if not cands:
         return []
     top = cat.by_sku[cands[0].sku]
-    return [c.sku for c in cands if c.score >= cands[0].score - 1e-6 and _same_item(cat.by_sku[c.sku], top)]
+    return [c.sku for c in cands if _same_item(cat.by_sku[c.sku], top)]
 
 
 def margin(cat: Catalog, cands: list[Candidate]) -> float:
