@@ -99,7 +99,7 @@ STOP = {"for", "of", "the", "with", "and", "a", "an", "x", "in", "box", "bx", "p
 
 def _sizes(t: str) -> str:
     t = t.replace('"', " ").replace("”", " ").replace("''", " ")
-    t = re.sub(r"(?<![\w\-/.])(\d+) (\d+/\d+)", r"\1-\2", t)  # 1 1/2 -> 1-1/2, but not GR8 1/4 or -06 3/8
+    t = re.sub(r"(?<![\w\-/.])(\d{1,2}) (\d+/\d+)", r"\1-\2", t)  # 1 1/2 -> 1-1/2, but not GR8 1/4 or -06 3/8
     t = re.sub(r"(?<![\d.\-])(\d*\.\d+)(?![\d.])", lambda m: DECIMAL.get(m.group(1).lstrip("0") if m.group(1).startswith("0.") else m.group(1), m.group(1)), t)
     t = re.sub(r"(\d)\s*x\s*(\d|-|m\d|#)", r"\1 x \2", t)  # 3/8-16x1-1/2 -> 3/8-16 x 1-1/2
     t = re.sub(r"\b(m\d+)x(\d)", r"\1 x \2", t)
