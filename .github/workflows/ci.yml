@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tesseract, for the one test that OCRs a page live (everything else reads the committed OCR cache)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run ruff format --check src tests
+      - run: uv run ruff check src tests
+      - run: uv run mypy src
+      - run: uv run pytest
+      - name: Rules baseline (no model) holds its gates on the 40 held-out RFQs
+        run: |
+          uv run rfq-match run
+          uv run rfq-match eval --run rules --min-top1 0.70 --min-auto-precision 0.99
+      - name: The recorded Claude run replays exactly and holds its gates
+        run: |
+          uv run rfq-match run --extractor claude --picker claude --name claude
+          uv run rfq-match eval --run claude --min-top1 0.99 --min-auto-precision 0.99
