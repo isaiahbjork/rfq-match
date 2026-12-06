@@ -8221,5 +8221,3919 @@
     "note": "stocked"
    }
   ]
+ },
+ "rfq-081": {
+  "file": "rfqs/rfq-081.csv",
+  "type": "sheet",
+  "form": "csv",
+  "split": "fresh",
+  "customer": "Wrenfield Cabinetry",
+  "rfq_no": "WRE-94949",
+  "sent": "2026-11-18",
+  "lines": [
+   {
+    "part_number": "442-1729",
+    "description": "1/16\" jobber drill cobalt",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "883-6873",
+    "description": "Split lock washer M6 zinc",
+    "qty": 1,
+    "uom": "BX",
+    "need_date": "2026-12-22",
+    "expected": [
+     "HL-157651"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "372-5126",
+    "description": "Split lock washer M16 zinc",
+    "qty": 200,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-979043"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "CSSS-0518-0100",
+    "description": "Set screw cup point 5/16-18 x 1 SS",
+    "qty": 3,
+    "uom": "BX",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-443367"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "424-6620",
+    "description": "1/2 split lock washer ZP",
+    "qty": 1,
+    "uom": "BX",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-505924"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "806-5333",
+    "description": "5/8 split lock washer ZP",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-431201"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "435-2277",
+    "description": "Split lock washer M10 zinc",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-445508"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "418-7299",
+    "description": "Set screw cup point 7/16-14 x 1-1/4 black oxide",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-12-15",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "B34",
+    "description": "Belt B34",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-22",
+    "expected": [
+     "HL-926416"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6002-ZZ",
+    "description": "Bearing",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-643713",
+     "HL-802368",
+     "HL-883767"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "877-1986",
+    "description": "7/16 split lock washer zinc plated",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-925211"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "935-1838",
+    "description": "Set screw cup point 7/16-14 x .75 black oxide",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-323147"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "179-3449",
+    "description": "Flap disc 7 40 grit ceramic type 27",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-29",
+    "expected": [
+     "HL-240081"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-082": {
+  "file": "rfqs/rfq-082.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Gullhaven Marine Works",
+  "rfq_no": "GUL-51286",
+  "sent": "2026-11-06",
+  "lines": [
+   {
+    "part_number": "HL-370504",
+    "description": "Hose clamp #44 worm gear, zinc plated screw",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-370504"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "O-ring 374 EPDM",
+    "qty": 75,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-647697"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Hydraulic hose 100R2AT -12",
+    "qty": 25,
+    "uom": "FT",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-487200"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "R2FJX-0406",
+    "description": "Crimp fitting for 100R2AT -4 hose x -6 female JIC swivel",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-487422"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HCL-6-ZP",
+    "description": "Hose clamp #6 worm gear, zinc plated screw",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-753287"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6400-06-04",
+    "description": "-6 X -4 STRAIGHT ADAPTER JIC X ORB",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Ball valve 3/4 316 stainless, 3pc, socket weld",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-850650"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-237602",
+    "description": "100R1AT hose -06 (2250 psi)",
+    "qty": 200,
+    "uom": "FT",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-237602"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HCR2MORB0606",
+    "description": "Crimp fitting for 100R2AT -6 hose x -6 male ORB",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-907739"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6802-06-06",
+    "description": "Hydraulic 45 elbow JIC x ORB -6 x -6",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-083": {
+  "file": "rfqs/rfq-083.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Gullhaven Marine Works",
+  "rfq_no": "GUL-93325",
+  "sent": "2026-11-13",
+  "lines": [
+   {
+    "part_number": "R2FJX90-0404",
+    "description": "Crimp fitting for 100R2AT -4 hose x -4 female JIC swivel 90",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-08",
+    "expected": [
+     "HL-814906"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HF 2501 12 16",
+    "description": "-12 x -16 90 elbow JIC x NPT",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-08",
+    "expected": [
+     "HL-564126"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-084": {
+  "file": "rfqs/rfq-084.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Gullhaven Marine Works",
+  "rfq_no": "GUL-42486",
+  "sent": "2026-11-19",
+  "lines": [
+   {
+    "part_number": "HL-950668",
+    "description": "CRIMP FITTING FOR 100R2AT -6 HOSE X -8 MALE PIPE",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-950668"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Custom gasket per drawing D-7384 rev B",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "2501-6-6-SS",
+    "description": "-6 x -6 90 elbow JIC x NPT stainless",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "O-ring, AS568-010, EPDM 70",
+    "qty": 150,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-879074"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "1/4 x 2-1/4 HHCS gr 8 plain",
+    "qty": 2,
+    "uom": "BX",
+    "need_date": null,
+    "expected": [
+     "HL-887027"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HH-R17-08",
+    "description": "100R17 HOSE -08 (3000 PSI)",
+    "qty": 500,
+    "uom": "FT",
+    "need_date": null,
+    "expected": [
+     "HL-239675"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HC-R2FJX-0808",
+    "description": "Crimp fitting for 100R2AT -8 hose x -8 female JIC swivel",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-676540"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-085": {
+  "file": "rfqs/rfq-085.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-30679",
+  "sent": "2026-11-12",
+  "lines": [
+   {
+    "part_number": "TLM501349",
+    "description": "Tapered roller bearing cone LM501349",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-654618",
+     "HL-959208"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6907-2RS1",
+    "description": "Ball bearing",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-352248",
+     "HL-416603",
+     "HL-459336"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-572533",
+    "description": "Pillow block bearing 210 frame, 1-15/16\" bore, set screw, cast iron",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-572533"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "UCP206-20",
+    "description": "Pillow block bearing 206 frame, 1-1/4\" bore, set screw, cast iron",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-528991"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "1/2-20 x 1-1/2 hex bolt grade 8 plain finish",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-577691"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "15578",
+    "description": "Tapered roller bearing cone 15578",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-286819"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6806",
+    "description": "Deep groove ball bearing",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-135562",
+     "HL-365422",
+     "HL-722086"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-086": {
+  "file": "rfqs/rfq-086.xlsx",
+  "type": "sheet",
+  "form": "xlsx",
+  "split": "fresh",
+  "customer": "Ferrous Point Fabrication",
+  "rfq_no": "FER-18063",
+  "sent": "2026-11-10",
+  "lines": [
+   {
+    "part_number": "NH5-0813-ZP",
+    "description": "Hex nut 1/2-13 zinc",
+    "qty": 4,
+    "uom": "BX",
+    "need_date": "2026-11-19",
+    "expected": [
+     "HL-628023"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Cut off wheel 6 x 1/8 x 7/8 type 1",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-19",
+    "expected": [
+     "HL-282963"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Safety glasses clear lens anti-fog",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-11-19",
+    "expected": [
+     "HL-171767"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "KA-DJBO-23",
+    "description": "23/64\" jobber drill HSS black oxide",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-11-19",
+    "expected": [
+     "HL-283683"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Flap disc 7 60 grit ceramic type 29",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-11-19",
+    "expected": [
+     "HL-668889"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nitrile gloves 6 mil, size L, box of 100",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-11-19",
+    "expected": [
+     "HL-371538"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-087": {
+  "file": "rfqs/rfq-087.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Larchwick Plastics",
+  "rfq_no": "LAR-33239",
+  "sent": "2026-11-29",
+  "lines": [
+   {
+    "part_number": "6215-2RS",
+    "description": "Bearing, deep groove 6215-2RS 75x130x25mm",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-219622",
+     "HL-524746"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw M10 x 60mm 18-8 stainless",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-554173"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRT.2218.06S",
+    "description": "Ring terminal 22-18 AWG, 3/8 stud, vinyl",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": "2026-12-19",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Cable ties 11\" 50 lb UV black",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-552459"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-243757",
+    "description": "IEC contactor 25A 3 pole, 24VAC coil",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-243757"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-088": {
+  "file": "rfqs/rfq-088.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Gullhaven Marine Works",
+  "rfq_no": "GUL-43071",
+  "sent": "2026-11-24",
+  "lines": [
+   {
+    "part_number": "HV-3SS-06SW",
+    "description": "3/8\" BALL VALVE 3-PIECE 316 STAINLESS SOCKET WELD FULL PORT",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-371091"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "hc-r2mp-0810",
+    "description": "Crimp fitting for 100R2AT -8 hose x -10 male pipe",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-350248"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6801-4-6-SS",
+    "description": "Hydraulic 90 elbow JIC x ORB -4 x -6 stainless",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-557159"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-756274",
+    "description": "Crimp fitting for 100R2AT -12 hose x -12 male pipe",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-756274"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Seal kit for customer pump model PX-2086",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "HL-977466",
+    "description": "1/2-13 x 2-3/4 hex bolt gr5 plain",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-977466"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-732648",
+    "description": "Crimp fitting for 100R1AT -8 hose x -8 male pipe",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-732648"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "C8-1210-0550-PL",
+    "description": "3/4-10 X 5 1/2 HEX HEAD CAP SCREW GRADE 8 PLAIN",
+    "qty": 75,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-195361"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HCL-80-ZP",
+    "description": "Hose clamp #80 worm gear, zinc plated screw",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-11",
+    "expected": [
+     "HL-808798"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-089": {
+  "file": "rfqs/rfq-089.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Wrenfield Cabinetry",
+  "rfq_no": "WRE-68136",
+  "sent": "2026-11-14",
+  "lines": [
+   {
+    "part_number": "6200-2Z",
+    "description": "Bearing",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-22",
+    "expected": [
+     "HL-181929",
+     "HL-601126",
+     "HL-902446"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Belt B72",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-11-22",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "V-belt B128",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-11-22",
+    "expected": [
+     "HL-388164"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "B42",
+    "description": "B-42 v belt",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-11-22",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-090": {
+  "file": "rfqs/rfq-090.csv",
+  "type": "sheet",
+  "form": "csv",
+  "split": "fresh",
+  "customer": "Ferrous Point Fabrication",
+  "rfq_no": "FER-71278",
+  "sent": "2026-11-26",
+  "lines": [
+   {
+    "part_number": "816-1158",
+    "description": "Safety glasses smoke lens anti-fog",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-136971"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "319-8217",
+    "description": "Hex nut 3/8-16 grade 8 yel zinc",
+    "qty": 4,
+    "uom": "BX",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-188378"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "RG-CR2-S",
+    "description": "Cut resistant gloves A2 size S",
+    "qty": 12,
+    "uom": "PR",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-591397"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "RG-SG-CLR-AF",
+    "description": "Safety glasses clear lens anti-fog",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-15",
+    "expected": [
+     "HL-171767"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "311-3703",
+    "description": "5/16-18 x 1-1/2 hex head cap screw gr8 yellow zinc",
+    "qty": 4,
+    "uom": "BX",
+    "need_date": "2026-12-15",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-091": {
+  "file": "rfqs/rfq-091.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Tallis Packaging",
+  "rfq_no": "TAL-97391",
+  "sent": "2026-11-20",
+  "lines": [
+   {
+    "part_number": "ASME8M06",
+    "description": "Push in fitting, male elbow, 8mm OD x 3/8 NPT",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-161238"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BD-60-10FT",
+    "description": "#60 roller chain 10 ft",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "BD.80.CL",
+    "description": "#80 connecting link",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-964310"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "PPME0504",
+    "description": "Push in fitting, male elbow, 5/16\" OD x 1/4 NPT",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-671600"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "bcc-3",
+    "description": "3 amp class CC fuse, 600V, time delay",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-204832"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "60062RS",
+    "description": "Ball bearing 6006 rubber sealed",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-714766"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-092": {
+  "file": "rfqs/rfq-092.csv",
+  "type": "sheet",
+  "form": "csv",
+  "split": "fresh",
+  "customer": "Pell River Electric",
+  "rfq_no": "PEL-36615",
+  "sent": "2026-11-16",
+  "lines": [
+   {
+    "part_number": "334-6142",
+    "description": "Cable ties 4\" 50 lb UV black",
+    "qty": 3,
+    "uom": "PK",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-216654"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRT-2218-05S",
+    "description": "Ring terminal 22-18 AWG, 5/16 stud, vinyl",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "940-4396",
+    "description": "IEC contactor 40A 3 pole, 24VDC coil",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "HL-643697",
+    "description": "Cable ties 14\" 120 lb UV black",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": "2026-12-26",
+    "expected": [
+     "HL-643697"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "839-1789",
+    "description": "#6 THHN white",
+    "qty": 200,
+    "uom": "FT",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-353509"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-774733",
+    "description": "Safety glasses amber lens",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-774733"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "127-5910",
+    "description": "IEC contactor 9A 3 pole, 240VAC coil",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-574531"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "373-6335",
+    "description": "9/64\" jobber drill HSS black oxide",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-230362"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-093": {
+  "file": "rfqs/rfq-093.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Kettlefield Foods",
+  "rfq_no": "KET-12384",
+  "sent": "2026-11-24",
+  "lines": [
+   {
+    "part_number": "pf-gv-tee-48",
+    "description": "3\" NPT galvanized tee",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-759207"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HV-2CS-24T",
+    "description": "Ball valve 1-1/2 carbon steel, 2pc, threaded",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "DS-2468-N70",
+    "description": "-468 o-rings NBR 70",
+    "qty": 1,
+    "uom": "PK",
+    "need_date": null,
+    "expected": [
+     "HL-812362"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Machined shaft per print 44-8753",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "POLYURETHANE TUBING 10MM OD BLACK",
+    "qty": 200,
+    "uom": "FT",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "HL-283700",
+    "description": "1-1/2\" NPT galvanized tee",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-283700"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "O-ring, AS568-313, EPDM 70",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": null,
+    "expected": [
+     "HL-845641"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-094": {
+  "file": "rfqs/rfq-094.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Quillmore Aggregate",
+  "rfq_no": "QUI-46465",
+  "sent": "2026-11-02",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "3/8-16 x .75 hex cap screw grade 5 plain",
+    "qty": 500,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-592694"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-676540",
+    "description": "Crimp fitting for 100R2AT -8 hose x -8 female JIC swivel",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-676540"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "14 cutoff wheel .040 T27",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-607171"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "T15520",
+    "description": "Tapered roller bearing cup 15520",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-659310",
+     "HL-890066"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6801-10-08",
+    "description": "-10 x -8 90 elbow JIC x ORB",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Freight to our dock",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "2501-6-4",
+    "description": "-6 x -4 90 elbow JIC x NPT",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-672356"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HC-R1MP-0404",
+    "description": "CRIMP FITTING FOR 100R1AT -4 HOSE X -4 MALE PIPE",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-955279"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "100R17 hose -06 (3000 psi)",
+    "qty": 50,
+    "uom": "FT",
+    "need_date": null,
+    "expected": [
+     "HL-676492"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HC-R2FJX90-1616",
+    "description": "Crimp fitting for 100R2AT -16 hose x -16 female JIC swivel 90",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-778971"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Crimp fitting for 100R1AT -4 hose x -6 female JIC swivel",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-095": {
+  "file": "rfqs/rfq-095.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Saltmeadow Water District",
+  "rfq_no": "SAL-80292",
+  "sent": "2026-12-03",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "WEDGE ANCHOR 5/8 X 3-3/4 SS",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2027-01-01",
+    "expected": [
+     "HL-417355"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Wedge anchor 5/8 x 3-3/4 zinc plated",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2027-01-01",
+    "expected": [
+     "HL-145220"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "pf-br-plg-08",
+    "description": "Brass hex head plug 1/2 NPT",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2027-01-01",
+    "expected": [
+     "HL-694363"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "AS568-392-E70",
+    "description": "O-ring, AS568-392, EPDM 70",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2027-01-01",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 5/8-11 x 6 ft SS",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2027-01-01",
+    "expected": [
+     "HL-486850"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-939974",
+    "description": "Threaded rod 5/16-18 x 6 ft ZP",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2027-01-01",
+    "expected": [
+     "HL-939974"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Galvanized cap 3 NPT",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2027-01-01",
+    "expected": [
+     "HL-610864"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-096": {
+  "file": "rfqs/rfq-096.xlsx",
+  "type": "sheet",
+  "form": "xlsx",
+  "split": "fresh",
+  "customer": "Ferrous Point Fabrication",
+  "rfq_no": "FER-51579",
+  "sent": "2026-12-04",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Hex nut M10-1.5 class 8 zinc",
+    "qty": 2,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-118468"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "7/16-14 x 1 hex bolt gr 8 plain finish",
+    "qty": 500,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-802121"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "CM109-M5-0.8X25-PL",
+    "description": "Hex cap screw M5-0.8 x 25 class 10.9 plain",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "KA-CW060-116-T27",
+    "description": "6 cutoff wheel 1/16 T27",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-372633"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Wedge anchor 1/2 x 7 ZP",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-404344"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-583950",
+    "description": "Drill bit 7/64 cobalt 135 split point",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-583950"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Machined shaft per print 44-6367",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "1/2-20 x 1-1/2 hex bolt gr 5 plain",
+    "qty": 250,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "HL-599509",
+    "description": "Flap disc 4-1/2 60 grit zirconia type 29",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-599509"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Hex nut M12-1.75 class 8 zinc",
+    "qty": 1,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-758193"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Safety glasses indoor/outdoor lens anti-fog",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-816945"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "RG-NIT6-M",
+    "description": "Nitrile gloves 6 mil, size M, box of 100",
+    "qty": 2,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-935051"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nitrile gloves 8 mil, size S, box of 100",
+    "qty": 500,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-537924"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "5 cutoff wheel .045 T27",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-478952"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-097": {
+  "file": "rfqs/rfq-097.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Larchwick Plastics",
+  "rfq_no": "LAR-36057",
+  "sent": "2026-11-08",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Socket head cap screw M16x40 black oxide",
+    "qty": 5,
+    "uom": "BX",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-156012"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRT-2218-05S",
+    "description": "Ring terminal 22-18 AWG, 5/16 stud, vinyl",
+    "qty": 1,
+    "uom": "PK",
+    "need_date": "2026-11-24",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "AS.UE10M",
+    "description": "Push in fitting, union elbow, 10mm OD",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-447600"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Push in fitting, male elbow, 3/8\" OD x 1/4 NPT",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-586156"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Custom gasket per drawing D-2926 rev B",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "BLC50120A",
+    "description": "IEC contactor 50A 3 pole, 120VAC coil",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-482214"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "AS-UT05",
+    "description": "PUSH-TO-CONNECT UNION TEE 5/16\" TUBE",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-591190"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "THHN 10 AWG stranded red",
+    "qty": 250,
+    "uom": "FT",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-985487"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "bbut-1614",
+    "description": "Butt splice 16-14 AWG vinyl",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-375723"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRT16148",
+    "description": "RING TERMINAL 16-14 AWG, #8 STUD, VINYL",
+    "qty": 200,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-328028"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-098": {
+  "file": "rfqs/rfq-098.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-49741",
+  "sent": "2026-11-27",
+  "lines": [
+   {
+    "part_number": "6500-12-16-SS",
+    "description": "Hydraulic adapter male JIC x female JIC swivel -12 x -16 stainless",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-23",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "TP-207-23",
+    "description": "1-7/16 PILLOW BLOCK, 207 SERIES, CAST IRON HOUSING",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-16",
+    "expected": [
+     "HL-844178"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6009ZZ C3",
+    "description": "Deep groove ball bearing",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-16",
+    "expected": [
+     "HL-350821",
+     "HL-463602"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "THREADED ROD 1/4-20 X 3 FT STAINLESS",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-16",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 1/4-20 x 6 ft plain",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-16",
+    "expected": [
+     "HL-844617"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "2603-6",
+    "description": "-6 JIC tee",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-13",
+    "expected": [
+     "HL-939981"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "TP-206-18-SS",
+    "description": "Pillow block bearing 206 frame, 1-1/8\" bore, set screw, stainless",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-16",
+    "expected": [
+     "HL-232409"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-099": {
+  "file": "rfqs/rfq-099.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Gullhaven Marine Works",
+  "rfq_no": "GUL-76171",
+  "sent": "2026-11-17",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Hose clamp #32 all stainless",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "HF-6801-16-16",
+    "description": "Hydraulic 90 elbow JIC x ORB -16 x -16",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-100": {
+  "file": "rfqs/rfq-100.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-29887",
+  "sent": "2026-11-23",
+  "lines": [
+   {
+    "part_number": "HL-720722",
+    "description": "3/8-16 x 1 hex bolt grade 5 zinc",
+    "qty": 5,
+    "uom": "BX",
+    "need_date": null,
+    "expected": [
+     "HL-720722"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "UCP209-28",
+    "description": "1-3/4 pillow block, 209 series, cast iron housing",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-272724",
+     "HL-407396"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "TLM48510",
+    "description": "Tapered roller bearing cup LM48510",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-325554",
+     "HL-968384"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "T25520",
+    "description": "Tapered roller bearing cup 25520",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-582314",
+     "HL-716608"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-101": {
+  "file": "rfqs/rfq-101.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-56361",
+  "sent": "2026-11-29",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Threaded rod 1/4-20 x 3 ft plain finish",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nylock nut 1/2-20 ZP",
+    "qty": 1,
+    "uom": "BX",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-976127"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "LM11910",
+    "description": "Tapered roller bearing cup LM11910",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-334510",
+     "HL-688372"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nylock nut 5/16-18 ZP",
+    "qty": 500,
+    "uom": "EA",
+    "need_date": "2026-12-12",
+    "expected": [
+     "HL-551585"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-102": {
+  "file": "rfqs/rfq-102.csv",
+  "type": "sheet",
+  "form": "csv",
+  "split": "fresh",
+  "customer": "Larchwick Plastics",
+  "rfq_no": "LAR-57874",
+  "sent": "2026-11-21",
+  "lines": [
+   {
+    "part_number": "6012-ZZC3",
+    "description": "Ball bearing 6012 2Z C3",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-587831",
+     "HL-859220",
+     "HL-945539"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRK5 20 6",
+    "description": "20 amp class RK5 fuse, 600V, time delay",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "669-7416",
+    "description": "Cable ties 11\" 50 lb UV black",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-552459"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Shop rags, 25 lb box",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "69102RS",
+    "description": "6910 sealed bearing",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-646008",
+     "HL-840159",
+     "HL-934512"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "573-5729",
+    "description": "#10 THHN white 500 ft roll",
+    "qty": 1,
+    "uom": "RL",
+    "need_date": null,
+    "expected": [
+     "HL-135842"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6301ZZC3",
+    "description": "Deep groove ball bearing",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-362529",
+     "HL-875596"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BLC-18-24D",
+    "description": "IEC contactor 18A 3 pole, 24VDC coil",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-196843"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "63072RSC3",
+    "description": "Ball bearing",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-483178"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BLC-50-24A",
+    "description": "IEC contactor 50A 3 pole, 24VAC coil",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-166147"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-103": {
+  "file": "rfqs/rfq-103.xlsx",
+  "type": "sheet",
+  "form": "xlsx",
+  "split": "fresh",
+  "customer": "Larchwick Plastics",
+  "rfq_no": "LAR-57835",
+  "sent": "2026-11-16",
+  "lines": [
+   {
+    "part_number": "6909ZZ C3",
+    "description": "Ball bearing 6909 shielded C3",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-406158",
+     "HL-409587"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "THHN 8 AWG stranded black",
+    "qty": 200,
+    "uom": "FT",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-866627"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BLC-40-120A",
+    "description": "IEC contactor 40A 3 pole, 120VAC coil",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-373922"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BLC-32-24A",
+    "description": "IEC contactor 32A 3 pole, 24VAC coil",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-276649"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "TB6208-ZZ-C3",
+    "description": "Ball bearing",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-617116"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "CMSS-M8-1.25X25",
+    "description": "Socket head cap screw M8-1.25 x 25 18-8 stainless",
+    "qty": 200,
+    "uom": "EA",
+    "need_date": "2026-11-21",
+    "expected": [
+     "HL-773192"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRK5-225-6",
+    "description": "Fuse class RK5 225A 600V time delay",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-613127"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw M6-1.0 x 30 blk oxide",
+    "qty": 250,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-623392"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Ring terminal 22-18 AWG, #8 stud, vinyl",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-623962"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "IEC contactor 12A 3 pole, 24VAC coil",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-767661"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-100576",
+    "description": "THHN 14 AWG stranded blue 500 ft roll",
+    "qty": 4,
+    "uom": "RL",
+    "need_date": "2026-12-08",
+    "expected": [
+     "HL-100576"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Freight to our dock",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "Cable ties 14\" 120 lb UV black",
+    "qty": 150,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-643697"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Machined shaft per print 44-1985",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-24",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw 1/2-13 x 1-1/2 alloy",
+    "qty": 250,
+    "uom": "EA",
+    "need_date": "2026-11-21",
+    "expected": [
+     "HL-230255"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "THHN-14-GRN",
+    "description": "#14 THHN green",
+    "qty": 200,
+    "uom": "FT",
+    "need_date": "2026-11-24",
+    "expected": [
+     "HL-526048"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-104": {
+  "file": "rfqs/rfq-104.pdf",
+  "type": "scan",
+  "form": "scan fax",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-96791",
+  "sent": "2026-11-14",
+  "lines": [
+   {
+    "part_number": "6802-06-06",
+    "description": "-6 x -6 45 elbow JIC x ORB",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 1/4-20 x 12 ft zinc plated",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-755736"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "1/4-28 x 2 hex head cap screw grade 2 zinc plated",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-368076"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nylock nut 5/16-18 ZP",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-551585"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "5/8-11 x 5 hex cap screw gr 8 plain finish",
+    "qty": 62,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-864172"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 5/16-18 x 3 ft ZP",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-891153"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "UCP205-16-SS",
+    "description": "1 pillow block, 205 series, stainless housing",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-533697"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "NYLON INSERT LOCK NUT M12-1.75",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-198695"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "THREADED ROD 5/8-11 X 12 FT PLAIN",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-198328"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-150772",
+    "description": "7/16-14 x 2 hex bolt gr5 plain",
+    "qty": 3,
+    "uom": "BX",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-150772"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "L44649",
+    "description": "Tapered roller bearing cone L44649",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-20",
+    "expected": [
+     "HL-222364",
+     "HL-311491"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-105": {
+  "file": "rfqs/rfq-105.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Wrenfield Cabinetry",
+  "rfq_no": "WRE-89122",
+  "sent": "2026-11-15",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "FLAP DISC 7 60 GRIT ZIRCONIA TYPE 29",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-402590"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw 3/8 x 1 1/4 stainless",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-954662"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "KAFD05040ZT29",
+    "description": "FLAP DISC 5 40 GRIT ZIRCONIA TYPE 29",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-380452"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "9/64\" jobber drill HSS black oxide",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-230362"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "B92",
+    "description": "Belt B92",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-508548"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "SOCKET HEAD CAP SCREW M16 X 70MM BLK OXIDE",
+    "qty": 3,
+    "uom": "BX",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-211375"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "5/16\" JOBBER DRILL TIN COATED",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw 1/4-20 x 5/8 stainless",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-479281"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6907-2RS1",
+    "description": "Ball bearing 6907 2RS1",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-352248",
+     "HL-416603",
+     "HL-459336"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-864984",
+    "description": "Socket head cap screw M12x25 stainless",
+    "qty": 2,
+    "uom": "BX",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-864984"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-106": {
+  "file": "rfqs/rfq-106.xlsx",
+  "type": "sheet",
+  "form": "xlsx",
+  "split": "fresh",
+  "customer": "Saltmeadow Water District",
+  "rfq_no": "SAL-68159",
+  "sent": "2026-11-10",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Cut resistant gloves A2 size L",
+    "qty": 6,
+    "uom": "PR",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-233399"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "PF-BR-N3-16",
+    "description": "Brass nipple x 3 in 1 NPT",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-318545"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HV 2CS 12T",
+    "description": "Ball valve 3/4 carbon steel, 2pc, threaded",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-560528"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Wedge anchor 3/4 x 7 ZP",
+    "qty": 4,
+    "uom": "BX",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-620889"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "PF-S316-E90-02",
+    "description": "1/8\" NPT 316 SS 90 elbow",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-989062"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Ball valve 1/4 carbon steel, 3pc, socket weld",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-964922"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HCL-4-SS",
+    "description": "Hose clamp #4 all stainless",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-463117"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nitrile gloves 6 mil, size XL, box of 100",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-622609"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 7/16-14 x 3 ft zinc plated",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-340694"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-622894",
+    "description": "Cut resistant gloves A4 size S",
+    "qty": 6,
+    "uom": "PR",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-622894"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Hose clamp #4 worm gear, zinc plated screw",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-481630"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "2-352-V75",
+    "description": "-352 o-rings viton",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-11-25",
+    "expected": [
+     "HL-192075"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 1/2-13 x 12 ft stainless",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 1/2-13 x 6 ft stainless",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-28",
+    "expected": [
+     "HL-892352"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-107": {
+  "file": "rfqs/rfq-107.pdf",
+  "type": "scan",
+  "form": "scan office",
+  "split": "fresh",
+  "customer": "Copperbend Bottling",
+  "rfq_no": "COP-80536",
+  "sent": "2026-11-24",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Belt B110",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-219924"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "2-007-E70",
+    "description": "O-RING, AS568-007, EPDM 70",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-215869"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Shaft collar 1-1/2\" bore set screw stainless",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-510953"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "GF-M6X1-90",
+    "description": "Grease fitting M6X1 90 deg",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-136830"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "TB6203-ZZ-C3",
+    "description": "DEEP GROOVE BALL BEARING",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-940096"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Machined shaft per print 44-9851",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "BD.60.CL",
+    "description": "#60 connecting link",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-763976"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-108": {
+  "file": "rfqs/rfq-108.xlsx",
+  "type": "sheet",
+  "form": "xlsx",
+  "split": "fresh",
+  "customer": "Copperbend Bottling",
+  "rfq_no": "COP-38091",
+  "sent": "2026-11-20",
+  "lines": [
+   {
+    "part_number": "62002RS",
+    "description": "Ball bearing",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-292248",
+     "HL-792046",
+     "HL-989359"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "SC-14-BO",
+    "description": "Shaft collar 7/8\" bore set screw black oxide",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-988846"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6309-2Z/C3",
+    "description": "Ball bearing 6309 ZZ C3",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-157514",
+     "HL-539779",
+     "HL-558220"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-449499",
+    "description": "External retaining ring 5/8 shaft stainless",
+    "qty": 10,
+    "uom": "PK",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-449499"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "RR-E22-BO",
+    "description": "External retaining ring 1-3/8 shaft spring steel",
+    "qty": 2,
+    "uom": "PK",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-447369"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-687707",
+    "description": "Nitrile gloves 4 mil, size 2XL, box of 100",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-687707"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "RR-E32-SS",
+    "description": "External retaining ring 2 shaft stainless",
+    "qty": 125,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-288637"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "RR-E14-SS",
+    "description": "External retaining ring 7/8 shaft stainless",
+    "qty": 2,
+    "uom": "PK",
+    "need_date": "2026-12-05",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "6202",
+    "description": "Ball bearing 6202",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-800847",
+     "HL-821872"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "GF-M6X1-90",
+    "description": "Grease fitting M6X1 90 deg",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-136830"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "2-254-N70",
+    "description": "O-ring 254 buna-n 70",
+    "qty": 2,
+    "uom": "PK",
+    "need_date": "2026-12-05",
+    "expected": [
+     "HL-549871"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-109": {
+  "file": "rfqs/rfq-109.pdf",
+  "type": "scan",
+  "form": "scan fax",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-93960",
+  "sent": "2026-11-29",
+  "lines": [
+   {
+    "part_number": "2403-12-12-SS",
+    "description": "-12 X -12 ADAPTER JIC X NPT STAINLESS",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Hex cap screw M6-1.0 x 16 A2 stainless",
+    "qty": 200,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "HF-2603-10-SS",
+    "description": "Hydraulic JIC tee -10 stainless",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-797427"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Pillow block bearing 212 frame, 2-1/4\" bore, set screw, cast iron",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-700662",
+     "HL-799971"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6303-2RS1",
+    "description": "6303 rubber sealed bearing",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-152506",
+     "HL-693837",
+     "HL-714870"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "tp-206-20",
+    "description": "Pillow block bearing 206 frame, 1-1/4\" bore, set screw, cast iron",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-528991"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Seal kit for customer pump model PX-7138",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "2603-6",
+    "description": "-6 JIC tee",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-939981"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "NYLON INSERT LOCK NUT M8-1.25",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-413570"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Nylon insert lock nut M10-1.5",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-567688"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "LM29749",
+    "description": "Tapered roller bearing cone LM29749",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-115967",
+     "HL-800208"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6802-12-16-SS",
+    "description": "Hydraulic 45 elbow JIC x ORB -12 x -16 stainless",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "HF-2403-16-16",
+    "description": "-16 x -16 adapter JIC x NPT",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [
+     "HL-851338"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Threaded rod 1/4-20 x 3 ft stainless",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-25",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-110": {
+  "file": "rfqs/rfq-110.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Copperbend Bottling",
+  "rfq_no": "COP-81842",
+  "sent": "2026-11-05",
+  "lines": [
+   {
+    "part_number": "SC-26-BO",
+    "description": "Shaft collar 1-5/8\" bore set screw black oxide",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-220859"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "TB6900-ZZ",
+    "description": "Ball bearing 6900 2Z",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-331898"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "DS-2244-E70",
+    "description": "O-ring, AS568-244, EPDM",
+    "qty": 3,
+    "uom": "PK",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-308103"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6005",
+    "description": "Ball bearing 6005",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-797594",
+     "HL-924147",
+     "HL-968895"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "V-belt B82",
+    "qty": 12,
+    "uom": "EA",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-290411"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "O-ring 395 silicone",
+    "qty": 10,
+    "uom": "PK",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-658240"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Shaft collar 1-3/4\" bore set screw stainless",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-11-26",
+    "expected": [
+     "HL-314515"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-111": {
+  "file": "rfqs/rfq-111.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Pell River Electric",
+  "rfq_no": "PEL-32845",
+  "sent": "2026-12-02",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Fuse class RK5 35A 600V time delay",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-906226"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BLC1824A",
+    "description": "IEC contactor 18A 3 pole, 24VAC coil",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-872745"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Labor: rebuild gearbox (quote separately)",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "Shop rags, 25 lb box",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "Ring terminal 22-18 AWG, #6 stud, vinyl",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-917813"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Heat shrink butt splice 16-14 AWG",
+    "qty": 1,
+    "uom": "PK",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-176979"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Safety glasses clear lens anti-fog",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-171767"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Shop rags, 25 lb box",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "80 AMP CLASS RK5 FUSE, 600V, TIME DELAY",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Cable ties 11\" 120 lb UV black",
+    "qty": 5,
+    "uom": "PK",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-351824"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-221188",
+    "description": "5/64\" jobber drill cobalt",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-221188"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-112": {
+  "file": "rfqs/rfq-112.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Tallis Packaging",
+  "rfq_no": "TAL-96178",
+  "sent": "2026-11-03",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "#60 offset link",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "BD-50-CL",
+    "description": "#50 connecting link",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-775288"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "#50 OFFSET LINK",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-437401"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6907-2RS1 C3",
+    "description": "DEEP GROOVE BALL BEARING",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-829257"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "V-belt A88",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-659234"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Push in fitting, male branch tee, 1/2\" OD x 3/8 NPT",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-173902",
+     "HL-665590"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "B102",
+    "description": "Belt B102",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [
+     "HL-169298"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BLC-40-24D",
+    "description": "IEC CONTACTOR 40A 3 POLE, 24VDC COIL",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-11-23",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-113": {
+  "file": "rfqs/rfq-113.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Ostrand Mill Services",
+  "rfq_no": "OST-45485",
+  "sent": "2026-11-26",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "THREADED ROD 1/4-20 X 12 FT PLAIN FINISH",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "1/2-13 x 2.5 hex head cap screw 18-8 stainless",
+    "qty": 4,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-743710"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-567688",
+    "description": "Nylon insert lock nut M10-1.5",
+    "qty": 3,
+    "uom": "BX",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-567688"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Pillow block bearing 206 frame, 1-1/8\" bore, set screw, stainless",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-232409"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6210ZZ",
+    "description": "Ball bearing",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-852871"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "TR-0714-3-SS",
+    "description": "THREADED ROD 7/16-14 X 3 FT SS",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-19",
+    "expected": [
+     "HL-264989"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-114": {
+  "file": "rfqs/rfq-114.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Wrenfield Cabinetry",
+  "rfq_no": "WRE-70329",
+  "sent": "2026-11-08",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Split lock washer M8 zinc",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-468436"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Split lock washer M16 zinc",
+    "qty": 10,
+    "uom": "BX",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-979043"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6806ZZ/C3",
+    "description": "Deep groove ball bearing",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-917648",
+     "HL-939809"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "3/32\" jobber drill HSS black oxide",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [
+     "HL-630622"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Flap disc 4-1/2 80 grit aluminum oxide type 27",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-06",
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-115": {
+  "file": "rfqs/rfq-115.pdf",
+  "type": "scan",
+  "form": "scan fax",
+  "split": "fresh",
+  "customer": "Larchwick Plastics",
+  "rfq_no": "LAR-31278",
+  "sent": "2026-11-25",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "SOCKET HEAD CAP SCREW 3/8-16 X 1 1/2 BLACK OXIDE",
+    "qty": 1,
+    "uom": "BX",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-668878"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "CSHA-0420-0050",
+    "description": "SOCKET HEAD CAP SCREW 1/4-20 X 1/2 ALLOY",
+    "qty": 4,
+    "uom": "BX",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-512993"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BHSB.1210",
+    "description": "Heat shrink butt splice 12-10 AWG",
+    "qty": 10,
+    "uom": "PK",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-876632"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "#14 THHN white 500 ft roll",
+    "qty": 2,
+    "uom": "RL",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-934213"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "#6 THHN black 500 ft roll",
+    "qty": 2,
+    "uom": "RL",
+    "need_date": "2026-12-17",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "6202-2RS C3",
+    "description": "Deep groove ball bearing",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-114597",
+     "HL-240091",
+     "HL-676995"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw 1/2-13 x 2-1/2 black oxide",
+    "qty": 150,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-893027"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6310 2RS C3",
+    "description": "Ball bearing",
+    "qty": 4,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-144319",
+     "HL-348898",
+     "HL-445686"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BHSB1614",
+    "description": "Heat shrink butt splice 16-14 AWG",
+    "qty": 4,
+    "uom": "PK",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-176979"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "IEC contactor 18A 3 pole, 120VAC coil",
+    "qty": 5,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw 3/8-16 x 2 3/4 black oxide",
+    "qty": 75,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-429301"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6212-ZZ",
+    "description": "DEEP GROOVE BALL BEARING",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-360285",
+     "HL-655968",
+     "HL-950261"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "SOCKET HEAD CAP SCREW M16X70 ALLOY",
+    "qty": 3,
+    "uom": "BX",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-211375"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BCT-1450-BLK",
+    "description": "CABLE TIES 14\" 50 LB UV BLACK",
+    "qty": 300,
+    "uom": "EA",
+    "need_date": "2026-12-17",
+    "expected": [
+     "HL-934461"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-116": {
+  "file": "rfqs/rfq-116.xlsx",
+  "type": "sheet",
+  "form": "xlsx",
+  "split": "fresh",
+  "customer": "Copperbend Bottling",
+  "rfq_no": "COP-79211",
+  "sent": "2026-11-23",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "Nitrile gloves 6 mil, size M, box of 100",
+    "qty": 2,
+    "uom": "BX",
+    "need_date": "2026-11-30",
+    "expected": [
+     "HL-935051"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "HL-790327",
+    "description": "Nitrile gloves 6 mil, size 2XL, box of 100",
+    "qty": 100,
+    "uom": "EA",
+    "need_date": "2026-11-30",
+    "expected": [
+     "HL-790327"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Cut resistant gloves A2 size M",
+    "qty": 12,
+    "uom": "PR",
+    "need_date": "2026-11-30",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "TB6213",
+    "description": "6213 bearing",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-11-30",
+    "expected": [
+     "HL-301989"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Cut resistant gloves A4 size M",
+    "qty": 6,
+    "uom": "PR",
+    "need_date": "2026-11-30",
+    "expected": [
+     "HL-755295"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "SC14SS",
+    "description": "Shaft collar 7/8\" bore set screw stainless",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": "2026-11-30",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "6000-ZZC3",
+    "description": "Deep groove ball bearing",
+    "qty": 10,
+    "uom": "EA",
+    "need_date": "2026-11-30",
+    "expected": [
+     "HL-330383",
+     "HL-856041",
+     "HL-954515"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "GF.18NPT.90",
+    "description": "Grease fitting 1/8 NPT 90 deg",
+    "qty": 2,
+    "uom": "PK",
+    "need_date": "2026-11-30",
+    "expected": [
+     "HL-161223"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-117": {
+  "file": "rfqs/rfq-117.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Larchwick Plastics",
+  "rfq_no": "LAR-94297",
+  "sent": "2026-11-05",
+  "lines": [
+   {
+    "part_number": null,
+    "description": "THHN 10 AWG stranded white",
+    "qty": 100,
+    "uom": "FT",
+    "need_date": "2026-12-01",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "6303-2RS1",
+    "description": "Bearing",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-152506",
+     "HL-693837",
+     "HL-714870"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Socket head cap screw M12x25 alloy",
+    "qty": 2,
+    "uom": "BX",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-862787"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "6203-ZZ",
+    "description": "6203 2Z bearing",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-01",
+    "expected": [
+     "HL-421265",
+     "HL-578377"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-118": {
+  "file": "rfqs/rfq-118.eml",
+  "type": "email",
+  "form": "email",
+  "split": "fresh",
+  "customer": "Ferrous Point Fabrication",
+  "rfq_no": "FER-68605",
+  "sent": "2026-11-15",
+  "lines": [
+   {
+    "part_number": "KA-CW060-18-T27",
+    "description": "6 cutoff wheel 1/8 T27",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Safety glasses clear lens",
+    "qty": 25,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": "KA-FD045-40Z-T27",
+    "description": "Flap disc 4-1/2 40 grit zirconia type 27",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-583118"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "NMH-M5-0.8-ZP",
+    "description": "Hex nut M5-0.8 class 8 zinc",
+    "qty": 500,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [],
+    "note": "not stocked"
+   }
+  ]
+ },
+ "rfq-119": {
+  "file": "rfqs/rfq-119.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Copperbend Bottling",
+  "rfq_no": "COP-27751",
+  "sent": "2026-11-14",
+  "lines": [
+   {
+    "part_number": "gf-1428sae-45",
+    "description": "Grease fitting 1/4-28 SAE 45 deg",
+    "qty": 3,
+    "uom": "PK",
+    "need_date": null,
+    "expected": [
+     "HL-471691"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Shaft collar 3/4\" bore set screw black oxide",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-754979"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "-127 o-rings NBR 70",
+    "qty": 10,
+    "uom": "PK",
+    "need_date": null,
+    "expected": [
+     "HL-282018"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "GF-18NPT-STR",
+    "description": "Grease fitting 1/8 NPT straight",
+    "qty": 30,
+    "uom": "EA",
+    "need_date": null,
+    "expected": [
+     "HL-776552"
+    ],
+    "note": "stocked"
+   }
+  ]
+ },
+ "rfq-120": {
+  "file": "rfqs/rfq-120.pdf",
+  "type": "pdf",
+  "form": "pdf",
+  "split": "fresh",
+  "customer": "Pell River Electric",
+  "rfq_no": "PEL-68311",
+  "sent": "2026-11-28",
+  "lines": [
+   {
+    "part_number": "RG-SG-CLR",
+    "description": "Safety glasses clear lens",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "not stocked"
+   },
+   {
+    "part_number": null,
+    "description": "5/32\" jobber drill cobalt",
+    "qty": 6,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-194930"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BJ-3",
+    "description": "Fuse class J 3A 600V time delay",
+    "qty": 50,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-752745"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "KA-DJCO-30",
+    "description": "DRILL BIT 15/32 COBALT 135 SPLIT POINT",
+    "qty": 8,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-653103"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "THHN-12-GRN-500",
+    "description": "THHN 12 AWG STRANDED GREEN 500 FT ROLL",
+    "qty": 1,
+    "uom": "RL",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-350441"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BRT-1210-10",
+    "description": "Ring terminal 12-10 AWG, #10 stud, vinyl",
+    "qty": 500,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-555115"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Freight to our dock",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": "BCT-14120-BLK",
+    "description": "Cable ties 14\" 120 lb UV black",
+    "qty": 10,
+    "uom": "PK",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-643697"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": "BJ.40",
+    "description": "Fuse class J 40A 600V time delay",
+    "qty": 2,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-359782"
+    ],
+    "note": "stocked"
+   },
+   {
+    "part_number": null,
+    "description": "Custom gasket per drawing D-7317 rev B",
+    "qty": 1,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [],
+    "note": "off catalog"
+   },
+   {
+    "part_number": null,
+    "description": "DRILL BIT 5/16 COBALT 135 SPLIT POINT",
+    "qty": 20,
+    "uom": "EA",
+    "need_date": "2026-12-09",
+    "expected": [
+     "HL-444391"
+    ],
+    "note": "stocked"
+   }
+  ]
  }
 }

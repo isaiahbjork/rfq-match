@@ -22,8 +22,10 @@ def test_sample_set_rebuilds_byte_for_byte(tmp_path, labels) -> None:
 
 
 def test_labels_are_consistent(labels, catalog) -> None:
-    assert len(labels) == 80
-    assert {v["split"] for v in labels.values()} == {"tune", "test"}
+    assert len(labels) == 120
+    splits = [v["split"] for v in labels.values()]
+    assert (splits.count("tune"), splits.count("test"), splits.count("fresh")) == (40, 40, 40)
+    assert all(v["split"] == "fresh" for k, v in labels.items() if int(k.split("-")[1]) > 80)
     for v in labels.values():
         for ln in v["lines"]:
             assert all(s in catalog.by_sku for s in ln["expected"])
