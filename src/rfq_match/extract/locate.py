@@ -2,17 +2,22 @@
 
 This is the check that keeps a model honest: a part number, quantity or date the source does not
 contain is marked `found=False` and the line goes to a person, however confident the match looks.
-OCR noise is tolerated (a value the model corrected from '4/2"' to '1/2"' still lands on its words).
+
+Descriptions tolerate OCR noise (a value the model corrected from '4/2"' to '1/2"' still lands on its
+words). Part numbers do not: one that only nearly matches the page is located but keeps the printed
+text in `printed`, and the pipeline sends the line to review ("the model corrected the part number").
+Quantities must be a whole word equal to the value and, when the table has a quantity column, sit in it.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import date
 
 from rapidfuzz import fuzz
 
-from ..doc import Document
+from ..doc import Document, Word
 from .model import FieldValue, Ref, normalize_uom
 
 NUMBER_WORDS = {
@@ -45,7 +50,10 @@ def _flat(doc: Document, line_ids: list[int]) -> list[tuple[int, int, str]]:
     ]
 
 
-def locate_text(doc: Document, value: str | None, line_ids: list[int], min_score: float = 85) -> FieldValue:
+def locate_text(
+    doc: Document, value: str | None, line_ids: list[int], min_score: float = 85, exact: bool = False
+) -> FieldValue:
+    """`exact=True` (part numbers): a near match is still located, with the page's text kept in `printed`."""
     if not value:
         return FieldValue(value=None)
     target = _norm(value)
@@ -65,6 +73,11 @@ def locate_text(doc: Document, value: str | None, line_ids: list[int], min_score
         if al is None or al.score < min_score or al.dest_end <= al.dest_start:
             return FieldValue(value=value, found=False)
         span = range(owner[al.dest_start], owner[al.dest_end - 1] + 1)
+        if exact:
+            printed = " ".join(words[k][2] for k in span)
+            return FieldValue(
+                value=value, refs=[Ref(line=words[k][0], word=words[k][1]) for k in span], printed=printed
+            )
     return FieldValue(value=value, refs=[Ref(line=words[k][0], word=words[k][1]) for k in span])
 
 
@@ -76,13 +89,26 @@ def _as_int(text: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
-def locate_qty(doc: Document, value: int | None, line_ids: list[int]) -> FieldValue:
+def locate_qty(
+    doc: Document, value: int | None, line_ids: list[int], in_qty_column: Callable[[Word], bool] | None = None
+) -> FieldValue:
+    """A word on the cited lines equal to the value. With a table header, only words in its quantity
+    column count, so a line number or a size equal to the quantity does not ground it. Without one
+    (emails), a number next to a unit word is preferred over any other."""
     if value is None:
         return FieldValue(value=None)
-    for lid, i, text in _flat(doc, line_ids):
-        if _as_int(text) == value or (text.lower() == "a" and value == 12):
-            return FieldValue(value=value, refs=[Ref(line=lid, word=i)])
-    return FieldValue(value=value, found=False)
+    flat = _flat(doc, line_ids)
+    hits = [k for k, (lid, i, text) in enumerate(flat) if _as_int(text) == value]
+    if in_qty_column is not None:
+        hits = [k for k in hits if in_qty_column(doc.lines[flat[k][0]].words[flat[k][1]])]
+    if not hits:
+        return FieldValue(value=value, found=False)
+
+    def next_to_unit(k: int) -> bool:
+        return any(0 <= j < len(flat) and normalize_uom(flat[j][2]) for j in (k - 1, k + 1))
+
+    k = next((k for k in hits if next_to_unit(k)), hits[0])
+    return FieldValue(value=value, refs=[Ref(line=flat[k][0], word=flat[k][1])])
 
 
 def locate_uom(doc: Document, value: str | None, line_ids: list[int]) -> FieldValue:

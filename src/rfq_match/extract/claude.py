@@ -13,6 +13,7 @@ from ..doc import Document
 from ..llm import LLM
 from .locate import locate_date, locate_qty, locate_text, locate_uom
 from .model import UOMS, ExtractedLine, Extraction
+from .rules import qty_column
 
 EXTRACT_SYSTEM = """You read requests for quotation (RFQs) sent to Harbor Line Supply, an industrial MRO distributor, and list the items the customer wants quoted.
 
@@ -74,7 +75,13 @@ class ClaudeExtractor:
 
     def user_message(self, doc: Document) -> str:
         sent = f"Sent: {doc.sent}." if doc.sent else "Sent date: see the document."
-        return f"Document type: {doc.kind}. {sent}\n\n{doc.render_for_model()}"
+        cover = (
+            f"This document was attached to an email. The email, for context only (list the attachment's items):\n"
+            f"{doc.context}\n\n"
+            if doc.context
+            else ""
+        )
+        return f"{cover}Document type: {doc.kind}. {sent}\n\n{doc.render_for_model()}"
 
     def extract(self, doc: Document) -> Extraction:
         data = self.llm.json(
@@ -86,15 +93,16 @@ class ClaudeExtractor:
             effort="medium",
         )
         lines = []
+        in_qty = qty_column(doc)
         for n, item in enumerate(data.get("lines", []), start=1):
             ids = [i for i in item.get("source_lines", []) if isinstance(i, int) and 0 <= i < len(doc.lines)]
             lines.append(
                 ExtractedLine(
                     n=n,
                     source_lines=ids,
-                    part_number=locate_text(doc, item.get("part_number"), ids),
+                    part_number=locate_text(doc, item.get("part_number"), ids, exact=True),
                     description=locate_text(doc, item.get("description"), ids),
-                    qty=locate_qty(doc, item.get("qty"), ids),
+                    qty=locate_qty(doc, item.get("qty"), ids, in_qty),
                     uom=locate_uom(doc, item.get("uom"), ids),
                     need_date=locate_date(doc, _iso(item.get("need_date")), ids),
                 )

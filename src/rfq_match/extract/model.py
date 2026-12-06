@@ -32,6 +32,7 @@ class FieldValue(BaseModel):
     value: str | int | None = None
     refs: list[Ref] = Field(default_factory=list)  # the words this value was read from
     found: bool = True  # False: the extractor gave a value that is not in its cited source
+    printed: str | None = None  # set when the source only nearly matches: the text actually on the page
 
 
 class ExtractedLine(BaseModel):

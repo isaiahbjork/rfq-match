@@ -9,13 +9,14 @@ Emails: a handful of "quantity first" and "quantity last" line patterns. It cann
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 
 from dateutil import parser as dateparser
 from rapidfuzz import fuzz
 
-from ..doc import Document, TextLine
+from ..doc import Document, TextLine, Word
 from .locate import locate_date, locate_qty, locate_text, locate_uom
 from .model import UOM_OF, ExtractedLine, Extraction, normalize_uom
 
@@ -148,16 +149,36 @@ def find_header(doc: Document) -> tuple[int, list[Column]] | None:
     return None
 
 
+def column_of(w: Word, cols: list[Column], grid: bool) -> Column | None:
+    """The column a word sits in: the same cell index on a sheet, else the last column starting left of it."""
+    if grid:
+        return next((c for c in cols if int(c.start) == int(w.x0)), None)
+    col = None
+    for c in sorted(cols, key=lambda c: c.start):
+        if w.x0 >= c.start - 6:
+            col = c
+    return col
+
+
+def qty_column(doc: Document) -> Callable[[Word], bool] | None:
+    """For grounding: a test for "this word is in the quantity column", when the document has a table header."""
+    found = find_header(doc)
+    if not found:
+        return None
+    _, cols = found
+    grid = doc.kind in ("xlsx", "csv")
+
+    def test(w: Word) -> bool:
+        c = column_of(w, cols, grid)
+        return c is not None and c.field == "qty"
+
+    return test
+
+
 def _assign(ln: TextLine, cols: list[Column], grid: bool) -> dict[str, list[int]]:
     out: dict[str, list[int]] = {}
     for i, w in enumerate(ln.words):
-        if grid:
-            col = next((c for c in cols if int(c.start) == int(w.x0)), None)
-        else:
-            col = None
-            for c in cols:
-                if w.x0 >= c.start - 6:
-                    col = c
+        col = column_of(w, cols, grid)
         if col:
             out.setdefault(col.field, []).append(i)
     return out
@@ -196,6 +217,7 @@ def extract_table(doc: Document, sent: date | None, doc_date: date | None) -> li
         best = min(groups, key=lambda g: (g[0][0].page != ln.page, abs((g[0][0].box[1] + g[0][0].box[3]) / 2 - cy)))
         best.append((ln, cells))
     pn_first = any(c.field == "description" and "part" in c.label for c in cols)
+    in_qty = qty_column(doc)
     out = []
     for n, g in enumerate(groups, start=1):
         g.sort(key=lambda t: (t[0].page, t[0].box[1]))
@@ -216,9 +238,9 @@ def extract_table(doc: Document, sent: date | None, doc_date: date | None) -> li
             ExtractedLine(
                 n=n,
                 source_lines=ids,
-                part_number=locate_text(doc, pn, ids),
+                part_number=locate_text(doc, pn, ids, exact=True),
                 description=locate_text(doc, desc, ids),
-                qty=locate_qty(doc, qty, ids),
+                qty=locate_qty(doc, qty, ids, in_qty),
                 uom=locate_uom(doc, uom or ("EA" if qty else None), ids),
                 need_date=locate_date(doc, need.isoformat() if need else None, ids),
             )
@@ -259,7 +281,7 @@ def extract_email(doc: Document, sent: date | None, doc_date: date | None) -> li
                 ExtractedLine(
                     n=len(out) + 1,
                     source_lines=ids,
-                    part_number=locate_text(doc, pn, ids),
+                    part_number=locate_text(doc, pn, ids, exact=True),
                     description=locate_text(doc, desc, ids),
                     qty=locate_qty(doc, qty, ids),
                     uom=locate_uom(doc, uom, ids),
