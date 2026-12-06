@@ -1,12 +1,16 @@
-"""Builds the sample set: Harbor Line Supply's 5,000-item catalog and 80 labeled RFQs from 11 customers.
+"""Builds the sample set: Harbor Line Supply's 5,000-item catalog and 120 labeled RFQs from 11 customers.
 
     uv run python -m rfq_match.sample.generate data/sample
 
 Each RFQ is rendered in the form its customer sends (PDF form, scanned PDF, spreadsheet, ERP CSV export
-or email), and labels.json records what a careful person would type in from it: every line's part
-number as written, description, quantity, unit and need-by date, plus the Harbor Line SKUs that are a
-correct match (none, when we don't stock it). Thresholds are tuned on the 40 "tune" RFQs and every
-number in the README is measured on the other 40.
+or email), and labels.json records the generator's ground truth for it: every line's part number as
+written, description, quantity, unit and need-by date, plus the Harbor Line SKUs that are a correct
+match (none, when we don't stock it). The labels are generated, not typed in by a person.
+
+Two batches. The first 80 (seed SEED) were the development set: the confidence model is fit on its 40
+"tune" RFQs, and its 40 "test" RFQs were held out from that fit but seen while writing checks. The
+second 40 (seed FRESH_SEED, split "fresh") were generated after the code, prompts and calibration were
+frozen and were run once; they are the headline numbers.
 """
 
 from __future__ import annotations
@@ -35,6 +39,9 @@ from .render import (
 )
 
 SEED = 20261206
+FRESH_SEED = 20261207
+PLAN = ["pdf"] * 20 + ["scan:office"] * 14 + ["scan:fax"] * 6 + ["xlsx"] * 12 + ["csv"] * 8 + ["email"] * 20
+FRESH_PLAN = ["pdf"] * 10 + ["scan:office"] * 7 + ["scan:fax"] * 3 + ["xlsx"] * 6 + ["csv"] * 4 + ["email"] * 10
 MULTI_MAKER = {"bearing", "push-to-connect fitting", "tubing", "mounted bearing", "tapered bearing"}
 
 CUSTOMERS = [
@@ -341,16 +348,27 @@ def build(out: Path) -> None:
                 ]
             )
 
-    plan = ["pdf"] * 20 + ["scan:office"] * 14 + ["scan:fax"] * 6 + ["xlsx"] * 12 + ["csv"] * 8 + ["email"] * 20
-    b.rng.shuffle(plan)
     labels: dict[str, dict[str, Any]] = {}
+    write_batch(b, PLAN, 1, None, docs_dir, labels)
+    write_batch(Builder(FRESH_SEED), FRESH_PLAN, len(PLAN) + 1, "fresh", docs_dir, labels)
+    (out / "labels.json").write_text(json.dumps(labels, indent=1) + "\n", encoding="utf-8")
+    n_lines = sum(len(v["lines"]) for v in labels.values())
+    print(f"catalog: {len(b.stocked)} items; {len(labels)} RFQs, {n_lines} lines -> {out}")
+
+
+def write_batch(
+    b: Builder, plan: list[str], first: int, split: str | None, docs_dir: Path, labels: dict[str, dict[str, Any]]
+) -> None:
+    """Render one batch of RFQs. With no `split`, documents alternate tune/test within each type."""
+    plan = list(plan)
+    b.rng.shuffle(plan)
     seen_kind: dict[str, int] = {}
-    for n, spec in enumerate(plan, start=1):
+    for n, spec in enumerate(plan, start=first):
         kind, _, quality = spec.partition(":")
         r = b.rfq(n, kind, quality)
         group = "sheet" if kind in ("xlsx", "csv") else kind
         seen_kind[group] = seen_kind.get(group, 0) + 1
-        split = "tune" if seen_kind[group] % 2 == 1 else "test"
+        doc_split = split or ("tune" if seen_kind[group] % 2 == 1 else "test")
         ext = {"pdf": "pdf", "scan": "pdf", "xlsx": "xlsx", "csv": "csv", "email": "eml"}[kind]
         path = docs_dir / f"{r.id}.{ext}"
         if kind == "pdf":
@@ -372,7 +390,7 @@ def build(out: Path) -> None:
             "file": f"rfqs/{path.name}",
             "type": group,
             "form": spec.replace(":", " "),
-            "split": split,
+            "split": doc_split,
             "customer": r.customer.name,
             "rfq_no": r.rfq_no,
             "sent": r.sent.isoformat(),
@@ -389,9 +407,6 @@ def build(out: Path) -> None:
                 for ln in r.lines
             ],
         }
-    (out / "labels.json").write_text(json.dumps(labels, indent=1) + "\n", encoding="utf-8")
-    n_lines = sum(len(v["lines"]) for v in labels.values())
-    print(f"catalog: {len(b.stocked)} items; {len(labels)} RFQs, {n_lines} lines -> {out}")
 
 
 if __name__ == "__main__":
