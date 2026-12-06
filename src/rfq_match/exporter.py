@@ -162,4 +162,5 @@ def to_erp(run: Run, cat: Catalog, reviews: dict[tuple[str, int], dict[str, Any]
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "run": run.name,
         "quotes": quotes,
+        "failed_documents": [f.model_dump() for f in run.failures],
     }

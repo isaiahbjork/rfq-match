@@ -78,12 +78,19 @@ class DocResult(BaseModel):
     warnings: list[str] = Field(default_factory=list)  # document-level: rows that look like items but no line cites
 
 
+class Failure(BaseModel):
+    doc_id: str
+    file: str
+    error: str
+
+
 class Run(BaseModel):
     name: str
     extractor: str
     picker: str
     created: str
     docs: list[DocResult]
+    failures: list[Failure] = Field(default_factory=list)  # files that could not be read; the rest of the batch ran
     usage: dict[str, dict[str, float]] = Field(default_factory=dict)
     calibration: dict[str, object] | None = None
 
@@ -367,23 +374,27 @@ def run(
     """Documents are independent; with a model in the loop, `workers` > 1 runs them in parallel threads.
     An email's readable attachments are processed as documents of their own, right after it."""
 
-    def one(item: tuple[str, Path]) -> list[DocResult]:
-        return [
-            process(doc, cat, extractor, picker, cal, ocr_cache)
-            for doc in ingest_all(item[1], item[0], ocr_cache, attach_dir)
-        ]
+    def one(item: tuple[str, Path]) -> tuple[list[DocResult], list[Failure]]:
+        try:
+            docs = ingest_all(item[1], item[0], ocr_cache, attach_dir)
+        except Exception as e:  # a corrupt or unreadable file is recorded and the batch goes on
+            return [], [Failure(doc_id=item[0], file=item[1].name, error=f"{type(e).__name__}: {e}")]
+        return [process(doc, cat, extractor, picker, cal, ocr_cache) for doc in docs], []
 
     if workers > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            docs = [d for ds in pool.map(one, files) for d in ds]
+            results = list(pool.map(one, files))
     else:
-        docs = [d for f in files for d in one(f)]
+        results = [one(f) for f in files]
+    docs = [d for ds, _ in results for d in ds]
+    failures = [f for _, fs in results for f in fs]
     return Run(
         name=name,
         extractor=extractor.name,
         picker=picker.name,
         created=datetime.now(UTC).isoformat(timespec="seconds"),
         docs=docs,
+        failures=failures,
         calibration=cal.__dict__ if cal else None,
     )
 

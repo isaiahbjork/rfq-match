@@ -117,6 +117,8 @@ def run(
     lines = sum(len(d.lines) for d in r.docs)
     auto = sum(ln.decision == "auto" for d in r.docs for ln in d.lines)
     typer.echo(f"{name}: {len(r.docs)} documents, {lines} lines, {auto} auto-accepted, {lines - auto} to review")
+    for f in r.failures:
+        typer.echo(f"  could not read {f.file}: {f.error}", err=True)
     for model, u in llm.usage.items():
         typer.echo(
             f"  {model}: {u.calls} calls, {u.input_tokens:,} in / {u.output_tokens:,} out tokens, ${u.cost_usd:.4f}"
