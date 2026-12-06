@@ -62,15 +62,25 @@ def create_app(s: Settings, run_name: str) -> FastAPI:
     def list_reviews() -> list[dict[str, Any]]:
         return list(reviews.for_run(run_name).values())
 
+    @app.get("/api/log")
+    def decision_log() -> list[dict[str, Any]]:
+        return reviews.log(run_name)
+
     @app.post("/api/reviews")
     def decide(d: Decision) -> dict[str, Any]:
         result = next((d2 for d2 in run.docs if d2.doc.id == d.doc_id), None)
-        if result is None or not any(ln.n == d.line for ln in result.lines):
-            raise HTTPException(404, f"no line {d.line} in {d.doc_id}")
+        if result is None:
+            raise HTTPException(404, f"no document {d.doc_id} in this run")
+        added = {r["line"] for r in reviews.added(run_name, d.doc_id)}
+        line = d.line
+        if d.action == "add":  # a line the run missed: the next free number in its document
+            line = max({ln.n for ln in result.lines} | added, default=0) + 1
+        elif not any(ln.n == line for ln in result.lines) and line not in added:
+            raise HTTPException(404, f"no line {line} in {d.doc_id}")
         if d.sku and d.sku not in cat.by_sku:
             raise HTTPException(422, f"{d.sku} is not in the catalog")
         try:
-            return reviews.save(run_name, d.doc_id, d.line, d.action, d.sku, d.edits, d.reviewer)
+            return reviews.save(run_name, d.doc_id, line, d.action, d.sku, d.edits, d.reviewer)
         except ReviewError as e:
             raise HTTPException(422, str(e)) from e
 
