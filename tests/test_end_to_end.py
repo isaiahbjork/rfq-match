@@ -1,4 +1,4 @@
-"""All 80 sample RFQs through both configurations. The Claude run replays its recording, so it needs no key:
+"""All 120 sample RFQs through both configurations. The Claude run replays its recording, so it needs no key:
 any change to what the models see stops the replay, and any change to the checks shows up in these numbers."""
 
 from __future__ import annotations
@@ -65,7 +65,17 @@ def test_recorded_claude_run_replays_and_scores(claude_run: Run, labels: dict) -
     # rfq-042's 400-for-100 OCR misread went straight through until the second read; now nothing wrong does
     assert critical == []
     cost = sum(u["cost_usd"] for u in claude_run.usage.values())
-    assert 1.0 < cost < 1.5  # what the recording cost, from the tapes
+    assert 1.6 < cost < 1.8  # what the recording cost, from the tapes
+
+
+def test_fresh_batch(claude_run: Run, rules_run: Run, labels: dict) -> None:
+    """The 40 RFQs generated after the code froze, run once: the README's headline numbers."""
+    rep = evaluate(claude_run, labels, "fresh")
+    t = _total(rep)
+    assert (t["lines"], t["auto"], t["auto_correct"]) == (323, 210, 210)
+    assert t["top1"] >= 0.98 and not [c for c in rep["cases"] if c["critical"]]
+    r = _total(evaluate(rules_run, labels, "fresh"))
+    assert (r["auto"], r["auto_correct"]) == (135, 134)  # the rules picker matched one unstocked nut
 
 
 def test_every_auto_accepted_line_is_grounded(claude_run: Run) -> None:

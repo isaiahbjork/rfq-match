@@ -383,7 +383,7 @@ const splits = () => ["fresh", "test"].filter((k) => B().report[k]);
 const curSplit = () => (splits().includes(S.split) ? S.split : splits()[0]);
 const ci = (r) => (r.auto_ci ? ` (95% interval ${pct(r.auto_ci[0])}–${pct(r.auto_ci[1])})` : "");
 const LEDE = {
-  fresh: "Forty RFQs generated from a new seed after the code, the prompts and the calibration were frozen, then run once. Nothing was changed after seeing them. They come from the same generator as the first 80, so they test this code on unseen documents, not on new customers' wording.",
+  fresh: "Forty RFQs generated from a new seed after the code, the prompts and the calibration were frozen, then run once. Nothing that reads, matches or decides was changed after seeing them. They come from the same generator as the first 80, so they test this code on unseen documents, not on new customers' wording.",
   test: "The first batch's test split. The confidence model never saw it, but some checks and two prompt rules were written while reading misses on all 80 documents, test split included, so these numbers lean optimistic. The fresh batch is the honest test.",
 };
 

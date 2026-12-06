@@ -20,11 +20,13 @@ jobs:
       - run: uv run ruff check src tests
       - run: uv run mypy src
       - run: uv run pytest
-      - name: Rules baseline (no model) holds its gates on the 40 held-out RFQs
+      - name: Rules baseline (no model) holds its gates on the fresh batch and the test split
         run: |
           uv run rfq-match run
-          uv run rfq-match eval --run rules --min-top1 0.70 --min-auto-precision 0.99
+          uv run rfq-match eval --run rules --split fresh --min-top1 0.70 --min-auto-precision 0.99
+          uv run rfq-match eval --run rules --split test --min-top1 0.70 --min-auto-precision 0.99
       - name: The recorded Claude run replays exactly and holds its gates
         run: |
           uv run rfq-match run --extractor claude --picker claude --name claude
-          uv run rfq-match eval --run claude --min-top1 0.99 --min-auto-precision 0.99
+          uv run rfq-match eval --run claude --split fresh --min-top1 0.98 --min-auto-precision 0.99
+          uv run rfq-match eval --run claude --split test --min-top1 0.99 --min-auto-precision 0.99

@@ -127,7 +127,8 @@ def run(
 
 @app.command()
 def record() -> None:
-    """Record the Claude run: every sample RFQ through the extract and pick models, tapes written to recordings/."""
+    """Record the Claude run: every sample RFQ through the extract and pick models, tapes written to recordings/.
+    Tapes whose request is unchanged are kept, so only new or changed documents are paid for."""
     run(extractor="claude", picker="claude", mode="record", docs=None, name="claude")
 
 
@@ -173,7 +174,7 @@ def eval_(
     run_name: Annotated[str, typer.Option("--run")] = "rules",
     split: Annotated[
         str, typer.Option(help="fresh (the batch made after the code froze), test, tune, or all")
-    ] = "test",
+    ] = "fresh",
     out: Annotated[Path | None, typer.Option(help="write the full report (with every miss) as JSON")] = None,
     min_top1: Annotated[float, typer.Option(help="fail below this top-1 match accuracy")] = 0.0,
     min_auto_precision: Annotated[float, typer.Option(help="fail below this precision on auto-accepted lines")] = 0.0,
@@ -273,7 +274,7 @@ def site(
 
 @app.command()
 def generate(out: Annotated[Path, typer.Option()] = Path("data/sample")) -> None:
-    """Rebuild the sample catalog and the 80 labeled RFQs (byte for byte, except scans on another platform)."""
+    """Rebuild the sample catalog and the 120 labeled RFQs (byte for byte, except scans on another platform)."""
     from .sample.generate import build
 
     build(out)
