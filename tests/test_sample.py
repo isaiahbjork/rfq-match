@@ -11,18 +11,14 @@ def _digest(p) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def test_sample_set_rebuilds_byte_for_byte(tmp_path) -> None:
+def test_sample_set_rebuilds_byte_for_byte(tmp_path, labels) -> None:
+    """Everything but the scans: rasterizing and JPEG encoding differ between platforms, so a scan rebuilds
+    byte for byte only on the machine type that made it (the committed files and their OCR cache are the data)."""
     build(tmp_path)
-    for name in (
-        "catalog.csv",
-        "labels.json",
-        "rfqs/rfq-001.pdf",
-        "rfqs/rfq-002.xlsx",
-        "rfqs/rfq-003.eml",
-        "rfqs/rfq-005.pdf",
-        "rfqs/rfq-008.csv",
-    ):
-        assert _digest(tmp_path / name) == _digest(SAMPLE / name), name
+    scans = {v["file"] for v in labels.values() if v["type"] == "scan"}
+    for name in ["catalog.csv", "labels.json", *sorted(v["file"] for v in labels.values())]:
+        if name not in scans:
+            assert _digest(tmp_path / name) == _digest(SAMPLE / name), name
 
 
 def test_labels_are_consistent(labels, catalog) -> None:

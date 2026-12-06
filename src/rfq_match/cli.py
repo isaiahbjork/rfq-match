@@ -244,7 +244,7 @@ def site(
 
 @app.command()
 def generate(out: Annotated[Path, typer.Option()] = Path("data/sample")) -> None:
-    """Rebuild the sample catalog and the 80 labeled RFQs (byte for byte the committed ones)."""
+    """Rebuild the sample catalog and the 80 labeled RFQs (byte for byte, except scans on another platform)."""
     from .sample.generate import build
 
     build(out)
