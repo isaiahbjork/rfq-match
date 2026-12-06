@@ -173,4 +173,4 @@ calibration/            the fitted confidence models
 tests/                  unit tests, a regression test per fixed miss, both runs end to end on all three splits
 ```
 
-MIT license. Built by [Isaiah Bjorklund](https://isaiahbjork.com).
+The code is MIT licensed. The Bjork Grotesk font files in `src/rfq_match/review/fonts/` are under their own license: [LICENSE-BJORK-GROTESK.md](src/rfq_match/review/fonts/LICENSE-BJORK-GROTESK.md). Built by [Isaiah Bjorklund](https://isaiahbjork.com).
