@@ -62,8 +62,8 @@ def test_recorded_claude_run_replays_and_scores(claude_run: Run, labels: dict) -
     assert t["top1"] >= 0.99 and t["field_accuracy"] >= 0.98
     assert t["auto_precision"] >= 0.99 and t["auto_share"] >= 0.6
     critical = [c for c in rep["cases"] if c["critical"]]
-    # the one wrong line that went straight through: a fax quantity OCR read as 400 for 100, with high confidence
-    assert [(c["doc_id"], c["problems"]) for c in critical] == [("rfq-042", ["wrong qty"])]
+    # rfq-042's 400-for-100 OCR misread went straight through until the second read; now nothing wrong does
+    assert critical == []
     cost = sum(u["cost_usd"] for u in claude_run.usage.values())
     assert 1.0 < cost < 1.5  # what the recording cost, from the tapes
 

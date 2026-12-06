@@ -10,11 +10,14 @@ from pathlib import Path
 
 from rfq_match.doc import Document, Page, TextLine, Word
 from rfq_match.extract.locate import _as_int, locate_date
+from rfq_match.extract.model import ExtractedLine, FieldValue, Ref
 from rfq_match.extract.rules import _header_cells, _header_field, extract
+from rfq_match.ingest import ingest
+from rfq_match.ingest.reread import Rereader
 from rfq_match.match.normalize import canon_tokens
 from rfq_match.match.pick import PICK_SCHEMA
 from rfq_match.match.retrieve import candidates
-from rfq_match.pipeline import Order, pack_overshoot, part_number_conflict
+from rfq_match.pipeline import Order, pack_overshoot, part_number_conflict, qty_is_pack_size, second_read
 
 HERE = Path(__file__).parent
 
@@ -133,8 +136,41 @@ def test_near_miss_part_number(catalog) -> None:
 
 
 def test_pack_overshoot() -> None:
-    assert pack_overshoot(Order(qty=1, uom="RL", note="200 FT = 1 RL of 500, rounded up"), 200)
-    assert not pack_overshoot(Order(qty=3, uom="BX", note="250 EA = 3 BX of 100, rounded up"), 250)
+    assert pack_overshoot(Order(qty=1, uom="RL", pack_qty=500, asked=200, note="200 FT = 1 RL of 500, rounded up"))
+    assert not pack_overshoot(Order(qty=3, uom="BX", pack_qty=100, asked=250, note="250 EA = 3 BX of 100"))
+
+
+def test_ocr_quantity_misread() -> None:
+    """rfq-042: the page read 400 at OCR confidence 89; both re-reads of the cropped cell say 100 (from the cache)."""
+    labels = json.loads((HERE.parent / "data/sample/labels.json").read_text())
+    doc = ingest(HERE.parent / "data/sample" / labels["rfq-042"]["file"], "rfq-042", HERE.parent / "data/sample/ocr")
+    row = next(ln for ln in doc.lines if len(ln.words) > 1 and ln.words[1].text == "400")
+    line = ExtractedLine(
+        n=7,
+        source_lines=[row.id],
+        part_number=FieldValue(),
+        description=FieldValue(),
+        qty=FieldValue(value=400, refs=[Ref(line=row.id, word=1)]),
+        uom=FieldValue(value="EA"),
+        need_date=FieldValue(),
+    )
+    rr = Rereader(Path(doc.path), {p.number: p.rotation for p in doc.pages}, HERE.parent / "data/sample/ocr")
+    assert second_read(rr, doc, line) == ["a second OCR read of the quantity says 100, not 400"]
+
+
+def test_pack_size_quantity() -> None:
+    """rfq-056: '100 x Nitrile gloves ... box of 100' read as 100 BX, a hundred times the order."""
+    doc = _email(["From: x", "Subject: y", "Date: z", "100 x Nitrile exam gloves, large, box of 100"])
+    line = ExtractedLine(
+        n=1,
+        source_lines=[3],
+        part_number=FieldValue(),
+        description=FieldValue(value="Nitrile exam gloves, large, box of 100"),
+        qty=FieldValue(value=100),
+        uom=FieldValue(value="BX"),
+        need_date=FieldValue(),
+    )
+    assert qty_is_pack_size(doc, line)
 
 
 def test_missing_material(catalog) -> None:

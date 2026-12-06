@@ -98,3 +98,21 @@ def test_pending_lines_stay_out_of_the_erp_file(settings) -> None:
         assert listed == {ln.n for d in r.docs if d.doc.id == q["rfq"] for ln in d.lines}
     first = r.docs[0].lines[0]
     assert final(first, None)["state"] == "pending review"  # no calibration in this run: nothing is auto
+
+
+def test_a_reviewer_adds_a_line_the_run_missed(settings) -> None:
+    client = TestClient(create_app(settings, "rules"))
+    fields = {"description": "Deep groove ball bearing 6206-2Z", "qty": 6, "uom": "EA", "part_number": "6206-2Z"}
+    added = client.post(
+        "/api/reviews",
+        json={"doc_id": "rfq-004", "line": 0, "action": "add", "sku": None, "edits": fields, "reviewer": "Dana"},
+    )
+    assert added.status_code == 200
+    n = added.json()["line"]
+    bundle = client.get("/data/run-rules.json").json()
+    assert n == max(it["n"] for it in bundle["docs"][1]["items"]) + 1  # the next number in its document
+    erp = client.get("/api/export.json").json()
+    q = next(q for q in erp["quotes"] if q["rfq"] == "rfq-004")
+    assert any(x["line"] == n and "added by Dana" in x["reason"] for x in q["unmatched"])  # no SKU yet: to source
+    assert "possibly_missed" in q
+    assert [x["action"] for x in client.get("/api/log").json()] == ["add"]

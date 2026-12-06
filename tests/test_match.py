@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from rfq_match.match.confidence import Calibration, fit, pick_threshold
@@ -83,6 +85,8 @@ def test_fit_and_score_round_trip(tmp_path) -> None:
             "agrees": 1.0,
             "grounded": 1.0,
             "has_pn": 1.0,
+            "ocr_floor": 1.0,
+            "pn_corrected": 0.0,
         }
         for i in range(40)
     ]
@@ -91,6 +95,11 @@ def test_fit_and_score_round_trip(tmp_path) -> None:
     assert cal.score(xs[39]) > cal.score(xs[0])
     cal.save(tmp_path / "c.json")
     assert Calibration.load(tmp_path / "c.json").score(xs[5]) == pytest.approx(cal.score(xs[5]))
+    stale = json.loads((tmp_path / "c.json").read_text())
+    stale["features"] = stale["features"][:-2]
+    (tmp_path / "c.json").write_text(json.dumps(stale))
+    with pytest.raises(ValueError, match="run `rfq-match tune`"):
+        Calibration.load(tmp_path / "c.json")  # weights fit on other signals are refused, not misapplied
 
 
 def test_orders_convert_to_the_selling_unit(catalog) -> None:
