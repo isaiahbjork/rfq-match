@@ -1,0 +1,51 @@
+[project]
+name = "rfq-match"
+version = "0.1.0"
+description = "Documents in, matched line items out: RFQ extraction and catalog matching with accuracy you can measure."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Isaiah Bjorklund" }]
+dependencies = [
+  "anthropic>=0.75",
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "fpdf2>=2.8",
+  "openpyxl>=3.1",
+  "pdfplumber>=0.11",
+  "pillow>=11.0",
+  "pydantic>=2.9",
+  "python-dateutil>=2.9",
+  "rapidfuzz>=3.10",
+  "typer>=0.15",
+]
+
+[project.scripts]
+rfq-match = "rfq_match.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8", "mypy>=1.13", "httpx>=0.28", "types-python-dateutil"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rfq_match"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+ignore_missing_imports = true
