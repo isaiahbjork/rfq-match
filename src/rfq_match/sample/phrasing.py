@@ -50,8 +50,8 @@ def describe(it: Item, rng: random.Random) -> str:
             f"{a['number']} {seal} bearing{c3}".replace("  ", " "),
         ])
     if c == "mounted bearing":
-        return _pick(rng, [f"Pillow block bearing {_q(a['bore'])} bore, set screw, {a['housing'].lower()}",
-                           f"{a['bore']} pillow block {'stainless' if a['housing'] == 'STAINLESS' else 'cast iron'} housing"])
+        return _pick(rng, [f"Pillow block bearing {a['frame']} frame, {_q(a['bore'])} bore, set screw, {a['housing'].lower()}",
+                           f"{a['bore']} pillow block, {a['frame']} series, {'stainless' if a['housing'] == 'STAINLESS' else 'cast iron'} housing"])
     if c == "tapered bearing":
         return f"Tapered roller bearing {a['kind']} {a['part']}"
     if c == "ball valve":
@@ -80,7 +80,7 @@ def describe(it: Item, rng: random.Random) -> str:
                  "N3": "nipple x 3 in", "PLG": "hex head plug", "CAP": "cap", "UN": "union"}[a["shape"]]
         return _pick(rng, [f"{_q(a['size'])} NPT {mat} {shape}", f"{mat.title()} {shape} {a['size']} NPT"])
     if c == "push-to-connect fitting":
-        shape = {"MC": "male connector", "ME": "male elbow", "MBT": "male branch tee", "U": "union", "UE": "union elbow",
+        shape = {"MC": "male connector", "ME": "male elbow", "MBT": "male branch tee", "U": "straight union", "UE": "union elbow",
                  "UT": "union tee"}[a["shape"]]
         tube = a["tube"].lower() if "MM" in a["tube"] else _q(a["tube"])
         thread = f" x {a['thread']} NPT" if a["thread"] else ""
@@ -131,14 +131,14 @@ def describe(it: Item, rng: random.Random) -> str:
     if c == "anchor":
         return f"Wedge anchor {a['dia']} x {a['length']} {_pick(rng, INCH_FINISH[a['finish']])}"
     if c == "hose clamp":
-        return f"Hose clamp #{a['size']} {'all stainless' if a['material'] == 'SS' else 'worm gear'}"
+        return f"Hose clamp #{a['size']} {'all stainless' if a['material'] == 'SS' else 'worm gear, zinc plated screw'}"
     if c == "grease fitting":
         ang = {"STR": "straight", "45": "45 deg", "90": "90 deg"}[a["angle"]]
         return f"Grease fitting {a['thread']} {ang}"
     if c == "shaft collar":
         return f"Shaft collar {_q(a['bore'])} bore set screw {'stainless' if a['finish'] == 'SS' else 'black oxide'}"
     if c == "retaining ring":
-        return f"External retaining ring {a['shaft']} shaft{' stainless' if a['finish'] == 'SS' else ''}"
+        return f"External retaining ring {a['shaft']} shaft{' stainless' if a['finish'] == 'SS' else ' spring steel'}"
     return it.description.lower()
 
 
@@ -256,7 +256,8 @@ def choose_style(it: Item, rng: random.Random) -> str | None:
 
 def brand_specific(it: Item, style: str | None) -> bool:
     """A part number in the maker's own form names that maker: only that item is a correct match."""
-    return style in ("exact", "loose", "sku") or (style in ("noprefix", "nozero") and it.category not in ("o-ring", "tapered bearing"))
+    generic_stem = it.category in ("o-ring", "tapered bearing", "mounted bearing", "bearing", "push-to-connect fitting", "tubing")
+    return style in ("exact", "loose", "sku") or (style in ("noprefix", "nozero") and not generic_stem)
 
 
 # --- quantities -----------------------------------------------------------------------------

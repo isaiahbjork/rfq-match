@@ -12,6 +12,7 @@ from email.message import EmailMessage
 from email.utils import format_datetime
 from pathlib import Path
 
+import numpy as np
 from fpdf import FPDF
 from fpdf.fonts import FontFace
 from openpyxl import Workbook
@@ -127,6 +128,13 @@ def write_pdf(r: Rfq, path: Path, rng: random.Random) -> None:
     _pdf(r, rng).output(str(path))
 
 
+def _noise(size: tuple[int, int], sigma: float, rng: random.Random) -> Image.Image:
+    """Gaussian grain around mid-gray, seeded so the sample set rebuilds byte for byte."""
+    gen = np.random.default_rng(rng.getrandbits(32))
+    grain = gen.normal(128, sigma, (size[1], size[0])).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(grain)
+
+
 def write_scan(r: Rfq, path: Path, rng: random.Random, quality: str) -> None:
     """Prints the form, then 'scans' it: rasterized, tilted, blurred, speckled and compressed."""
     import pypdfium2 as pdfium
@@ -140,18 +148,17 @@ def write_scan(r: Rfq, path: Path, rng: random.Random, quality: str) -> None:
         img = img.rotate(rng.uniform(-1.4, 1.4), resample=Image.Resampling.BICUBIC, fillcolor=250)
         if quality == "office":
             img = img.filter(ImageFilter.GaussianBlur(0.7))
-            noise = Image.effect_noise(img.size, 18)
-            img = Image.blend(img, noise, 0.08)
+            img = Image.blend(img, _noise(img.size, 18, rng), 0.08)
             img = img.point(lambda v: min(255, int(v * 0.96 + 12)))
         else:  # fax: low resolution, hard threshold, speckle
             img = img.filter(ImageFilter.GaussianBlur(0.5))
-            noise = Image.effect_noise(img.size, 40)
-            img = Image.blend(img, noise, 0.12)
+            img = Image.blend(img, _noise(img.size, 40, rng), 0.12)
             img = img.point(lambda v: 255 if v > 150 else 0).convert("L")
         out = io.BytesIO()
         img.save(out, "JPEG", quality=55 if quality == "office" else 70)
         pages.append(Image.open(io.BytesIO(out.getvalue())))
-    pages[0].save(path, "PDF", resolution=dpi, save_all=True, append_images=pages[1:])
+    stamp = datetime(r.sent.year, r.sent.month, r.sent.day, 9, 30, tzinfo=UTC).timetuple()
+    pages[0].save(path, "PDF", resolution=dpi, save_all=True, append_images=pages[1:], creationDate=stamp, modDate=stamp)
 
 
 # --- spreadsheets ---------------------------------------------------------------------------
