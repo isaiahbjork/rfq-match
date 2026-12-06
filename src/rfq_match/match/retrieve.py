@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 from rapidfuzz import fuzz, process
 
 from .catalog import Catalog, Item
-from .normalize import SPEC_WORDS, canon_tokens, full_keys, pn_keys
+from .normalize import PAIR_PREFIX, SPEC_WORDS, canon_tokens, full_keys, pn_keys
 
 TOP_K = 5
 MAX_ITEMS_PER_KEY = 3
@@ -75,13 +75,15 @@ def candidates(cat: Catalog, part_number: str | None, description: str | None, k
         coverage = sum(cat.idf_of(t) for t in shared) / weight
         item_weight = sum(cat.idf_of(t) for t in sorted(item_set)) or 1.0
         precision = sum(cat.idf_of(t) for t in shared) / item_weight
-        missing = sorted(t for t in desc_set - item_set if NUMERIC.search(t) and not _in_pn(t, it))
+        lacking = sorted(t for t in desc_set - item_set if NUMERIC.search(t) and not _in_pn(t, it))
+        missing = [t for t in lacking if not t.startswith(PAIR_PREFIX)]  # a size pair in another order ranks lower,
+        # but it is not a size the item lacks: its sizes are checked one by one
         pn_exact = sku in exact
         pn_fuzzy = 1.0 if pn_exact else fuzzy.get(sku, 0.0)
         # the whole part number (maker prefix included) beats a shared stem: TB6205-2RS names Tamsen's
         pn_bonus = 0.7 if sku in full else 0.55 if pn_exact else 0.3 * max(0.0, pn_fuzzy - 0.8) / 0.2
         score = 0.65 * coverage + 0.35 * precision + pn_bonus
-        score -= 0.08 * len(missing)
+        score -= 0.08 * len(lacking)
         specs = sorted(t for t in desc_set & SPEC_WORDS if t not in item_set)
         out.append(
             Candidate(

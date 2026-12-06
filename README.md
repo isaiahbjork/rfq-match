@@ -18,11 +18,11 @@ The worked example is Harbor Line Supply, the industrial distributor from [handr
 
 | Documents | RFQs | Lines | Field accuracy | Top-1 match | Auto-accepted | Correct when auto-accepted |
 |---|---:|---:|---:|---:|---:|---:|
-| PDF forms | 10 | 109 | 99.6% · 100.0% | 100.0% · 85.3% | 69.7% · 54.1% | 76/76 · 59/59 |
-| Scanned PDFs | 10 | 100 | 97.6% · 86.4% | 98.0% · 62.0% | 46.0% · 22.0% | 45/46 · 22/22 |
-| Spreadsheets and CSV | 10 | 75 | 100.0% · 100.0% | 100.0% · 81.3% | 70.7% · 48.0% | 53/53 · 36/36 |
-| Emails | 10 | 47 | 99.2% · 68.9% | 100.0% · 55.3% | 72.3% · 29.8% | 34/34 · 14/14 |
-| **All** | 40 | 331 | **99.0%** · 91.5% | **99.4%** · 73.1% | **63.1%** · 39.6% | **208/209** · 131/131 |
+| PDF forms | 10 | 109 | 99.6% · 100.0% | 100.0% · 88.1% | 73.4% · 52.3% | 80/80 · 57/57 |
+| Scanned PDFs | 10 | 100 | 97.6% · 86.4% | 98.0% · 62.0% | 50.0% · 21.0% | 49/50 · 21/21 |
+| Spreadsheets and CSV | 10 | 75 | 100.0% · 100.0% | 100.0% · 81.3% | 70.7% · 45.3% | 53/53 · 34/34 |
+| Emails | 10 | 47 | 99.2% · 68.9% | 100.0% · 55.3% | 78.7% · 27.7% | 37/37 · 13/13 |
+| **All** | 40 | 331 | **99.0%** · 91.5% | **99.4%** · 74.0% | **66.5%** · 37.8% | **219/220** · 125/125 |
 
 - **Field accuracy**: part number, description, quantity, unit and need-by date against the labels. A line the run never extracted counts as five wrong fields.
 - **Top-1 match**: the SKU is one the label accepts (any maker's version when the customer named none), or the run said "no match" for a line Harbor Line doesn't stock. 75 of the 76 unstocked lines were correctly left unmatched.
@@ -91,7 +91,7 @@ flowchart LR
 
 **Retrieval in code, judgment in the model.** Normalizing part numbers and ranking 5,000 items is deterministic and testable, so it is code. Deciding whether "1/2 x 4-1/2 hex head cap screw grade 5 zinc" means the coarse-thread item, or whether an Ostrava 6202-2Z is the same part as a Tamsen TB6202-ZZ, is judgment, so Claude makes it, from five candidates, and writes down the deciding detail before it names the SKU. Writing the reason first fixed a class of misses where the reason said "not offered" and the SKU field said otherwise.
 
-**Checks a model can't argue with.** A line goes to a person if any value isn't in its source, if OCR was unsure of a value (confidence under 60), if the pick isn't retrieval's choice, if the item lacks a size or a material, grade or finish word the customer wrote, if the written part number is a near miss of the item's (`600322` beside `6003ZZ`), if the unit doesn't convert, or if the pack is far bigger than the quantity asked. On the Claude run these checks, not the confidence score, decide most reviews: Claude's picks were 99.3% right on the tune split, so the 99% threshold keeps every pick. On the rules run the confidence model does the work (it keeps 78% of picks).
+**Checks a model can't argue with.** A line goes to a person if any value isn't in its source, if OCR was unsure of a value (confidence under 60), if the pick isn't retrieval's choice, if the item lacks a size or a material, grade or finish word the customer wrote, if the written part number is a near miss of the item's (`600322` beside `6003ZZ`), if the unit doesn't convert, or if the pack is far bigger than the quantity asked. On the Claude run these checks, not the confidence score, decide most reviews: Claude's picks were 99.3% right on the tune split, so the 99% threshold keeps every pick. On the rules run the confidence model does the work (it keeps 76% of picks).
 
 **Recorded runs replay exactly.** The tapes hold each request and the model's output, never headers or keys. A replay recomputes everything and checks each request against the recording byte for byte, so CI catches any code change that alters what the models see, and scores the run. `rfq-match record` re-records only the calls whose request changed.
 
@@ -101,7 +101,7 @@ flowchart LR
 - The confidence model and its threshold saw only the tune split. The checks above and two prompt rules (bearing suffixes, o-ring durometer) were written while reading misses on all 80 documents, test split included. The single wrong auto-accept on the test split partly reflects that; the honest test is a fresh labeled batch.
 - No text check catches a digit OCR misreads with confidence: 400 for 100 looks like any other quantity. If a wrong quantity costs more than a review, send every scanned line to review (the screen makes that a keystroke per line) or add a second OCR engine and flag disagreements.
 - Labels follow distributor conventions that are stated in the picker's prompt: an unstated material is plain steel, an unstated bearing seal is open, a thread without a pitch is coarse, a maker's prefix names that maker. A shop with other conventions needs other labels and other rules.
-- 331 test lines is enough to see the difference between Claude and rules (99.4% against 73.1% top-1), not to tell 99.4% from 98.5%.
+- 331 test lines is enough to see the difference between Claude and rules (99.4% against 74.0% top-1), not to tell 99.4% from 98.5%.
 
 ## Live runs and recordings
 

@@ -308,6 +308,7 @@ SPEC_WORDS = {
     "polyurethane",
 }
 
+PAIR_PREFIX = "pair:"  # an ordered size pair; ranks candidates, but is not a size of its own
 SIZE = r"(m\d+(?:-[\d.]+)?|\d+(?:-\d+/\d+|/\d+)?(?:-\d+)?(?:mm)?)"
 PAIR = re.compile(SIZE + r"(?:\s+(?:tube|od|hose))?\s+x\s+" + SIZE + r"(?![\w/])")
 
@@ -318,7 +319,9 @@ def canon_tokens(text: str) -> list[str]:
     for rx, rep in PHRASES_RX:
         t = rx.sub(rep, t)
     # order matters in "3/8 tube x 1/4 NPT" and "-6 x -8": keep each pair as one token too
-    out: list[str] = [f"{m.group(1).removesuffix('mm')}x{m.group(2).removesuffix('mm')}" for m in PAIR.finditer(t)]
+    out: list[str] = [
+        f"{PAIR_PREFIX}{m.group(1).removesuffix('mm')}x{m.group(2).removesuffix('mm')}" for m in PAIR.finditer(t)
+    ]
     for raw in re.split(r"[\s,;()]+", t):
         tok = raw.strip(".:#'*")
         if not tok or tok in STOP or tok.startswith("bx/") or tok.startswith("pk/"):
