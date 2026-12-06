@@ -23,30 +23,48 @@ from PIL import Image
 from ..doc import Word
 
 DPI = 300
-RULE_MIN_PX = 90  # a dark run this long (0.3 in at 300 dpi) is a table rule, not a character
-CACHE_VERSION = "t1"
+RULE_MIN_PX = 120  # a dark run this long (0.4 in at 300 dpi) is a table rule, not a character
+CACHE_VERSION = "t4"
 
 
 class OcrUnavailable(RuntimeError):
     pass
 
 
-def _runs(mask: np.ndarray, k: int) -> np.ndarray:
-    """Pixels that belong to a horizontal run of at least k dark pixels."""
+def _runs(mask: np.ndarray, k: int, fill: float = 0.95) -> np.ndarray:
+    """Pixels inside a horizontal window of k pixels that is at least `fill` dark. Scans break a thin
+    rule into dashes, so the window tolerates gaps; text never fills 80% of a 0.3 in strip."""
     c = np.cumsum(mask, axis=1, dtype=np.int32)
     full = np.zeros(mask.shape, dtype=np.int32)
-    full[:, k:] = (c[:, k:] - c[:, :-k]) >= k - 2  # window (x-k, x] is (almost) all dark
+    full[:, k:] = (c[:, k:] - c[:, :-k]) >= int(k * fill)  # window (x-k, x] is mostly dark
     cf = np.cumsum(full, axis=1, dtype=np.int32)
     ahead = np.concatenate([cf[:, k:], np.repeat(cf[:, -1:], k, axis=1)], axis=1) - cf
-    return (ahead > 0) & mask
+    return ahead > 0
+
+
+def _thin(mask: np.ndarray, d: int) -> np.ndarray:
+    """Keep run pixels with no run pixel d rows above or below: a rule is thin, a bold letter is not."""
+    up = np.zeros_like(mask)
+    down = np.zeros_like(mask)
+    up[d:, :] = mask[:-d, :]
+    down[:-d, :] = mask[d:, :]
+    return mask & ~up & ~down
 
 
 def remove_rules(img: Image.Image) -> Image.Image:
     a = np.asarray(img.convert("L"))
-    dark = a < 140
-    rules = _runs(dark, RULE_MIN_PX) | _runs(dark.T, RULE_MIN_PX).T
+    dark = a < 175
+    horizontal = _thin(_runs(dark, RULE_MIN_PX), 6)
+    vertical = _thin(_runs(dark.T, RULE_MIN_PX), 6).T
+    rules = (horizontal | vertical) & (a < 215)
+    grown = rules.copy()  # erase the blurred halo either side of a rule as well
+    for shift in (1, 2):
+        grown[shift:, :] |= rules[:-shift, :]
+        grown[:-shift, :] |= rules[shift:, :]
+        grown[:, shift:] |= rules[:, :-shift]
+        grown[:, :-shift] |= rules[:, shift:]
     out = a.copy()
-    out[rules] = 255
+    out[grown] = 255
     return Image.fromarray(out)
 
 
