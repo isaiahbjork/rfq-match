@@ -27,7 +27,7 @@ PRICES = {  # USD per million input / output tokens
 
 
 class LLMError(RuntimeError):
-    pass
+    usage: dict[str, Any] | None = None  # set when the call was billed before it failed
 
 
 class MissingTape(LLMError):
@@ -161,6 +161,12 @@ class LLM:
             self._reserved += hold
         try:
             data, usage, response_id = self._call(request)
+        except LLMError as e:
+            if e.usage:  # billed, then refused, cut off or not JSON: it still counts against the cap
+                with self._lock:
+                    self.new_spend += float(e.usage["cost_usd"])
+                self._track(model, e.usage)
+            raise
         finally:
             with self._lock:
                 self._reserved -= hold
@@ -190,15 +196,6 @@ class LLM:
         t0 = time.monotonic()
         resp = self._client.messages.create(**request)
         seconds = round(time.monotonic() - t0, 2)
-        if resp.stop_reason == "refusal":
-            raise LLMError(f"{request['model']} declined the request ({getattr(resp.stop_details, 'category', None)})")
-        if resp.stop_reason == "max_tokens":
-            raise LLMError(f"{request['model']} hit max_tokens={request['max_tokens']} before finishing the JSON")
-        text = next((b.text for b in resp.content if b.type == "text"), "")
-        try:
-            data = json.loads(text)
-        except json.JSONDecodeError as e:
-            raise LLMError(f"{request['model']} returned text that is not JSON: {text[:120]!r}") from e
         u = resp.usage
         usage = {
             "input_tokens": u.input_tokens,
@@ -206,4 +203,19 @@ class LLM:
             "cost_usd": round(cost_of(request["model"], u.input_tokens, u.output_tokens), 6),
             "seconds": seconds,
         }
+
+        def fail(msg: str) -> LLMError:
+            err = LLMError(msg)
+            err.usage = usage
+            return err
+
+        if resp.stop_reason == "refusal":
+            raise fail(f"{request['model']} declined the request ({getattr(resp.stop_details, 'category', None)})")
+        if resp.stop_reason == "max_tokens":
+            raise fail(f"{request['model']} hit max_tokens={request['max_tokens']} before finishing the JSON")
+        text = next((b.text for b in resp.content if b.type == "text"), "")
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as e:
+            raise fail(f"{request['model']} returned text that is not JSON: {text[:120]!r}") from e
         return data, usage, resp.id
