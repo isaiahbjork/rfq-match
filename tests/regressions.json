@@ -38,6 +38,12 @@
  {"id": "missing_material", "title": "Stainless asked, steel picked", "doc": "rfq-002",
   "what": "Claude's reason said the stainless elbow was not offered, but its SKU field named the steel one.",
   "fix": "An item missing a material, finish or grade word from the line goes to review; the reason is now written before the SKU.", "test": "test_regressions.py::test_missing_material"},
+ {"id": "ocr_quantity_misread", "title": "A scanned 100 read as 400 at confidence 89, auto-accepted", "doc": "rfq-042",
+  "what": "Every text check passed: 400 was on the page, in the quantity column, and OCR was sure of it.",
+  "fix": "Each scanned quantity's cell is cropped and read twice more, digits only; when neither re-read agrees, the line goes to review.", "test": "test_regressions.py::test_ocr_quantity_misread"},
+ {"id": "pack_size_quantity", "title": "'100 x gloves, box of 100' read as 100 boxes", "doc": "rfq-056",
+  "what": "100 BX converted cleanly and matched the right gloves: a hundred-fold over-order went through on the tune split.",
+  "fix": "A box or pack quantity equal to a pack size written on its own line goes to review.", "test": "test_regressions.py::test_pack_size_quantity"},
  {"id": "hash_seed_order", "title": "Candidates changed with PYTHONHASHSEED", "doc": "rfq-003",
   "what": "Ties were broken in set order, so a replay on another machine saw different candidates and stopped.",
   "fix": "Every iteration in retrieval is sorted.", "test": "test_regressions.py::test_hash_seed_order"}

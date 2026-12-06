@@ -44,15 +44,22 @@ def _load_run(s: Settings, name: str) -> Run:
 
 def _calibration(s: Settings, config: str) -> Calibration | None:
     path = s.calibration / f"{config}.json"
-    return Calibration.load(path) if path.exists() else None
+    if not path.exists():
+        return None
+    try:
+        return Calibration.load(path)
+    except ValueError as e:
+        typer.echo(f"  {e}; until then every pick goes to review", err=True)
+        return None
 
 
 @app.command()
 def read(path: Path) -> None:
     """Print a document as the extractor sees it: numbered lines, table cells split by ' | '."""
     s = _settings()
+    inside_sample = path.resolve().is_relative_to((s.sample / "rfqs").resolve())
     try:
-        doc = ingest(path, ocr_cache=s.workspace / "ocr")
+        doc = ingest(path, ocr_cache=s.sample / "ocr" if inside_sample else s.workspace / "ocr")
     except UnsupportedFile as e:
         raise typer.BadParameter(str(e)) from e
     typer.echo(f"{doc.id}: {doc.kind}, {len(doc.pages)} page(s), {len(doc.lines)} lines")
@@ -88,9 +95,20 @@ def run(
     if not files:
         raise typer.BadParameter(f"no .pdf, .xlsx, .csv or .eml files in {docs}")
     cfg = config_name(ex.name, pk.name)
-    name = name or ("rules" if cfg == "rules-rules" else "claude" if picker == "claude" else cfg)
+    both_claude = extractor == "claude" and picker == "claude"
+    name = name or ("rules" if cfg == "rules-rules" else "claude" if both_claude else cfg)
     try:
-        r = run_pipeline(name, files, cat, ex, pk, _calibration(s, cfg), ocr, workers=1 if mode == "replay" else 6)
+        r = run_pipeline(
+            name,
+            files,
+            cat,
+            ex,
+            pk,
+            _calibration(s, cfg),
+            ocr,
+            workers=1 if mode == "replay" else 6,
+            attach_dir=s.workspace / "attachments" / name,
+        )
     except LLMError as e:
         typer.echo(f"error: {e}", err=True)
         raise typer.Exit(2) from e
@@ -131,8 +149,14 @@ def tune(run_name: Annotated[str, typer.Option("--run")] = "rules") -> None:
         for i, j in pairs:
             if i is None or d.lines[i].pick.sku is None:
                 continue
-            ok = j is not None and d.lines[i].pick.sku in gold[j]["expected"]
-            xs.append(d.lines[i].features)
+            ln = d.lines[i]
+            ok = (
+                j is not None
+                and ln.pick.sku in gold[j]["expected"]
+                and ln.extracted.qty.value == gold[j]["qty"]
+                and ln.extracted.uom.value == gold[j]["uom"]
+            )
+            xs.append(ln.features)
             ys.append(ok)
     cal = fit(r.config, xs, ys)
     cal.save(s.calibration / f"{r.config}.json")
@@ -147,7 +171,9 @@ def tune(run_name: Annotated[str, typer.Option("--run")] = "rules") -> None:
 @app.command("eval")
 def eval_(
     run_name: Annotated[str, typer.Option("--run")] = "rules",
-    split: Annotated[str, typer.Option(help="test (held out), tune, or all")] = "test",
+    split: Annotated[
+        str, typer.Option(help="fresh (the batch made after the code froze), test, tune, or all")
+    ] = "test",
     out: Annotated[Path | None, typer.Option(help="write the full report (with every miss) as JSON")] = None,
     min_top1: Annotated[float, typer.Option(help="fail below this top-1 match accuracy")] = 0.0,
     min_auto_precision: Annotated[float, typer.Option(help="fail below this precision on auto-accepted lines")] = 0.0,
@@ -232,13 +258,16 @@ def site(
     base_url: Annotated[str, typer.Option(help="absolute URL the site is served at, for link previews")] = "",
 ) -> None:
     """Build the static review screen and reports for GitHub Pages."""
-    from .site import build
+    from .site import SiteError, build
 
     s = _settings()
     names = [n for n in runs.split(",") if n and s.run_path(n).exists()]
     if not names:
         raise typer.BadParameter(f"none of {runs} exist; run them first")
-    build(s, names, out, base_url)
+    try:
+        build(s, names, out, base_url)
+    except SiteError as e:
+        raise typer.BadParameter(str(e)) from e
     typer.echo(f"site for {', '.join(names)} -> {out}")
 
 

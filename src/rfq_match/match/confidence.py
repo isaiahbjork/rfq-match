@@ -1,10 +1,12 @@
-"""Confidence for a pick, from how strongly the signals agree, calibrated on labeled RFQs.
+"""Confidence that a line would go onto the quote right, from how strongly the signals agree.
 
-A small logistic regression over nine signals (part-number hit, description coverage, missing sizes,
+A small logistic regression over eleven signals (part-number hit, description coverage, missing sizes,
 the lead over the next different part, whether the picker agreed with retrieval, whether every field
-was found in the source...) is fit on the "tune" split. The auto-accept threshold is the lowest
-confidence at which the tune split's accepted picks are at least 99% correct. Everything below it goes
-to a person. The README's numbers are measured on the "test" split, which neither step saw.
+was found in the source, the lowest OCR confidence under the part number, quantity and unit...) is fit
+on the "tune" split, with "right" meaning the item, the quantity and the unit are all right. The
+auto-accept threshold is the lowest confidence at which the tune split's accepted lines are at least
+99% right. Everything below it goes to a person. It is one gate among several: the pipeline's checks
+send most lines to review before confidence is consulted.
 """
 
 from __future__ import annotations
@@ -25,6 +27,8 @@ FEATURES = (
     "agrees",
     "grounded",
     "has_pn",
+    "ocr_floor",
+    "pn_corrected",
 )
 TARGET_PRECISION = 0.99
 
@@ -40,6 +44,7 @@ class Calibration:
     tune_lines: int
     tune_precision: float  # of the picks at or above the threshold
     tune_accepted: float  # share of picked lines at or above the threshold
+    features: tuple[str, ...] = FEATURES  # the signals the weights belong to
 
     def score(self, x: dict[str, float]) -> float:
         v = (np.array([x[f] for f in FEATURES]) - np.array(self.mean)) / np.array(self.scale)
@@ -51,7 +56,11 @@ class Calibration:
 
     @classmethod
     def load(cls, path: Path) -> Calibration:
-        return cls(**json.loads(path.read_text(encoding="utf-8")))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        cal = cls(**{**data, "features": tuple(data.get("features", ()))})
+        if cal.features != FEATURES:
+            raise ValueError(f"{path} was fit on other signals than this version computes: run `rfq-match tune`")
+        return cal
 
 
 def fit(config: str, xs: list[dict[str, float]], ys: list[bool], l2: float = 0.5, steps: int = 4000) -> Calibration:
@@ -63,7 +72,7 @@ def fit(config: str, xs: list[dict[str, float]], ys: list[bool], l2: float = 0.5
     scale[scale == 0] = 1.0
     Z = (X - mean) / scale
     w, b = np.zeros(Z.shape[1]), 0.0
-    for _ in range(steps):  # plain gradient descent: nine features, a few hundred lines
+    for _ in range(steps):  # plain gradient descent: eleven features, a few hundred lines
         p = 1 / (1 + np.exp(-(Z @ w + b)))
         w -= 0.1 * (Z.T @ (p - y) / len(y) + l2 * w / len(y))
         b -= 0.1 * float(np.mean(p - y))

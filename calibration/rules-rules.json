@@ -1,17 +1,19 @@
 {
  "config": "rules-rules",
  "weights": [
-  0.74466,
-  0.74466,
-  1.11845,
-  0.63392,
+  0.63062,
+  0.63062,
+  1.35504,
+  0.40484,
   0.0,
-  1.61114,
+  1.63456,
   0.0,
-  -0.31545,
-  0.85471
+  0.47928,
+  0.71803,
+  0.81116,
+  0.0
  ],
- "bias": 5.21867,
+ "bias": 4.5699,
  "mean": [
   0.56522,
   0.56522,
@@ -21,7 +23,9 @@
   0.48484,
   1.0,
   0.96087,
-  0.57391
+  0.57391,
+  0.98773,
+  0.0
  ],
  "scale": [
   0.49573,
@@ -32,10 +36,25 @@
   0.30214,
   1.0,
   0.19391,
-  0.49451
+  0.49451,
+  0.04132,
+  1.0
  ],
- "threshold": 0.9074,
+ "threshold": 0.9173,
  "tune_lines": 230,
- "tune_precision": 0.9943,
- "tune_accepted": 0.7565
+ "tune_precision": 0.9939,
+ "tune_accepted": 0.7174,
+ "features": [
+  "pn_exact",
+  "pn_fuzzy",
+  "coverage",
+  "precision",
+  "missing_numbers",
+  "margin",
+  "agrees",
+  "grounded",
+  "has_pn",
+  "ocr_floor",
+  "pn_corrected"
+ ]
 }
