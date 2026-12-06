@@ -18,10 +18,20 @@ from .pipeline import Run
 STATIC = Path(__file__).parent / "review"
 
 
+MARKER = ".rfq-match-site"  # written into every build, so a rebuild only ever deletes a previous build
+
+
+class SiteError(ValueError):
+    pass
+
+
 def build(s: Settings, run_names: list[str], out: Path, base_url: str = "") -> None:
     if out.exists():
+        if any(out.iterdir()) and not (out / MARKER).exists():
+            raise SiteError(f"{out} exists and is not an rfq-match site; choose an empty or new folder")
         shutil.rmtree(out)
     shutil.copytree(STATIC, out)
+    (out / MARKER).write_text("built by rfq-match site\n", encoding="utf-8")
     (out / "data").mkdir()
     (out / "pages").mkdir()
     cat = Catalog.load(s.sample / "catalog.csv")

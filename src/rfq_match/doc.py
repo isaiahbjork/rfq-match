@@ -60,6 +60,8 @@ class Document(BaseModel):
     lines: list[TextLine]
     sent: str | None = None  # ISO date the RFQ was sent, when the document says
     subject: str | None = None
+    parent: str | None = None  # for an email attachment: the email's document id
+    context: str | None = None  # for an email attachment: the email's own text, given to the extractor as context
 
     def line(self, line_id: int) -> TextLine:
         return self.lines[line_id]

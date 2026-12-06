@@ -1,4 +1,5 @@
-"""Emails: the plain-text body (or the HTML body as text), one line per body line."""
+"""Emails: the plain-text body (or the HTML body as text), one line per body line, and the attachments
+rfq-match can read (PDF, xlsx, csv), which become documents of their own (see `ingest.ingest_all`)."""
 
 from __future__ import annotations
 
@@ -64,3 +65,19 @@ def read_email(path: Path, doc_id: str) -> Document:
         sent=sent,
         subject=str(msg["Subject"] or ""),
     )
+
+
+ATTACHMENT_TYPES = (".pdf", ".xlsx", ".csv")
+
+
+def attachments(path: Path) -> list[tuple[str, bytes]]:
+    """(file name, bytes) of every attachment with a readable type, in the order they appear."""
+    msg = BytesParser(policy=policy.default).parsebytes(path.read_bytes())
+    assert isinstance(msg, EmailMessage)
+    out = []
+    for i, part in enumerate(msg.iter_attachments(), start=1):
+        name = Path(part.get_filename() or f"attachment-{i}").name
+        data = part.get_payload(decode=True)
+        if Path(name).suffix.lower() in ATTACHMENT_TYPES and isinstance(data, bytes):
+            out.append((name, data))
+    return out

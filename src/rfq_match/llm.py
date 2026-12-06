@@ -67,8 +67,16 @@ def explain_mismatch(old: dict[str, Any], new: dict[str, Any]) -> str:
 
 
 def cost_of(model: str, input_tokens: int, output_tokens: int) -> float:
-    pin, pout = PRICES.get(model, (0.0, 0.0))
+    if model not in PRICES:
+        raise LLMError(f"no price for {model}: add it to PRICES in llm.py, or RFQ_MATCH_MAX_USD could not cap the run")
+    pin, pout = PRICES[model]
     return (input_tokens * pin + output_tokens * pout) / 1_000_000
+
+
+def worst_case_cost(request: dict[str, Any]) -> float:
+    """An upper bound for one call, reserved against the cap before the call is sent: about one token
+    per three bytes of request, and every allowed output token."""
+    return cost_of(request["model"], len(_canon(request).encode()) // 3, request["max_tokens"])
 
 
 @dataclass
@@ -93,6 +101,7 @@ class LLM:
         self.usage: dict[str, Usage] = {}
         self._client: Any = None
         self._lock = threading.Lock()  # documents run in parallel threads
+        self._reserved = 0.0  # worst-case cost of calls in flight
 
     def _track(self, model: str, u: dict[str, Any]) -> None:
         with self._lock:
@@ -141,9 +150,19 @@ class LLM:
             self._track(model, tape["usage"])
             out: dict[str, Any] = tape["output"]
             return out
-        if self.spent >= self.max_usd:
-            raise BudgetExceeded(f"spend reached ${self.spent:.2f}, the cap is ${self.max_usd:.2f} (RFQ_MATCH_MAX_USD)")
-        data, usage, response_id = self._call(request)
+        hold = worst_case_cost(request)
+        with self._lock:  # check and reserve together, so parallel threads cannot overshoot the cap
+            if self.spent + self._reserved + hold > self.max_usd:
+                raise BudgetExceeded(
+                    f"spent ${self.spent:.2f} with ${self._reserved:.2f} in flight; one more call could pass "
+                    f"the ${self.max_usd:.2f} cap (RFQ_MATCH_MAX_USD)"
+                )
+            self._reserved += hold
+        try:
+            data, usage, response_id = self._call(request)
+        finally:
+            with self._lock:
+                self._reserved -= hold
         self._track(model, usage)
         if self.mode == "record":
             self.tapes.mkdir(parents=True, exist_ok=True)
