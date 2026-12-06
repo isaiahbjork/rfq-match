@@ -121,9 +121,11 @@ def run_bundle(run: Run, cat: Catalog, labels: dict[str, Any]) -> dict[str, Any]
                 }
             )
         missed = [g for j, g in enumerate(gold) if all(pj != j for _, pj in pairs if _ is not None)]
-        docs.append({"id": d.doc.id, "rfq_no": d.extraction.rfq_no, "items": items, "missed": missed})
-    report_test = evaluate(run, labels, "test") if labels else None
-    report_all = evaluate(run, labels, None) if labels else None
+        docs.append(
+            {"id": d.doc.id, "rfq_no": d.extraction.rfq_no, "items": items, "missed": missed, "warnings": d.warnings}
+        )
+    splits = {v.get("split") for k, v in labels.items() if any(d.doc.id == k for d in run.docs)}
+    reports = {sp: evaluate(run, labels, sp) for sp in ("fresh", "test", "tune") if sp in splits}
     return {
         "run": {
             "name": run.name,
@@ -146,5 +148,5 @@ def run_bundle(run: Run, cat: Catalog, labels: dict[str, Any]) -> dict[str, Any]
             for s in sorted(skus)
             if s in cat.by_sku
         },
-        "report": {"test": report_test, "all": report_all},
+        "report": {**reports, "all": evaluate(run, labels, None) if labels else None},
     }

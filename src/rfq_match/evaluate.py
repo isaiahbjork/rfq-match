@@ -11,7 +11,8 @@ from rapidfuzz import fuzz, utils
 from .extract.model import ExtractedLine
 
 FIELDS = ("part_number", "description", "qty", "uom", "need_date")
-DESC_MIN = 85  # token-set similarity at which two descriptions say the same thing
+DESC_MIN = 90  # token-sort similarity (word order ignored, every word counted) for two descriptions to match
+NUMBER = re.compile(r"\d+(?:[./-]\d+)*")
 
 
 def compact(s: object) -> str:
@@ -48,11 +49,20 @@ def align(pred: list[ExtractedLine], gold: list[dict[str, object]]) -> list[tupl
     return pairs
 
 
+def numbers(text: object) -> list[str]:
+    return sorted(NUMBER.findall(str(text)))
+
+
 def field_correct(name: str, pred: object, gold: object) -> bool:
+    """Strict on purpose. A description must have the same words in any order (token sort, so a dropped
+    word counts against it, unlike a token-set score that passes any subset) and exactly the same numbers:
+    '4-1/4" bore' for '1-1/4" bore', or GR5 for GR8, is wrong however close the rest is."""
     if name == "description":
         if not pred or not gold:
             return not pred and not gold
-        return fuzz.token_set_ratio(str(pred), str(gold), processor=utils.default_process) >= DESC_MIN
+        if numbers(pred) != numbers(gold):
+            return False
+        return fuzz.token_sort_ratio(str(pred), str(gold), processor=utils.default_process) >= DESC_MIN
     if name == "part_number":
         return compact(pred) == compact(gold)
     return pred == gold
@@ -77,14 +87,31 @@ class Tally:
             self.fields_right[k] += other.fields_right[k]
 
 
+def in_words(pn: object, text: object) -> bool:
+    """`pn` is one or more whole, consecutive words of `text` (ignoring separators): '6205 2RS' is in
+    'Ball bearing 6205 2RS C3', and '62' is not."""
+    target = compact(pn)
+    words = [w for w in (compact(t) for t in str(text or "").split()) if w]
+    for i in range(len(words)):
+        acc = ""
+        for w in words[i:]:
+            acc += w
+            if acc == target:
+                return True
+            if len(acc) >= len(target):
+                break
+    return False
+
+
 def part_number_read(pred_pn: object, pred_desc: object, gold_pn: object, gold_desc: object) -> bool:
-    """Right, or the same part number kept in (or pulled out of) a combined description column."""
+    """Exactly right (ignoring separators), or the same part number kept in, or pulled out of, a combined
+    description column, as whole words."""
     if compact(pred_pn) == compact(gold_pn):
         return True
     if not gold_pn and pred_pn:
-        return compact(pred_pn) in compact(gold_desc)
+        return in_words(pred_pn, gold_desc)
     if gold_pn and not pred_pn:
-        return compact(gold_pn) in compact(pred_desc)
+        return in_words(gold_pn, pred_desc)
     return False
 
 

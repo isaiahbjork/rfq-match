@@ -5,7 +5,9 @@ Numbers per document type (PDF form, scan, spreadsheet/CSV, email):
   (a missed line counts as five wrong fields);
 - top-1 match: the line's pick is a correct SKU, or "no match" when Harbor Line doesn't stock it;
 - auto-accepted: the share of labeled lines that went straight through, and how many of those were right
-  (the right item, quantity and unit: what would reach the quote).
+  (the right item, quantity and unit: what would reach the quote), with a 95% Wilson interval.
+Splits: "tune" fits the confidence model, "test" is the first batch's held-out half, and "fresh" is a
+second batch generated after the code was frozen and run once.
 Every labeled line that is wrong anywhere becomes a case on the "bad reads" page.
 """
 
@@ -165,6 +167,7 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
                 "auto": mt.auto,
                 "auto_correct": mt.auto_correct,
                 "auto_precision": round(mt.auto_correct / mt.auto, 4) if mt.auto else None,
+                "auto_ci": wilson(mt.auto_correct, mt.auto),
             }
         )
     return {
@@ -180,6 +183,16 @@ def evaluate(run: Run, labels: dict[str, Any], split: str | None) -> dict[str, A
     }
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
+    """95% interval for a proportion k/n. 218 of 218 right is not "100%": it is at least about 98.3%."""
+    if n == 0:
+        return None
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)
+
+
 def pct(v: float | None) -> str:
     return "n/a" if v is None else f"{v * 100:.1f}%"
 
@@ -192,9 +205,14 @@ def markdown(rep: dict[str, Any]) -> str:
     body = []
     for r in rep["rows"]:
         name = f"**{r['name']}**" if r["type"] == "all" else r["name"]
-        auto = f"{pct(r['auto_precision'])} ({r['auto_correct']}/{r['auto']})" if r["auto"] else "n/a"
+        auto = f"{r['auto_correct']}/{r['auto']}" if r["auto"] else "n/a"
         body.append(
             f"| {name} | {r['documents']} | {r['lines']} | {pct(r['field_accuracy'])} | {pct(r['top1'])} | "
             f"{pct(r['auto_share'])} | {auto} |"
         )
-    return head + "\n" + "\n".join(body)
+    total = rep["rows"][-1]
+    note = ""
+    if total["auto_ci"]:
+        lo, hi = total["auto_ci"]
+        note = f"\n\nCorrect when auto-accepted, 95% interval: {pct(lo)} to {pct(hi)}."
+    return head + "\n" + "\n".join(body) + note
